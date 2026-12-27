@@ -1,5 +1,9 @@
 # Releases
 
+## v96
+
+Added standard PlayStation and Xbox controller support. Each build starts fresh on its first launch and keeps its own saves.
+
 ## v95
 
 Walk one tile farther behind accessible buildings. Roofs hide the player while entrances remain at the front.
