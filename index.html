@@ -875,9 +875,9 @@ try{
  warning('Autosave unavailable. Your save could not be read. Check browser storage before playing.');
 }
 function restoreGym(state){
- // Legacy saves could stand inside flower beds, crates and barrels.
+ // Legacy saves could stand inside raised planters, crates and barrels.
  const tiles=MAPS[state.map]?.m;
- if(tiles&&('567f'.includes(tiles[state.y]?.[state.x]||'?')||
+ if(tiles&&('567'.includes(tiles[state.y]?.[state.x]||'?')||
     (state.map==='vesper'&&state.y===5&&[8,21].includes(state.x)))){
   let best=Infinity,spot;
   tiles.forEach((row,y)=>[...row].forEach((t,x)=>{
@@ -2067,7 +2067,7 @@ function restoreAfterLoss(){
 }
 function recoveryDestination(){
  const spot=S.lastHeal,m=spot&&MAPS[spot.map],tile=m?.m?.[spot.y]?.[spot.x];
- const valid=tile&&'.PGFbcdeghuv1234'.includes(tile)&&(!eastern.includes(m.town||spot.map)||northOpen())&&(!MAPS[m.town||spot.map]?.isle||canSail()||testing);
+ const valid=tile&&'.PGFbcdefghuv1234'.includes(tile)&&(!eastern.includes(m.town||spot.map)||northOpen())&&(!MAPS[m.town||spot.map]?.isle||canSail()||testing);
  const {map,x,y,face}=valid?spot:fresh();
  const place=valid?(m.kind==='clinic'?m.name:m.crystal?'the spring in '+m.name:m.name):'your house';
  return {map,x,y,face,place}
@@ -2319,7 +2319,7 @@ function microGrid(rows){
  let layer=microCache.get(rows);
  if(layer)return layer;
  const masks=rows.map(row=>Uint16Array.from(row,t=>{
-  if('XBRJM567f'.includes(t))return 511;
+  if('XBRJM567'.includes(t))return 511;
   return edgeMasks[townEdge(t)]
  }));
  layer={masks,hasEdges:rows.some(row=>/[1-7]/.test(row))};
@@ -2422,7 +2422,7 @@ function landClip(){
   let best=Infinity,spot;
   M.m.forEach((row,y)=>[...row].forEach((t,x)=>{
    const distance=Math.abs(x-S.x)+Math.abs(y-S.y);
-   if(distance>=best||!'.PGFuv1234'.includes(t)||occupied.some(n=>n.x===x&&n.y===y))return;
+   if(distance>=best||!'.PGFfuv1234'.includes(t)||occupied.some(n=>n.x===x&&n.y===y))return;
    best=distance;spot={x,y}
   }));
   Object.assign(S,spot||origin)
@@ -4319,7 +4319,7 @@ function devWarp(map,x,y){
  let best=Infinity,spot;
  m.m.forEach((row,j)=>[...row].forEach((t,i)=>{
   const score=Math.abs(x-i)+Math.abs(y-j)+(t==='G'?4:0);
-  if(score>=best||!'.PGFbcdeghuv1234'.includes(t)||people.some(p=>p.x===i&&p.y===j))return;
+  if(score>=best||!'.PGFbcdefghuv1234'.includes(t)||people.some(p=>p.x===i&&p.y===j))return;
   best=score;spot={map,x:i,y:j,face:'n'}
  }));
  if(!spot)return say(['No open tile here.'],devHub);

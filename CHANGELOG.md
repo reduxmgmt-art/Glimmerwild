@@ -1,5 +1,9 @@
 # Releases
 
+## v94
+
+Ground flowers are walkable again. Raised planters and solid props retain their collision footprints.
+
 ## v93
 
 Draw the player behind raised scenery and indoor furnishings. Block flower beds, planters, crates and barrels. Move affected older saves to a nearby path. Preserve the scrolling camera.
