@@ -1,5 +1,9 @@
 # Releases
 
+## v95
+
+Walk one tile farther behind accessible buildings. Roofs hide the player while entrances remain at the front.
+
 ## v94
 
 Ground flowers are walkable again. Raised planters and solid props retain their collision footprints.

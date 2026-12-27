@@ -722,6 +722,19 @@ for(const [id,[town,x,y,name,kind]] of Object.entries(homes)){
 }
 MAPS.tide.m=['XXXXXXXXXXXXXXX','XFFFFXXFXXFFFFX','XFFFFFFFFFFFFFX','XFFXXFFFFFXXFFX','XFFFFFFFFFFFFFX','XXXXXXXFXXXXXXX','XFFFFFFFFFFFFFX','XFFFFFFFFFFFFFX','XFFFFFFFFFFFFFX','XXXXXXXDXXXXXXX','XXXXXXXXXXXXXXX'];
 MAPS.chancel.m=['XXXXXXXXXXXXXXX','XFFFFFFFFFFFFFX','XFXFFXFFFXFFXFX','XFFFFFFFFFFFFFX','XXXFFXXXXXXXFFX','XFFFFFFFFFFFFFX','XFFXXXXXXXFXXXX','XFFFFFFFFFFFFFX','XFFXXFFFFFXXFFX','XFFFFFFDFFFFFFX','XXXXXXXXXXXXXXX'];
+// The northern strip lies under the roof overhang. Keep the artwork
+// and door anchors intact, and leave enclosed yards and independent walls solid.
+for(const [town,cx,cy,width,material] of [
+ ...Object.values(homes).map(([town,x,y])=>[town,x,y,3,'H']),
+ ['crag',15,5,5,'X']
+]){
+ const rows=MAPS[town].m,y=cy-(width===5?2:1),left=cx-(width>>1),end=left+width;
+ if(rows[y].slice(left,end)!==material.repeat(width))continue;
+ const open=t=>!!t&&'.PGfFuv'.includes(t);
+ const access=open(rows[y][left-1])||open(rows[y][end])||
+  [...rows[y-1].slice(left,end)].some(t=>open(t)||t==='1'||t==='3'||t==='4');
+ if(access)rows[y]=rows[y].slice(0,left)+'F'.repeat(width)+rows[y].slice(end);
+}
 const SP={"Mossnut":["leaf",18,"#779455","Twig jab",2],"Wickbat":["fire",18,"#874566","Wick spit",2],"Rivetick":["zap",19,"#407185","Pinch spark",2],"Brinell":["water",19,"#5370ba","Bell splash",2],"Quillfin":["water",19,"#327f92","Fin cut",2],"Sootram":["fire",20,"#9b5045","Coal ram",2],"Wispowl":["wind",20,"#8681b7","Silent gust",2],"Voltwig":["zap",22,"#565493","Fork spark",2],"Tidecoil":["water",22,"#236678","Keel crush",2],"Vesperyn":["wind",23,"#dad2d8","Dusk breath",2],
 Embercub:['fire',22,'#ff7b54','Flare'],Puddlet:['water',23,'#4ea8ff','Splash shot'],Sproutling:['leaf',23,'#6fcf5f','Leaf whip'],
 Zapmoth:['zap',18,'#ffd93d','Spark',1],Dewfrog:['water',19,'#2bb3a3','Bubble burst',3],Burrmole:['leaf',20,'#a3b545','Root snare',5],
@@ -864,8 +877,8 @@ try{
    const old={willow:[14,11],gym:[7,9],briar:[5,20],meadow:[28,11],crag:[15,7]};
    [S.x,S.y]=old[S.map]||[1,11]
   }
-  if(S.map==='haven'&&S.x>=25&&S.x<=27&&S.y>=2&&S.y<=3){S.x=26;S.y=4}
-  if(S.map==='willow'&&S.x>=8&&S.x<=10&&S.y>=8&&S.y<=9){S.x=9;S.y=10}
+  if(S.map==='haven'&&S.x>=25&&S.x<=27&&S.y===3){S.x=26;S.y=4}
+  if(S.map==='willow'&&S.x>=8&&S.x<=10&&S.y===9){S.x=9;S.y=10}
   if(S.introPage!=null&&S.map!=='home')delete S.introPage;
   if(!testing&&MAPS[MAPS[S.map].town||S.map]?.isle&&!(S.done.shade&&S.done.maris&&S.done.harborLit))Object.assign(S,{map:'haven',x:15,y:18});
   S.team.forEach(c=>delete c.shown);
@@ -2551,7 +2564,7 @@ function tryStep(dx,dy){
  if(!clipOrigin&&harborStep(x,y))return;
  if(clipOrigin)return clipMove(x,y,dy,M);
  if(S.map==='tide'&&x===7&&y===5&&lamps()!==7)return;
- if(S.map==='haven'&&x>=25&&x<=27&&y>=2&&y<=3&&!(x===26&&y===3))return;
+ if(S.map==='haven'&&x>=25&&x<=27&&y===3&&x!==26)return;
  if(edgeBlocked(M.m,S.x,S.y,dx,dy))return;
  if(northPass(x,y,false))return;
  if(x<0||x>=M.m[0].length){
@@ -2568,6 +2581,7 @@ function tryStep(dx,dy){
  const home=Object.keys(homes).find(id=>{const b=MAPS[id];return b.town===S.map&&x===b.x&&y===b.y});
  if(t==='S'||t==='C')return;
  let from=null;
+ if((home||t==='D'&&S.map==='crag')&&dy!==-1)return;
  if(home){enterTide(home);S.map=home;S.x=7;S.y=8}
  else if(!t||'THWXML'.includes(t))return;
  else if(t==='D'&&M.town){S.map=M.town;S.x=M.x;S.y=M.y+1}
