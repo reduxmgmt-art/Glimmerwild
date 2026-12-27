@@ -1,5 +1,9 @@
 # Releases
 
+## v97
+
+Walk behind interior trees where a path runs along their backs. Trunks and connected map borders remain solid.
+
 ## v96
 
 Added standard PlayStation and Xbox controller support. Each build starts fresh on its first launch and keeps its own saves.

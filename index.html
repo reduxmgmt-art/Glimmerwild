@@ -751,7 +751,7 @@ function stage(c){
 const display=c=>families[c.s][0][stage(c)-1]?.[1]||c.s;
 const fresh=()=>({map:'home',x:7,y:7,face:'n',team:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=96,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=97,worldKey='glimmer-v'+buildVersion;
 document.title='Glimmerwild v'+buildVersion;
 let testing=false;
 let S=fresh(),busy=false,fight=null,pop=null,walking=null;
@@ -2329,6 +2329,31 @@ const edgeSides=[0,1,2,3,4,1,1,1];
 function townEdge(t){return edgeSides[t]||0}
 const edgeMasks=[0,0b000000111,0b111000000,0b001001001,0b100100100];
 const microCache=new WeakMap();
+// Keep connected border forests solid, even where the edge bends inland.
+function treeFootprints(rows,masks){
+ const h=rows.length,w=rows[0].length,wall=[];
+ function mark(x,y){
+  if(rows[y]?.[x]!=='T'||masks[y][x]===511)return;
+  masks[y][x]=511;wall.push([x,y])
+ }
+ for(let x=0;x<w;x++){mark(x,0);mark(x,h-1)}
+ for(let y=1;y<h-1;y++){mark(0,y);mark(w-1,y)}
+ for(const [x,y] of wall){mark(x-1,y);mark(x+1,y);mark(x,y-1);mark(x,y+1)}
+ // The back of an interior tree extends an existing path. Block the
+ // south edge in both directions so the trunk cannot be crossed.
+ const ground=(x,y)=>'.PGfFuv1234'.includes(rows[y]?.[x]||'?');
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+  if(rows[y][x]!=='T'||masks[y][x])continue;
+  // One tree tile is part of the Tide Gym facade.
+  const facade=rows===MAPS.haven.m&&y===3&&x===25;
+  const behind=ground(x,y-1)&&!(masks[y-1][x]&(1<<7));
+  const path=!facade&&behind&&[-1,1].some(d=>{
+   const openSide=j=>ground(x+d,j)&&!(masks[j][x+d]&(1<<(4-d)));
+   return openSide(y)||(!(masks[y-1][x]&(1<<(4+d)))&&openSide(y-1))
+  });
+  masks[y][x]=path?edgeMasks[2]:511
+ }
+}
 function microGrid(rows){
  let layer=microCache.get(rows);
  if(layer)return layer;
@@ -2336,6 +2361,7 @@ function microGrid(rows){
   if('XBRJM567'.includes(t))return 511;
   return edgeMasks[townEdge(t)]
  }));
+ if(rows.some(r=>r.includes('T')))treeFootprints(rows,masks);
  layer={masks,hasEdges:rows.some(row=>/[1-7]/.test(row))};
  microCache.set(rows,layer);
  return layer
@@ -2584,7 +2610,7 @@ function tryStep(dx,dy){
  let from=null;
  if((home||t==='D'&&S.map==='crag')&&dy!==-1)return;
  if(home){enterTide(home);S.map=home;S.x=7;S.y=8}
- else if(!t||'THWXML'.includes(t))return;
+ else if(!t||'HWXML'.includes(t))return;
  else if(t==='D'&&M.town){S.map=M.town;S.x=M.x;S.y=M.y+1}
  else if(t==='D'){
   if(S.map==='crag'){S.map='gym';S.x=7;S.y=9}else{S.map='crag';S.x=15;S.y=6}
