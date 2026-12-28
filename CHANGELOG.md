@@ -22,4 +22,23 @@ Draw the player behind raised scenery and indoor furnishings. Block flower beds,
 
 ## v92
 
+The recovery snapshot was imported from local Git history.
+
 Dimensional furniture, plants, lighting and room decorations.
+
+## Release checkpoints
+
+Keep only the six newest builds here. Each download points to a fixed commit. Extract the ZIP and open `index.html` to play offline. GitHub also has a `release/vN` branch for each snapshot. Older release notes remain above after their checkpoints retire.
+
+| Build | Commit | Offline ZIP |
+| --- | --- | --- |
+| v97 | [6f1033a6](https://github.com/reduxmgmt-art/Glimmerwild/commit/6f1033a68365783d9937a0b4333782bf90f6339c) | [Download v97](https://github.com/reduxmgmt-art/Glimmerwild/archive/6f1033a68365783d9937a0b4333782bf90f6339c.zip) |
+| v96 | [769c5777](https://github.com/reduxmgmt-art/Glimmerwild/commit/769c57777edd6d0e6c835dc92cee4e098ce88749) | [Download v96](https://github.com/reduxmgmt-art/Glimmerwild/archive/769c57777edd6d0e6c835dc92cee4e098ce88749.zip) |
+| v95 | [43b3f8a8](https://github.com/reduxmgmt-art/Glimmerwild/commit/43b3f8a87a387d85bb2ff00a8bff136beefccd45) | [Download v95](https://github.com/reduxmgmt-art/Glimmerwild/archive/43b3f8a87a387d85bb2ff00a8bff136beefccd45.zip) |
+| v94 | [d33b0d42](https://github.com/reduxmgmt-art/Glimmerwild/commit/d33b0d42a044c59ae5a4bcea6180ed4c743658f3) | [Download v94](https://github.com/reduxmgmt-art/Glimmerwild/archive/d33b0d42a044c59ae5a4bcea6180ed4c743658f3.zip) |
+| v93 | [1eecd1f0](https://github.com/reduxmgmt-art/Glimmerwild/commit/1eecd1f06290a249c15eb620a0a36591d3ec2440) | [Download v93](https://github.com/reduxmgmt-art/Glimmerwild/archive/1eecd1f06290a249c15eb620a0a36591d3ec2440.zip) |
+| v92 | [ce647574](https://github.com/reduxmgmt-art/Glimmerwild/commit/ce6475742998707369b6b405441f6ae6614b4332) | [Download v92](https://github.com/reduxmgmt-art/Glimmerwild/archive/ce6475742998707369b6b405441f6ae6614b4332.zip) |
+
+### Restore a build
+
+For inspection, use the ZIP or a separate worktree. For a production rollback, restore only the game from the selected commit on top of current main. For example, to stage the original v97 file, run `git restore --source=6f1033a68365783d9937a0b4333782bf90f6339c -- index.html` in a clean checkout. Inspect the diff and test before committing. Keep later project documentation and history. An exact restoration uses the original save key. A new numbered release needs its own build number and save key.

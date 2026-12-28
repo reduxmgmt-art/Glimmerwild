@@ -1,0 +1,38 @@
+# Design rules
+
+These decisions explain the player experience. [MASTER_PROMPT.md](MASTER_PROMPT.md) contains the complete design targets. [ROADMAP.md](ROADMAP.md) separates open requirements from shipped behavior.
+
+## World and depth
+
+Use original gothic pixel art. Keep the Keeper’s silver hair, crimson cape and turquoise clasp distinct in the dark. Use warm windows and lanterns against cool dusk colors. Maintain sharp pixel edges, dimensional furnishings and readable roofs, doors, encounter grass and paths.
+
+Keep the lowered, scrolling outdoor camera, its wider framing and the 0.75 pitch factor. Keep interiors dimensional. A collision fix should leave the camera, sprites and map art alone.
+
+| Situation | Expected result |
+| --- | --- |
+| Flower clump or decoration at grass level | Walk over it. Keep encounter behavior tied to the terrain. |
+| Planter, barrel, crate, lantern or furniture | Keep its footprint solid. Its upper portion may cover the player passing behind. |
+| Accessible building rear | Allow one extra row under the roof. Keep enclosed yards closed. Enter from below only. |
+| Interior tree with a natural rear path | Allow passage behind the crown. Block crossing the trunk from either direction. No fading or shrinking near the player. |
+| Forest connected to a map edge | Keep the barrier intact, including inward bends. Protect the south edge and keep roads and trainers visible. |
+| Low garden wall | Block its occupied strip from both sides. Keep the rest of the tile usable. |
+
+Check the opening route around Scout Pim after scenery changes. Preserve visibility of NPCs and the intended possibility of the player disappearing behind tall scenery.
+
+## Controls and accessibility
+
+| Action | Keyboard | PlayStation | Xbox |
+| --- | --- | --- | --- |
+| Move or navigate | Arrows or WASD | Stick or D-pad | Stick or D-pad |
+| Action or confirm | Space | Cross | A |
+| Back when available | Escape | Circle | B |
+| Pause or resume | Enter | Options | Menu |
+
+Keep touch and mouse controls usable. A tap moves one tile. Holding continues along the grid at 170 ms per step. Allow immediate reversal and clean turns. Stop repeated movement on blur or disconnect. Preserve reduced motion, muted startup, legible menus and keyboard focus.
+
+## Combat and saves
+
+- Compare Attack with Defense for physical moves and Special Attack with Special Defense for special moves. Multiply both defending type factors. Speed resolves turn order and the player wins ties.
+- Keep Pounce at power 15. The goal is a viable neutral option against matching elements. See the roadmap for tuning still to verify.
+- Award a single pool of five times the defeated opponent’s level. Only eligible participants against that opponent share it. An eligible solo fighter gets all of it. The finisher gets the first remainder point. Skip level 100 and anyone who fainted in the battle, including revived members. No EXP for fleeing or capturing.
+- Start each numbered build fresh once. Resume it on later visits. Never erase earlier build keys to simulate a new game. Keep test and campaign progress separate. Browser saves belong to the browser and origin.

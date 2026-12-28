@@ -11,3 +11,16 @@ Connect a PlayStation or Xbox controller and press a button in the focused game.
 Use GitHub Pages with the root of the main branch as the publishing source. The homepage is the complete game. To update it, replace `index.html` with the tested HTML build, update the changelog and push to main.
 
 Progress is stored in the browser separately for each build. Increment buildVersion for each release so its first launch starts a fresh game. A hosted copy uses its own browser storage and will not automatically inherit progress from a downloaded copy.
+
+## Continue development
+
+[Play the current game](https://reduxmgmt-art.github.io/Glimmerwild/) · [Recover a previous build](CHANGELOG.md#release-checkpoints)
+
+Start with [AGENTS.md](AGENTS.md) for the development and release process. The latest numbered entry in [CHANGELOG.md](CHANGELOG.md) identifies the playable build. Documentation commits leave that number unchanged.
+
+| Question | Reference |
+| --- | --- |
+| What game are we building? | [Master prompt](MASTER_PROMPT.md) |
+| Which decisions should a change preserve? | [Design rules](DESIGN_RULES.md) |
+| Where does a feature live in the code? | [Architecture](ARCHITECTURE.md) |
+| What is missing or needs verification? | [Roadmap](ROADMAP.md) |

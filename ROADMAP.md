@@ -1,0 +1,36 @@
+# Roadmap and verification
+
+## Current audit · v97
+
+The latest release has the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
+
+| Open item | Evidence in v97 | Completion check |
+| --- | --- | --- |
+| Team thumbnails and levels | `openTeam` builds numbered name rows and battle HP. | Render a front sprite and level for every occupied row. Verify empty, reordered, active and fainted slots. |
+| Field Guide | `pauseMenu` has no guide command. | Add 73 stable form numbers, six entries per page and hidden names and art until seen. Verify that escaping or reloading retains sightings without revealing future opponents. |
+| Temporary battle effects | The damage path in `battle` handles critical hits without the five temporary stat effects. | Test Burn, Shock, Soak, Snare and Fracture on both sides. Check chance, immunity to stacking, switch and faint cleanup, turn order, damage, AI and labels. |
+| Neutral attack balance | `EFF` lacks matching-element resistance. `rollDamage` currently ranges from 0.95 to just under 1.05. | Keep Pounce at 15. Test same-element matchups and dual types. Confirm whether the requested 10% variation means total spread or ±10% before changing the roll. |
+| Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
+
+## Evidence from earlier releases
+
+- v97 simulated movement checks passed for 611 approaches across 209 rear tree tiles. Willowmere and Mosspath were visually inspected. Recheck after editing the maps or collision code.
+- Earlier checks covered 20 rear building rows, 21 home entry and exit pairs, and 16 ground flower tiles. These counts describe the tested maps.
+- Standard PlayStation and Xbox mappings passed simulated input checks. A player confirmed a physical controller worked. The hardware model was not recorded.
+
+## Playtest checklist
+
+Repeat the relevant checks for each release. Record build, platform, result and unresolved issues. No session should infer a completed playthrough from a source review.
+
+- [ ] Start with an older build's save present. Verify a fresh opening, then same-build resume. Test denied storage, competing tabs, hidden-tab saves, page exit, developer isolation and New game cancellation.
+- [ ] Reload in a house, during a fight, while learning a move, after victory and after a blackout. Verify inventory, HP, position, party order and story rewards.
+- [ ] Play the lantern quest with each starter. Check defeated trainers, the north gate, cave progression, the ferry, the three gyms and the bell. Walk the main road to every door.
+- [ ] Check the south border, Scout Pim, ground flowers, tree rows, eaves, solid props and clinic counters. Test both directions and inspect the scene during movement.
+- [ ] Exercise keyboard, touch and both controller layouts. Test a held direction, quick reversal, disconnect, menu selection, reduced motion and full screen.
+- [ ] Verify solo and shared EXP, a fainted participant, a switch, a capture at party capacity, a missed move and a Speed tie.
+- [ ] Listen through town, building, gym, battle and restored-region transitions. Check muting and player faint sounds.
+- [ ] Recheck high-level balance at levels 65 and 100 with trained parties. Earlier untrained simulations fell below the 57–63% player win target. Record assumptions and repeat trials before tuning.
+
+## Expansion
+
+Reserve RT 10 for the next route. Update the world map, encounter pools and editor together once its design is approved.
