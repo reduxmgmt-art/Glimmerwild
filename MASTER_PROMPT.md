@@ -178,7 +178,7 @@ Ordinary homes continue their town track without restarting. Share one theme per
 
 ## Opening screen
 
-Begin on a lantern-lit title screen. Offer Continue, New Game and Settings. Continue resumes the current build’s last saved map, tile or introduction. Disable it without a valid save. Use the same reset warning and safe default as the campaign. Settings opens the existing Sound and Full screen options in place. A simple fade leads into play after Continue or a confirmed new game. Do not write campaign progress from the title screen.
+Begin on a lantern-lit title screen. Offer Continue, New Game and Settings. Continue resumes the current build’s last saved map, tile or introduction. Disable it without a valid save. When there is no save, go directly into the game. For an existing save, use the campaign reset warning and safe default. Settings opens the existing Sound and Full screen options in place. A simple fade leads into play after Continue or a confirmed new game. Do not write campaign progress from the title screen.
 
 ## Saving and test tools
 
@@ -192,7 +192,7 @@ Resume from the current build’s `glimmer-vN` storage key, including intro prog
 
 After resolution keep the result. Exclude transient animation and test flags. Warn on failed writes or newer saves in another tab. For pre-expansion saves, move outdoor and gym positions to safe landing tiles while preserving the team, inventory, and story progress. Keep ordinary interior positions.
 
-Require a red reset warning with Keep playing first. Cancel preserves progress. Confirming Erase save and restart resets the story, location, party, items, sound and test settings.
+For an occupied slot, require a red reset warning with Keep playing first. Cancel preserves progress. Confirming Erase save and restart resets the story, location, party, items, sound and test settings.
 
 Keep temporary Developer Mode in Glimmerwild.html. Use a dedicated header button above the game and F2. Keep it out of the intro and Enter menu. Use separate save slots and restore campaign state on exit. Place the developer panel outside the map with Infinite HP and No Clip first. Enter always opens the standard menu. Keep travel, party and move editing, encounters, rematches, story scenes, healing, No Clip, Infinite HP, spawn markers, encounter suppression, guaranteed catches and blackout testing.
 

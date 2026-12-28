@@ -791,7 +791,7 @@ function stage(c){
 const display=c=>families[c.s][0][stage(c)-1]?.[1]||c.s;
 const fresh=()=>({map:'home',x:7,y:7,face:'n',team:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=99,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=100,worldKey='glimmer-v'+buildVersion;
 document.title='Glimmerwild v'+buildVersion;
 let testing=false;
 let S=fresh(),busy=false,fight=null,pop=null,walking=null;
@@ -1644,9 +1644,14 @@ function newGame(keepSound=false){
  reroll();if(testing){status();devHub()}else intro();
 }
 function confirmNewGame(cancel=()=>{},accept=()=>newGame()){
+ // Check the active slot at selection time, including saves made in another tab.
+ let present=lastSave!==null;
+ try{present=localStorage.getItem(saveKey())!=null}catch{}
+ if(!present)return accept();
  choose(testing?'Reset developer progress? Your campaign will be preserved.':'⚠ WARNING: START A NEW GAME?\nThis permanently erases your save: your creatures, levels, items and story progress. It cannot be undone.',[['Keep playing',cancel],[testing?'Reset developer save':'Erase save and restart',accept]]);
  panel.firstChild.className='dialogue warn';panel.firstChild.setAttribute('role','alert');
  panel.lastChild.classList.add('erase');
+ markOption(menuButtons()[0],true);
  panel.scrollIntoView({block:'nearest'});
 }
 // Progress comes from saved victories and the actual handoff, never from position.
@@ -6181,8 +6186,7 @@ function titleMenu(focus){
  titlePage('',[
   ['Continue',resume?()=>enterCampaign(false):null],
   ['New Game',()=>{
-   confirmNewGame(()=>titleMenu('new'),()=>enterCampaign(true));
-   markOption(menuButtons()[0],true)
+   confirmNewGame(()=>titleMenu('new'),()=>enterCampaign(true))
   }],
   ['Settings',()=>fieldOptions()]
  ],focus==='settings'?(resume?2:1):focus==='new'&&resume?1:0)

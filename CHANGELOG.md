@@ -1,5 +1,9 @@
 # Releases
 
+## v100
+
+New Game fades straight into the introduction when the current save slot is empty. Existing saves still require confirmation.
+
 ## v99
 
 Open on a moonlit title screen with Continue, New Game and Settings. Continue resumes this build’s campaign. New Game uses the existing reset warning. Fade into play after either choice, with reduced motion support.

@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v99
+## Current audit · v100
 
 The latest release adds a title menu and fade into play. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -13,6 +13,8 @@ The latest release adds a title menu and fade into play. It retains redesigned e
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
 
 ## Verification history
+
+- v100 simulated first launch without a warning, confirmation and cancellation with a save, and Continue using keyboard and standard gamepads.
 
 - v99 simulated keyboard and standard gamepad controls. Tested no-save launch, both reset paths, cancellation, settings navigation, return to indoor and outdoor tiles, and mid-intro resume. Browser layout, audio output and physical devices still need a live check.
 

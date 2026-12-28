@@ -4,7 +4,7 @@ The deployed game is a single [index.html](index.html). Open it directly or serv
 
 ## Title and startup
 
-`paintTitle` draws the opening landscape with its own seeded generator. `titleMenu` and `titlePage` reuse the campaign button panel, `fieldOptions` and `confirmNewGame`. The title keeps the campaign inert and suppresses lifecycle saves. `enterCampaign` locks repeated input, fades through dark, restores the panel to its dock and starts the saved scene or the opening dialogue. Normal rendering, controls and saving resume with play.
+`paintTitle` draws the opening landscape with its own seeded generator. `titleMenu` and `titlePage` reuse the campaign button panel, `fieldOptions` and `confirmNewGame`. At selection time, `confirmNewGame` checks the active storage key and skips the warning for an empty slot. The title keeps the campaign inert and suppresses lifecycle saves. `enterCampaign` locks repeated input, fades through dark, restores the panel to its dock and starts the saved scene or the opening dialogue. Normal rendering, controls and saving resume with play.
 
 ## From input to the screen
 
