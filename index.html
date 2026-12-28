@@ -790,9 +790,9 @@ function stage(c){
  return n
 }
 const display=c=>families[c.s][0][stage(c)-1]?.[1]||c.s;
-const fresh=()=>({map:'home',x:7,y:7,face:'n',team:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
+const fresh=()=>({keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=101,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=102,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1005,7 +1005,7 @@ function switchMode(){
  if(S.introPage!=null)intro();else if(testing)devHub()
 }
 function save(reset=false,state=S){
- if(onTitle)return false;
+ if(onTitle||viewing?.keeper)return false;
  if(locked&&!reset)return false;
  try{
   if(!reset&&(localStorage.getItem(saveKey())??null)!==lastSave){
@@ -1636,8 +1636,9 @@ function useItem(i,ctx){
  }]),['Back',()=>showItem(i,ctx)]]);
 }
 // Same state as a first visit, even if storage is unavailable (save shows its own warning).
-function newGame(keepSound=false){
- const start={...fresh(),introPage:0};
+function newGame(keepSound=false,keeper=null){
+ if(!testing&&!keeper)return chooseKeeper(keepSound);
+ const start={...fresh(),keeper:keeper||'boy',introPage:0};
  if(testing){devStart();Object.assign(start,S);delete start.introPage;devMarkers=true;devCatch=devPeace=false}
  save(true,start);
  viewing=null;S=start;fight=null;pop=null;walking=null;holdKey=null;shownArea=null;steps=0;
@@ -2008,6 +2009,67 @@ const starters=[
  ['Sproutling','Its leaves turn toward you instead of the window.','A new leaf uncurls against your palm.']
 ];
 let viewing=null,observatory=null;
+// The pending choice lives outside the campaign until confirmation.
+const keeperNames=['Boy','Girl'];
+function chooseKeeper(keepSound,index=0){
+ viewing={keeper:true,index,keepSound,started:performance.now(),locked:false};
+ choose('Choose your Lantern Keeper.',[
+  ['Choose '+keeperNames[index],confirmKeeper],
+  ['◀ Previous',()=>cycleStarter(-1),2],['Next ▶',()=>cycleStarter(1),1]
+ ])
+}
+function confirmKeeper(){
+ const v=viewing,name=keeperNames[v.index];
+ v.locked=true;
+ choose('Play as '+name+'? You can only change this by starting a new game.',[
+  ['Yes, choose '+name,()=>{
+   if(viewing!==v)return;
+   viewing=null;newGame(v.keepSound,name.toLowerCase())
+  }],
+  ['Go back',()=>chooseKeeper(v.keepSound,v.index)]
+ ])
+}
+document.getElementById('c').addEventListener('click',e=>{
+ const v=viewing;if(!v?.keeper||v.locked||starting)return;
+ const box=e.currentTarget.getBoundingClientRect();
+ const x=480*(e.clientX-box.left)/box.width,y=352*(e.clientY-box.top)/box.height;
+ if(y<52||y>299||Math.abs(x-240)<20)return;
+ const i=Number(x>240);
+ if(i===v.index)confirmKeeper();else chooseKeeper(v.keepSound,i)
+});
+function paintKeepers(v,now){
+ const t=motionPref?.matches?0:now/1000;
+ g.save();g.imageSmoothingEnabled=false;g.drawImage(observatory??=makeObservatory(),0,0);
+ g.textAlign='center';
+ for(let i=0;i<2;i++){
+  const selected=i===v.index,x=i?359:121,y=239,col=selected?'#76f2df':'#be8a65';
+  glow(x,153,105,selected?'#72e1dc':'#bd7962');
+  for(let j=14;j>=0;j--)disc(j===14?'#130e24':j===11||j===3?'#daa16a':j===0?col:'#37283f',x,y+j,87,16);
+  disc('#30253f',x,y,83,14);disc('#16142a',x,y,56,10);
+  for(let j=0;j<12;j++){
+   const a=j*Math.PI/6;
+   R('#fff2b4',Math.round(x+84*Math.cos(a)),Math.round(y+14*Math.sin(a)),2,2)
+  }
+  const k=selected?5:4;
+  const sprite=castSprite('keeper',0,0,0,i===1);
+  g.drawImage(sprite,x-16*k,y-38*k,32*k,40*k);
+  if(selected){
+   const top=32+Math.round(2*Math.sin(t*3));
+   for(let j=-6;j<=6;j++){const w=6-Math.abs(j);R(col,x-w,top+j,w*2+1,1)}
+   R('#fff4c6',x-1,top-2,3,5)
+  }
+  g.font='bold 21px Georgia,serif';g.fillStyle='#161224';g.fillText(keeperNames[i],x,286);
+  g.fillStyle=selected?'#94ffee':'#ffe0ab';g.fillText(keeperNames[i],x,284)
+ }
+ for(let i=0;i<26;i++){
+  const x=Math.floor(480*noise(i,81)),y=250-Math.floor((noise(i,23)*178+t*(7+i%6))%178);
+  if(Math.abs(x-121)>67&&Math.abs(x-359)>67)R(i%3?'#93e0da':'#fff9bc',x,y,2,2)
+ }
+ R('#151022',0,301,480,51);R('#b88153',0,301,480,2);
+ g.fillStyle='#fff2cd';g.font='bold 18px Georgia,serif';
+ g.fillText(v.locked?'Confirm your choice':'Choose your Keeper',240,333);
+ g.restore()
+}
 function openStarters(index=0,step=0){
  const time=performance.now();
  viewing={index,started:time,step,locked:false};
@@ -2019,7 +2081,10 @@ function openStarters(index=0,step=0){
  ])
 }
 function leaveStarters(){viewing=null;close();draw()}
-function cycleStarter(step){openStarters((viewing.index+step+3)%3,step)}
+function cycleStarter(step){
+ if(viewing.keeper)return chooseKeeper(viewing.keepSound,1-viewing.index);
+ openStarters((viewing.index+step+3)%3,step)
+}
 function confirmStarter(){
  const v=viewing,[name,,reaction]=starters[v.index];
  v.locked=true;v.step=0;
@@ -2077,6 +2142,7 @@ function makeObservatory(){
 }
 function paintStarters(now){
  const v=viewing;if(!v)return;
+ if(v.keeper)return paintKeepers(v,now);
  const reduced=motionPref?.matches,t=reduced?0:now/1000;
  const p=reduced?1:Math.min(1,Math.max(0,(now-v.started)/440)),offset=v.step*(1-p*p*(3-2*p));
  g.save();g.imageSmoothingEnabled=false;g.drawImage(observatory??=makeObservatory(),0,0);
@@ -3086,10 +3152,15 @@ const wardrobe={
 function person(tx,ty,id,face='s'){
  const hero=id==='keeper', stride=hero&&voyage&&(voyage.elapsed<1190||voyage.elapsed>4400)?(Math.floor(voyage.elapsed/155)%2?1:-1):hero&&walking&&walking.p<.76?(steps%2?1:-1):0;
  const breath=hero&&!walking?breathPose():0;
- const angle=turn[hero&&!voyage?S.face:face]??0,key='cast/'+id+'/'+stride+'/'+breath;
+ const angle=turn[hero&&!voyage?S.face:face]??0;
  const x=tx*32,y=ty*32;
  oval('#21152880',x+16,y+28,13,4);
  g.imageSmoothingEnabled=false;
+ const sprite=castSprite(id,angle,stride,breath,hero&&S.keeper==='girl');
+ g.drawImage(sprite,x,y-6-(stride?1:0))
+}
+function castSprite(id,angle,stride,breath,girl=false){
+ const hero=id==='keeper',key='cast/'+(girl?'keeper-girl':id)+'/'+stride+'/'+breath;
  let sprite=portraits.get(key+'/'+angle);
  if(!sprite){
  const [skin,hair,coat,trim,...tags]=wardrobe[id].split(' ').map((v,i)=>i<4?'#'+v:v);
@@ -3117,7 +3188,7 @@ function person(tx,ty,id,face='s'){
   b(coat,s*7,6,-swing,2.6,4,3);
   b(hero?boot:skin,s*7,9,-swing,2,2.2,2);
   b(trim,s*7,7,-swing,2.6,1,3);
-  b(has('armor')?metal:trim,s*6.4,3,-swing*.4,has('armor')?4.4:3,2.8,4);
+  b(has('armor')?metal:trim,s*6.4,3,-swing*.4,girl?3.6:has('armor')?4.4:3,2.8,4);
   if(has('armor'))b(brass,s*7,4,-swing*.4,4,.75,4);
   taper(has('robe')?trim:coat,s*3,7,1,s*5,12,1,2,3,2.6);
   b(brass,s*2,5,4.4,.8,2,.8)
@@ -3134,16 +3205,44 @@ function person(tx,ty,id,face='s'){
   b(hero?'#5cdacc':'#ba7351',s*3.4,-4,9.3,1,1,1);
   b(edge,s*3.6,-7,8.3,2,.65,1);
   b('#ce765c',s*5,-2.8,7.6,1.3,.55,.6);
-  if(!has('bald'))taper(hair,s*7,-10,4,s*8,has('bob')?2:-2,5,3,3,1);
+  if(!girl&&!has('bald'))taper(hair,s*7,-10,4,s*8,has('bob')?2:-2,5,3,3,1);
   if(has('long')||has('braids'))for(let i=0;i<5;i++)b(hair,s*(8+i*.5),-5+i*3,-2,has('long')?4:2.4,2.7,3);
   if(has('curls'))for(let i=0;i<4;i++)b(hair,s*(7+i%2*2),-10+i*3,1,3,3,4)
  }
  b('#793e44',0,-1.6,8,1.3,.55,1);
  if(!has('bald')){
   b(hair,0,-11,1,9.6,5.5,8);
-  for(let i=-2;i<=2;i++)taper(hair,i*3,-12,6,i*3-1,-8+(i===0?2:0),8,3,2.6);
+  if(!girl)for(let i=-2;i<=2;i++)taper(hair,i*3,-12,6,i*3-1,-8+(i===0?2:0),8,3,2.6);
  }else b(skin,0,-10,1,8,5,7);
- if(hero){
+ if(girl){
+  const shade='#9d92c8',pearl='#fff2ec',ruby='#c42852',aqua='#51f9e7';
+  // Swept silver fringe, temple curls and a gold star clasp.
+  taper(hair,-4,-13,5,2,-9,8,3.6,3,1.8);
+  taper('#d1c9ef',5,-13,5,-3,-7.6,9,3,2.6,.75);
+  taper(pearl,3,-14,4,-3,-10,9,1.5,1.1,.5);
+  for(const s of sides){
+   taper(hair,s*7,-10,4,s*8.7,1,6,2.7,2.4,1.4);
+   taper(shade,s*8.7,1,6,s*6,4,7,1.45,1.2);
+   b(edge,s*4,-6.4,9,2.1,.68,.9);
+   b(pearl,s*3.1,-5,9.9,.59,.59,.6);
+   b('#dd7e71',s*5,-2.7,8,1.3,.68,.7);
+   taper('#493361',s*3,7,3,s*6.4,12,3,2,2.3,2);
+   b(brass,s*5.5,11.7,3,3,.75,2.2)
+  }
+  b(brass,7,-9,7.5,3,.9,1.5);b(brass,7,-9,7.5,1,3,1.5);
+  b(aqua,7,-9,9,1.2,1.4,1);
+  // Ribbon and long high ponytail; the tips move with the stride.
+  b(shade,0,-11,-8,5,5,4);
+  taper(hair,0,-13,-9,4,-7,-11,4,3.6,4.5);
+  taper(hair,4,-7,-11,7+stride,3,-10,4.5,3.5,3.3);
+  taper('#c1b7e5',7+stride,3,-10,10+stride,9,-9,3.2,3,1);
+  taper(pearl,3,-9,-14,7+stride,2,-13,1,1);
+  for(const s of sides){
+   taper(ruby,s*2,-13,-9,s*5,-12,-9,2.6,3.2,3.4);
+   taper(trim,s*2,-12,-9,s*9,-6,-9,1.8,1.7);
+  }
+  b(brass,0,-13,-12,2.4,2.5,1.8);b(aqua,0,-13,-14,1.4,1.5,1);
+ }else if(hero){
   for(let s of sides){
    taper(hair,s*4,-10,-3,s*12,-15,-5,4,4);
    taper(hair,s*6,-7,-4,s*12,-5,-6,3.5,4);
@@ -3164,7 +3263,7 @@ function person(tx,ty,id,face='s'){
  if(has('hood')){b(trim,0,-9,-2,11,8.5,10);for(let s of sides)b(trim,s*8,-5,3,3.2,7,4);b(trim,0,-11,6,9,3,5)}
  if(has('crystal'))taper(mint,0,-11,10,0,-18,8,2.8,2);
  if(has('admiral')){b(coat,0,-12,2,12,5,9);for(let s of sides)taper(coat,s*7,-11,4,s*13,-16,3,4,3);b(brass,0,-12,10,2,3,1)}
- if(has('crown')||has('antlers')){b(brass,0,-10,2,10,1.5,8);for(let i=-2;i<=2;i++)taper(brass,i*4,-10,8-i*i,i*5,-17+Math.abs(i%2)*3,8-i*i,2,1.6);b('#e12c5a',0,-11,10,1.4,2,1)}
+ if(has('crown')||has('antlers')){b(brass,0,-10,2,10,1.5,8);if(!girl)for(let i=-2;i<=2;i++)taper(brass,i*4,-10,8-i*i,i*5,-17+Math.abs(i%2)*3,8-i*i,2,1.6);b('#e12c5a',0,-11,10,1.4,2,1)}
  if(has('straw')||has('mushroom')){let cap=has('straw')?trim:'#bf3746';b(cap,0,-10,0,14,2,12);b(cap,0,-12,0,11,5.5,10);for(let i=-1;i<=1;i++)b(has('straw')?coat:snow,i*6,-13,9-i*i*2,2,1.6,2)}
  if(has('cane')||has('rod')||has('spear')||has('bow')){
   let tip=has('cane')?4:-9;b('#ad693c',-11,(tip+15)/2,3,1.2,(15-tip)/2,1.2);
@@ -3180,7 +3279,7 @@ function person(tx,ty,id,face='s'){
  }
  sprite=renderModel(key,parts,angle,true)
  }
- g.drawImage(sprite,x,y-6-(stride?1:0))
+ return sprite
 }
 // Each family has a coat, shadow, luminous marking and iris. Shape changes follow evolution.
 const heraldry={"Mossnut":"779455 452b43 f4c358 9dff98","Wickbat":"874566 301d43 ff8647 fff178","Rivetick":"407185 272139 e7a557 aaffee","Brinell":"5370ba 32234f 8aefe8 ffe587","Quillfin":"327f92 1e3159 f5af83 83fff9","Sootram":"9b5045 392439 ffbd55 ff712e","Wispowl":"8681b7 342b53 f0d7a4 87fff8","Voltwig":"565493 272043 fdd455 74ffff","Tidecoil":"236678 182847 a58af7 92ffcf","Vesperyn":"dad2d8 422854 e4a14b 5dfbff",
@@ -5168,7 +5267,7 @@ function draw(){
   if(pop){const foeHit=pop.c===fight.foe,node=document.createElement('span');node.className='hit';node.textContent='−'+pop.n;node.style.left=foeHit?'79%':'34%';node.style.top=foeHit?'15%':'52%';overlay.append(node)}
   return;
  }
- if(viewing){document.getElementById('area').textContent='First partner';document.getElementById('arrival').textContent='';return paintStarters(performance.now())}
+ if(viewing){document.getElementById('area').textContent=viewing.keeper?'Lantern Keeper':'First partner';document.getElementById('arrival').textContent='';return paintStarters(performance.now())}
  if(spawnMap!==S.map)reroll();
  paintWorld(false);
 }
@@ -5876,7 +5975,7 @@ function handleGameKey(e,source){
   if(pauseRoot&&key==='Enter')return resumePlay();
   const buttons=menuButtons();
   const target=buttons.includes(cursor)?cursor:buttons[0];
-  if(target&&(onTitle||space||target.classList.contains('advance')))target.click();
+  if(target&&(onTitle||viewing?.keeper||space||target.classList.contains('advance')))target.click();
   return
  }
  if(key==='Enter'){

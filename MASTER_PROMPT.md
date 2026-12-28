@@ -178,7 +178,9 @@ Ordinary homes continue their town track without restarting. Share one theme per
 
 ## Opening screen
 
-Begin on a lantern-lit title screen. Offer Continue, New Game and Settings. Continue resumes the current build’s last saved map, tile or introduction. Disable it without a valid save. When there is no save, go directly into the game. For an existing save, use the campaign reset warning and safe default. Settings opens the existing Sound and Full screen options in place. A simple fade leads into play after Continue or a confirmed new game. Do not write campaign progress from the title screen.
+Begin on a lantern-lit title screen. Offer Continue, New Game and Settings. Continue resumes the current build’s last saved map, tile or introduction. Disable it without a valid save. When there is no save, skip the erase warning and go straight to Keeper selection. For an existing save, use the campaign reset warning and safe default. Settings opens the existing Sound and Full screen options in place. A simple fade leads into play after Continue or a confirmed new game. Do not write campaign progress from the title screen.
+
+On New Game only, show Boy and Girl in the starter observatory. Let players browse with left and right, tap a Keeper, and confirm or go back. Do not overwrite an existing campaign until the new choice is confirmed. Save the selected Keeper before the family introduction. Continue must restore the same character without prompting. Only a new campaign can change this choice. Keep starter selection independent.
 
 ## Saving and test tools
 

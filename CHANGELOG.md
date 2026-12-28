@@ -1,5 +1,9 @@
 # Releases
 
+## v1.2
+
+Choose Boy or Girl in the observatory before the family introduction. Confirm the choice once per campaign. Continue restores your Keeper. Both use identical movement, combat and progression rules.
+
 ## v1.1
 
 Walk behind 36 more trees near map boundaries, including five in southeast Willowmere. The outermost trees and Scout Pim’s checkpoint remain solid. The opening screen and browser title show the dotted release number.

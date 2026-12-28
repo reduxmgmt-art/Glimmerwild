@@ -1,8 +1,8 @@
 # Roadmap and verification
 
-## Current audit · v1.1
+## Current audit · v1.2
 
-The latest release adds a title menu and fade into play. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
+The latest release adds one-time Keeper selection to New Game. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
 | Open item | Evidence in v98 | Completion check |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ The latest release adds a title menu and fade into play. It retains redesigned e
 
 ## Verification history
 
+- v1.2 simulated both Keeper choices, confirmation and back, saved intro and outdoor resume, starter selection, campaign reset, keyboard, taps and standard gamepad layouts. Checked the Keeper screen and Willowmere render.
 - v1.1 tested 705 tree approaches across the world, reached the southeast trees from home and verified that Scout Pim still gates Mosspath.
 - v1.0 (previously v100) simulated first launch without a warning, confirmation and cancellation with a save, and Continue using keyboard and standard gamepads.
 

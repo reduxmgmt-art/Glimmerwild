@@ -21,7 +21,11 @@ Check the opening route around Scout Pim after scenery changes. Preserve visibil
 
 ## Opening menu
 
-Show Continue, New Game and Settings over the moonlit village. Disable Continue until this build has a readable save. Start immediately if the slot is empty. For an existing save, reuse the confirmation with Keep playing selected first. Cancel returns to the title. Keep Settings within the title screen and preserve the selected sound and screen mode into play. Fade only when entering the campaign. Respect reduced motion.
+Show Continue, New Game and Settings over the moonlit village. Disable Continue until this build has a readable save. Go to Keeper selection without a reset warning if the slot is empty. For an existing save, reuse the confirmation with Keep playing selected first. Cancel returns to the title. Keep Settings within the title screen and preserve the selected sound and screen mode into play. Fade only when entering the campaign. Respect reduced motion.
+
+## Keeper selection
+
+Offer Boy and Girl only on New Game. Keep the Girl’s swept silver ponytail, crimson ribbon, star hairpin, turquoise clasp and gold-edged tunic. Use the same footprint, camera and progression for both. The choice is fixed upon confirmation. Never add a mid-campaign toggle.
 
 ## Controls and accessibility
 

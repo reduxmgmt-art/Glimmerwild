@@ -2,7 +2,7 @@
 
 An offline fantasy creature RPG. Open `index.html` in a browser to play. All game code, pixel art and sound are included.
 
-Choose New Game to begin or Continue to resume a save from this build. Settings controls sound and full screen. Use arrows and Enter or Space on the title screen.
+Choose New Game to select Boy or Girl. Browse with left and right and confirm with Space, Cross or A. Continue resumes this build’s campaign with the same Keeper. Starting a new campaign is the only way to change your selection. Settings controls sound and full screen. Use arrows and Enter or Space on the title screen.
 
 Move with WASD or the arrow keys. Space interacts, Enter opens the menu and F toggles full screen. On-screen controls support touch.
 

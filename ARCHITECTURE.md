@@ -6,6 +6,10 @@ The deployed game is a single [index.html](index.html). Open it directly or serv
 
 `paintTitle` draws the opening landscape with its own seeded generator. `titleMenu` and `titlePage` reuse the campaign button panel, `fieldOptions` and `confirmNewGame`. At selection time, `confirmNewGame` checks the active storage key and skips the warning for an empty slot. The title keeps the campaign inert and suppresses lifecycle saves. `enterCampaign` locks repeated input, fades through dark, restores the panel to its dock and starts the saved scene or the opening dialogue. Normal rendering, controls and saving resume with play.
 
+## Keeper identity
+
+`chooseKeeper` holds a provisional choice in `viewing` and `paintKeepers` reuses the starter observatory. Automatic saves are suspended during selection. `confirmKeeper` passes the chosen identity to `newGame`, which stores `S.keeper` with the introduction. Existing records without an identity default to Boy. `castSprite` caches the models separately and `person` applies the saved choice to interior, exterior and voyage scenes.
+
 ## From input to the screen
 
 1. `handleGameKey`, `pollPads` and `useDirection` route keyboard, standard gamepad and pointer actions. `choose` creates menu buttons. `navigateMenu` and `markOption` manage focus. Inspect `pauseMenu` for field commands and `openTeam` for the six slots.
