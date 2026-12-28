@@ -1,5 +1,9 @@
 # Releases
 
+## v99
+
+Open on a moonlit title screen with Continue, New Game and Settings. Continue resumes this build’s campaign. New Game uses the existing reset warning. Fade into play after either choice, with reduced motion support.
+
 ## v98
 
 All 44 evolutions now gain distinct shapes and colors. Compare both forms after the level-up panels, then continue to any move choices. Species, stats, move schedules and evolution levels are unchanged.

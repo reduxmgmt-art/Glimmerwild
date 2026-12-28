@@ -183,10 +183,50 @@ html.expanded{overflow:hidden;background:#141221}
 #panel.dev-panel .dialogue{color:#a6f2db}
 #panel.dev-panel button.list{min-height:34px;margin:3px 0;padding-block:5px}
 button canvas.supply{display:inline-block;width:32px;height:32px;margin:-5px 9px -5px -4px;vertical-align:middle;image-rendering:pixelated;box-shadow:none;border:0;pointer-events:none}
+body:has(#opening:not([hidden])){overflow:hidden}
+#opening[hidden],#startFade[hidden]{display:none}
+#opening{position:fixed;inset:0;overflow:auto;z-index:50;background:#110f25;isolation:isolate;text-align:center}
+#titleArt{position:fixed;inset:0;width:100%;height:100%;border:0;border-radius:0;image-rendering:pixelated;pointer-events:none;z-index:-2}
+#opening::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,#1a112015 35%,#08051566 100%);pointer-events:none;z-index:-1}
+#titleStack{min-height:100%;padding:clamp(18px,12vh,130px) 12px 28px;display:flex;align-items:center;flex-direction:column}
+#opening h1{font:700 clamp(40px,min(12vw,13vh),120px)/1.08 Georgia,serif;color:#ffe6a7;letter-spacing:-.045em;text-shadow:0 2px #bb7243,0 5px #49223c,0 7px 14px #100a22}
+#opening .legend{display:flex;align-items:center;justify-content:center;gap:.9em;color:#fff0c3;text-shadow:0 2px 5px #190a20,0 1px #230f31;text-transform:uppercase;letter-spacing:.28em;font:600 clamp(10px,1.9vh,17px)/1.6 Georgia,serif;margin-top:10px}
+#opening .legend::before,#opening .legend::after{content:"";width:clamp(18px,6vw,100px);height:1px;background:#fbcf7c;box-shadow:0 1px #4c2d45}
+#opening #panel{width:min(84vw,clamp(265px,38vh,362px));margin:clamp(26px,11vh,124px) 0 0;padding:14px 18px;min-height:0;border:2px solid #c39056;outline:3px solid #1a132a;box-shadow:inset 0 0 0 4px #21172c,inset 0 0 0 5px #765264,0 12px 34px #0e0a1ec4;background:linear-gradient(#37243af7,#18182dfc)}
+#opening #panel:has(.warn){width:min(92vw,415px)}
+#opening #panel .dialogue:empty{display:none}
+#opening #panel .dialogue{font:700 21px/1.35 Georgia,serif;color:#ffd993}
+#opening #panel .warn{font:600 15px/1.45 system-ui;color:#fff1dc}
+#opening #panel button{position:relative;margin:6px 0;padding:8px 5px;text-align:center;min-height:clamp(43px,6.4vh,57px);font:600 clamp(17px,2.6vh,22px) Georgia,serif;color:#ffe4af;background:#281e33;border:1px solid #80575c;touch-action:manipulation}
+#opening #panel button:disabled{color:#ad9eae;border-color:#514051;background:#20192c;cursor:default}
+#opening #panel button:not(:disabled):hover{border-color:#ffe09a;color:white;background:#57364a}
+#opening #panel button.key-choice{color:#30192b;background:linear-gradient(#fff0bf,#edbb76);border-color:#fff4cd;outline:1px solid #d68e57}
+#opening #panel button.key-choice:before{position:absolute;left:7%;top:50%;transform:translateY(-50%);margin:0}
+#opening #panel button.erase{background:#891f35;color:#fff4eb;font-size:16px}
+#opening #panel button.erase:before{display:none}
+#opening #panel button.erase.key-choice{background:#b92a43;outline:2px solid #ffecd1}
+#titleHint{font-size:13px;color:#fff0cf;background:#141022d9;padding:5px 12px;border-radius:4px;max-width:350px;margin:17px 0 0}
+#titleHint:empty,#opening #panel:has(.warn) + #titleHint{display:none}
+#startFade{position:fixed;inset:0;z-index:2147483647;background:#090716;opacity:0;transition:opacity .34s ease-in-out}
+@media(max-height:540px){
+ #titleStack{padding:12px}
+ #opening h1{font-size:min(11vw,11vh)}
+ #opening .legend{margin-top:3px}
+ #opening #panel{margin-top:14px;padding:7px 12px}
+ #opening #panel button{min-height:36px;font-size:16px;padding:5px}
+ #opening #panel .warn{font-size:13px;padding:5px}
+ #titleHint{margin-top:9px}
+}
+@media(prefers-reduced-motion:reduce){#startFade{transition:none}}
 </style>
 </head>
 <body>
-<main>
+<section id="opening" aria-label="Main menu">
+<canvas id="titleArt" aria-hidden="true"></canvas>
+<div id="titleStack"><div><h1>Glimmerwild</h1><div class="legend">The Lantern Keeper</div></div><div id="titleHint" role="status"></div></div>
+</section>
+<div id="startFade" hidden></div>
+<main inert>
 <header><div><h1>Glimmerwild</h1><span class="subtitle" id="modeName">The Lantern Keeper</span></div><span id="area"></span><button type="button" id="expand" aria-pressed="false" title="Toggle full screen (F)">Full screen</button><button type="button" id="devButton" aria-keyshortcuts="F2" title="Developer Mode (F2)">Developer Mode</button></header>
 <div id="scene"><canvas id="c" width="480" height="352" aria-label="Game map"></canvas><div id="overlay"></div><div id="speech" hidden aria-hidden="true"></div><div id="arrival" role="status" aria-live="polite"></div></div>
 <section class="controls" aria-label="Game controls">
@@ -751,7 +791,7 @@ function stage(c){
 const display=c=>families[c.s][0][stage(c)-1]?.[1]||c.s;
 const fresh=()=>({map:'home',x:7,y:7,face:'n',team:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=98,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=99,worldKey='glimmer-v'+buildVersion;
 document.title='Glimmerwild v'+buildVersion;
 let testing=false;
 let S=fresh(),busy=false,fight=null,pop=null,walking=null;
@@ -862,6 +902,7 @@ function drain(c,from,msg,next){
  };
  requestAnimationFrame(step);
 }
+let onTitle=true,starting=false;
 let lastSave=null,locked=false;
 function warning(message){
  const el=document.getElementById('saveNotice');
@@ -961,6 +1002,7 @@ function switchMode(){
  if(S.introPage!=null)intro();else if(testing)devHub()
 }
 function save(reset=false,state=S){
+ if(onTitle)return false;
  if(locked&&!reset)return false;
  try{
   if(!reset&&(localStorage.getItem(saveKey())??null)!==lastSave){
@@ -1045,7 +1087,8 @@ function fieldOptions(index=0){
   ['Sound: '+(muted?'off':'on'),toggle('snd',0)],
   [expanded?'Exit full screen':'Full screen',()=>{toggleScreen();fieldOptions(1)}]
  ];
- opts.push(['Back',()=>pauseMenu(3)]);
+ opts.push(['Back',()=>onTitle?titleMenu('settings'):pauseMenu(3)]);
+ if(onTitle)return titlePage('Settings',opts,index);
  displayMenu('Options',opts,index,false)
 }
 function enterFieldMenu(){
@@ -1127,7 +1170,7 @@ function updateArrival(){
  host.append(card);
 }
 function status(){
- if(busy)return;
+ if(onTitle||busy)return;
  const guide={
   home:S.team.length?'Visit your family or step out through the rug.':'Leave through the rug. Head northwest to Wren’s purple-roofed lab.',
   willow:!S.team.length?'Meet Professor Wren in the purple-roofed lab.':northHint(),
@@ -1590,18 +1633,18 @@ function useItem(i,ctx){
  }]),['Back',()=>showItem(i,ctx)]]);
 }
 // Same state as a first visit, even if storage is unavailable (save shows its own warning).
-function newGame(){
+function newGame(keepSound=false){
  const start={...fresh(),introPage:0};
  if(testing){devStart();Object.assign(start,S);delete start.introPage;devMarkers=true;devCatch=devPeace=false}
  save(true,start);
  viewing=null;S=start;fight=null;pop=null;walking=null;holdKey=null;shownArea=null;steps=0;
  clipOrigin=null;syncClip();setInfinite(false);
- muted=true;document.getElementById('snd').textContent='Sound: off';
+ if(!keepSound){muted=true;document.getElementById('snd').textContent='Sound: off'}
  soundLevel();
  reroll();if(testing){status();devHub()}else intro();
 }
-function confirmNewGame(cancel=()=>{}){
- choose(testing?'Reset developer progress? Your campaign will be preserved.':'⚠ WARNING: START A NEW GAME?\nThis permanently erases your save: your creatures, levels, items and story progress. It cannot be undone.',[['Keep playing',cancel],[testing?'Reset developer save':'Erase save and restart',newGame]]);
+function confirmNewGame(cancel=()=>{},accept=()=>newGame()){
+ choose(testing?'Reset developer progress? Your campaign will be preserved.':'⚠ WARNING: START A NEW GAME?\nThis permanently erases your save: your creatures, levels, items and story progress. It cannot be undone.',[['Keep playing',cancel],[testing?'Reset developer save':'Erase save and restart',accept]]);
  panel.firstChild.className='dialogue warn';panel.firstChild.setAttribute('role','alert');
  panel.lastChild.classList.add('erase');
  panel.scrollIntoView({block:'nearest'});
@@ -5106,6 +5149,7 @@ function paintBattle(now){
   creature(fight.me,130,bodyCenter(fight.me,true),3);
 }
 function draw(){
+ if(onTitle)return;
  if(voyage){document.getElementById('speech').hidden=true;return paintVoyage()}
  syncDevButton();syncClip();updateArrival();
  overlay.textContent="";
@@ -5794,10 +5838,11 @@ function paintWorld(paintOnly){
 const KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
 addEventListener('keydown',handleGameKey);
 function handleGameKey(e,source){
+ if(starting){e.preventDefault();return}
  if(recovering||voyage&&!motionPref?.matches)return;
  if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
  const key=e.key.length===1?e.key.toLowerCase():e.key;
- if(key==='F2'){e.preventDefault();if(!e.repeat)devButton.click();return}
+ if(key==='F2'){e.preventDefault();if(!onTitle&&!e.repeat)devButton.click();return}
  if(e.target===devButton&&(key==='Enter'||key===' '))return;
  const k=KEYS[key];
  if(viewing&&!viewing.locked&&Array.isArray(k)&&k[0]){
@@ -5824,7 +5869,7 @@ function handleGameKey(e,source){
   if(pauseRoot&&key==='Enter')return resumePlay();
   const buttons=menuButtons();
   const target=buttons.includes(cursor)?cursor:buttons[0];
-  if(target&&(space||target.classList.contains('advance')))target.click();
+  if(target&&(onTitle||space||target.classList.contains('advance')))target.click();
   return
  }
  if(key==='Enter'){
@@ -5968,7 +6013,7 @@ if(typeof navigator!=='undefined'&&typeof navigator.getGamepads==='function'){
 const expandButton=document.getElementById('expand');
 let expanded=false;
 function fitScene(){
- if(!expanded)return;
+ if(onTitle||!expanded)return;
  const root=document.documentElement,main=document.querySelector('main');
  const css=getComputedStyle(main),header=main.querySelector('header');
  const room=main.clientHeight-header.offsetHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)-parseFloat(css.rowGap);
@@ -6008,6 +6053,7 @@ addEventListener('keydown',e=>{
  }
 });
 function resizeScene(){
+ if(onTitle){paintTitle();return}
  fitScene();
  const canvas=document.getElementById('c'),scale=expanded?Math.min(5,Math.max(2,Math.ceil((canvas.clientWidth||480)*(window.devicePixelRatio||1)/480))):Math.max(2,window.devicePixelRatio||1);
  const width=Math.round(480*scale),height=Math.round(352*scale);
@@ -6015,10 +6061,154 @@ function resizeScene(){
  if(canvas.height!==height)canvas.height=height;
  g.imageSmoothingEnabled=false;g.setTransform(canvas.width/480,0,0,canvas.height/352,0,0);draw();
 }
+// A separate, seeded title landscape. Never consume campaign encounter rolls.
+function paintTitle(){
+ const art=document.getElementById('titleArt'),p=art.getContext('2d');
+ const W=art.width=Math.max(210,Math.min(1050,Math.round(innerWidth*400/innerHeight))),H=art.height=400;
+ let seed=119;
+ function roll(n){seed=(1664525*seed+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+ function rect(x,y,w,h,c){p.fillStyle=c;p.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+ function oval(x,y,w,h,c){
+  for(let a=-h;a<=h;a++){const u=Math.round(w*Math.sqrt(1-a*a/(h*h)));rect(x-u,y+a,u*2+1,1,c)}
+ }
+ function halo(x,y,r,col){
+  const f=p.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,col);f.addColorStop(1,col.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,f)
+ }
+ const sky=p.createLinearGradient(0,0,0,285);
+ ['#100e26','#211741','#47326c','#90609a','#f7a574'].forEach((c,i)=>sky.addColorStop(i/4,c));rect(0,0,W,H,sky);
+ for(let i=0;i<W*.66;i++){
+  const x=roll(W),y=roll(185);rect(x,y,1,1,['#ffebba','#cfadcf','#756191'][roll(3)]);
+  if(i%21===0){rect(x-1,y,3,1,'#ffe5ac');rect(x,y-2,1,5,'#ffe5ac');halo(x,y,7,'#ffcb7144')}
+ }
+ const mx=Math.round(W*(W<325 ? .72 : .764)),my=W<325?121:W<490?137:112;
+ halo(mx,my,99,'#ffdbaa63');oval(mx,my,29,29,'#ffc876');oval(mx,my-1,28,28,'#ffedbc');
+ for(let i=0;i<28;i++){const x=roll(36)-18,y=roll(36)-18;if(x*x+y*y<430)oval(mx+x,my+y,2+roll(5),1+roll(3),'#f1ba8544')}
+ for(let i=0;i<55;i++){
+  const x=roll(W),y=123+roll(96);
+  for(let j=0;j<6;j++)rect(x+roll(46)-23,y+roll(7),10+roll(53),1+roll(3),'#e995ba25')
+ }
+ for(let l=0;l<3;l++){
+  let jag=0;
+  for(let x=0;x<W;x++){
+   jag=jag*.93+roll(5)-2;
+   const y=176+l*32+Math.sin(x*.024+l*4)*21+Math.sin(x*.053+l)*10+jag;
+   rect(x,y,1,300,['#654975','#49385f','#30274e'][l]);
+   if(l>0&&roll(3)===0)rect(x,y-roll(8),1,10,l===1?'#49385f':'#30274e')
+  }
+ }
+ function tower(x,y,w,h,spire){
+  const roof=y-h;
+  rect(x-w,roof,2*w,h,'#251e3b');rect(x+2,roof,w-2,h,'#49334e');
+  for(let i=0;i<spire;i++){
+   const a=Math.floor((w+4)*Math.pow(1-i/spire,1.55));
+   rect(x-a,roof-i,a*2+1,1,'#201933');rect(x+a,roof-i,1,1,'#c78170')
+  }
+  rect(x,roof-spire-5,1,8,'#18192f');rect(x-1,roof-spire-2,3,2,'#ffca79');
+  rect(x-w-2,roof,2*w+4,2,'#72506a');
+  for(let j=roof+5;j<y-3;j+=9)for(let i=x-w+3;i<x+w-1;i+=5)if(roll(3)){
+   rect(i,j,2,4,'#f8a45b');rect(i,j+1,1,2,'#fff0a5');halo(i,j,6,'#ff95505a')
+  }
+ }
+ const keep=Math.round(W*.24);
+ tower(keep-26,249,8,47,30);tower(keep+17,252,8,65,38);tower(keep,251,13,86,47);
+ tower(keep-12,247,8,54,23);tower(keep+34,252,9,42,30);
+ for(let j=0;j<25;j++)tower(roll(W),259,5+roll(8),9+roll(16),8+roll(15));
+ rect(0,259,W,141,'#282449');
+ for(let i=0;i<W*2;i++){
+  const x=roll(W),y=roll(92),light=Math.abs(x-mx)<(8+y*.23)&&roll(3);
+  rect(x,260+y,2+roll(17),1,light?'#f0a37988':roll(5)?'#83569544':'#54458477')
+ }
+ function pine(x,y,h,col,rim){
+  rect(x-2,y-h*.7,4,h*.7,col);
+  for(let j=0;j<7;j++){
+   const max=h*(.17+j*.015);
+   for(let k=0;k<max;k++){
+    const w=Math.round(k*.79*(.65+j*.08)+roll(3));
+    const v=y-h+j*h*.105+k;
+    rect(x-w,v,2*w+1,2,col);
+    if(roll(3))rect(x+(x<W/2?w-2:-w),v,2,1,rim)
+   }
+  }
+ }
+ for(let i=0;i<W/3;i++){
+  const x=roll(W),edge=Math.abs(x/W-.5)*2;
+  pine(x,265,10+roll(13)+Math.floor(edge**5*95),'#191933','#453666')
+ }
+ for(let x=0;x<W;x++){
+  const d=Math.abs(x/W-.5)*2;
+  const y=362-86*d*d+Math.sin(x*.06)*4+roll(6);
+  rect(x,y,1,400-y,'#151427');rect(x,y,1,roll(8)+2,'#343157')
+ }
+ for(const side of [-1,1]){
+  const X=v=>side<0?v:W-v;
+  for(let i=0;i<9;i++)pine(X(roll(Math.floor(W*.16))),320+roll(44),101+roll(154),'#121329','#322751');
+  pine(X(6),361,369,'#0d1021','#262345');
+  for(let j=0;j<105;j++){
+   const x=X(roll(Math.floor(W*.32))),y=340+roll(56);
+   rect(x,y,1,roll(10)+6,'#39455a');oval(x,y,2,1,['#a467ad','#5463aa','#6967af','#d997a3'][roll(4)])
+  }
+ }
+ // Brass lamp, stepped roof, amber panes and a keeper's turquoise clasp.
+ function lamp(x,y,k){
+  function bar(a,b,w,h,col){rect(x+a*k,y+b*k,w*k,h*k,col)}
+  bar(-3,0,6,62,'#100e20');bar(-2,0,1,56,'#7f4a40');
+  for(const j of [6,10,48,52])bar(-5,j,10,2,'#975940');
+  bar(-10,-32,20,33,'#241327');bar(-8,-31,16,28,'#d76630');bar(-7,-29,14,23,'#ffb845');
+  bar(-5,-28,10,20,'#fff1a0');bar(-3,-24,6,15,'#fffddd');
+  for(const a of [-6,5])bar(a,-31,1,29,'#844134');
+  for(let i=0;i<6;i++){bar(-14+i*2,-34-i*2,28-4*i,2,'#241327');bar(-14+i*2,-34-i*2,5,1,'#d69952')}
+  bar(-1,-50,2,8,'#bc7045');bar(-12,-34,24,1,'#ffc054');bar(-11,-3,22,2,'#bc7045');
+  bar(-2,-1,4,4,'#262135');bar(-1,0,2,2,'#87fff3');
+  halo(x,y-17*k,49*k,'#ff94354a');halo(x,y-17*k,22*k,'#ffd34c54')
+ }
+ lamp(Math.round(W*.12),309,1.6);lamp(Math.round(W*.89),322,2.4);
+ for(let i=0;i<70;i++){
+  const x=roll(W),y=196+roll(189);
+  if(Math.abs(x-W/2)<W*.17)continue;
+  halo(x,y,7,'#ffb43555');rect(x,y,1+roll(2),1+roll(2),'#ffda7e')
+ }
+}
+const opening=document.getElementById('opening'),playSurface=document.querySelector('main');
+function titlePage(title,entries,index){
+ choose(title,entries);
+ const stack=document.getElementById('titleStack');
+ stack.append(panel,document.getElementById('titleHint'));
+ markOption(menuButtons()[index]||menuButtons()[0],true)
+}
+function titleMenu(focus){
+ const resume=lastSave!==null&&!locked;
+ document.getElementById('titleHint').textContent=locked?'Save unavailable. Check browser storage before starting.':resume?'': 'No save yet for this build';
+ titlePage('',[
+  ['Continue',resume?()=>enterCampaign(false):null],
+  ['New Game',()=>{
+   confirmNewGame(()=>titleMenu('new'),()=>enterCampaign(true));
+   markOption(menuButtons()[0],true)
+  }],
+  ['Settings',()=>fieldOptions()]
+ ],focus==='settings'?(resume?2:1):focus==='new'&&resume?1:0)
+}
+function enterCampaign(restart){
+ if(starting)return;
+ starting=true;stopHold();opening.inert=true;busy=true;
+ const fade=document.getElementById('startFade'),ms=motionPref?.matches?0:360;
+ fade.hidden=false;
+ void fade.offsetWidth;
+ fade.style.opacity='1';
+ setTimeout(()=>{
+  opening.hidden=true;onTitle=false;dock.append(panel);playSurface.inert=false;
+  busy=false;shownArea=null;
+  if(restart)newGame(true);
+  else if(S.introPage!=null)intro();
+  else status();
+  resizeScene();syncAmbient();
+  fade.style.opacity='0';
+  setTimeout(()=>{fade.hidden=true;starting=false},ms)
+ },ms)
+}
 addEventListener('resize',resizeScene);resizeScene();
 if(window.ResizeObserver)new window.ResizeObserver(fitScene).observe(document.querySelector('header'));
 
-if(S.introPage!=null)intro();else status();
+titleMenu();
 addEventListener('pagehide',()=>{stopHold();save()});
 // Walking already redraws each frame. Idle frames touch only the canvas.
 let ambientFrame=0,lastPaint=0;
@@ -6034,7 +6224,7 @@ function ambientTick(now){
 function syncAmbient(){
  if(ambientFrame)cancelAnimationFrame(ambientFrame);
  ambientFrame=0;
- if(document.hidden||voyage)return;
+ if(onTitle||document.hidden||voyage)return;
  if(motionPref?.matches){if(viewing)paintStarters(0);else if(fight)paintBattle(0);else if(!walking)paintWorld(true);return}
  ambientFrame=requestAnimationFrame(ambientTick)
 }

@@ -2,6 +2,10 @@
 
 The deployed game is a single [index.html](index.html). Open it directly or serve the repository root. The inline CSS, JavaScript, Canvas drawing code and Web Audio run without a build step. Search for the symbols below inside the file. Line numbers change often.
 
+## Title and startup
+
+`paintTitle` draws the opening landscape with its own seeded generator. `titleMenu` and `titlePage` reuse the campaign button panel, `fieldOptions` and `confirmNewGame`. The title keeps the campaign inert and suppresses lifecycle saves. `enterCampaign` locks repeated input, fades through dark, restores the panel to its dock and starts the saved scene or the opening dialogue. Normal rendering, controls and saving resume with play.
+
 ## From input to the screen
 
 1. `handleGameKey`, `pollPads` and `useDirection` route keyboard, standard gamepad and pointer actions. `choose` creates menu buttons. `navigateMenu` and `markOption` manage focus. Inspect `pauseMenu` for field commands and `openTeam` for the six slots.

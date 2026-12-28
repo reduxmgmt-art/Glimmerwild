@@ -176,6 +176,10 @@ Start muted. Sound controls all music and effects. Use the offline instrumental 
 
 Ordinary homes continue their town track without restarting. Share one theme per specialty type across towns, including clinics, labs, reading rooms and gyms. Tide Archive uses the reading-room theme. Battle music takes priority. Restore the correct location track afterward and the parent town track on exit.
 
+## Opening screen
+
+Begin on a lantern-lit title screen. Offer Continue, New Game and Settings. Continue resumes the current build’s last saved map, tile or introduction. Disable it without a valid save. Use the same reset warning and safe default as the campaign. Settings opens the existing Sound and Full screen options in place. A simple fade leads into play after Continue or a confirmed new game. Do not write campaign progress from the title screen.
+
 ## Saving and test tools
 
 Give each new numbered game build a fresh campaign on first launch. Resume that build’s own save on later visits and preserve older keys. Keep developer progress separate. Documentation updates must leave the build number alone.

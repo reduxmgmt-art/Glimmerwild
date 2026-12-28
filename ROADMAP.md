@@ -1,8 +1,8 @@
 # Roadmap and verification
 
-## Current audit · v98
+## Current audit · v99
 
-The latest release includes redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
+The latest release adds a title menu and fade into play. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
 | Open item | Evidence in v98 | Completion check |
 | --- | --- | --- |
@@ -12,7 +12,9 @@ The latest release includes redesigned evolutions, the side-by-side reveal, the 
 | Neutral attack balance | `EFF` lacks matching-element resistance. `rollDamage` currently ranges from 0.95 to just under 1.05. | Keep Pounce at 15. Test same-element matchups and dual types. Confirm whether the requested 10% variation means total spread or ±10% before changing the roll. |
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
 
-## Evidence from earlier releases
+## Verification history
+
+- v99 simulated keyboard and standard gamepad controls. Tested no-save launch, both reset paths, cancellation, settings navigation, return to indoor and outdoor tiles, and mid-intro resume. Browser layout, audio output and physical devices still need a live check.
 
 - v98 simulated all 44 evolution transitions and checked all 73 models across eight angles in portrait and battle modes. A physical-device playthrough of the new reveal remains open.
 

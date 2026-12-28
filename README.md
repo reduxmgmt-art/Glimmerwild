@@ -2,6 +2,8 @@
 
 An offline fantasy creature RPG. Open `index.html` in a browser to play. All game code, pixel art and sound are included.
 
+Choose New Game to begin or Continue to resume a save from this build. Settings controls sound and full screen. Use arrows and Enter or Space on the title screen.
+
 Move with WASD or the arrow keys. Space interacts, Enter opens the menu and F toggles full screen. On-screen controls support touch.
 
 Connect a PlayStation or Xbox controller and press a button in the focused game. Use the left stick or D-pad to move, Cross or A to interact, Circle or B to go back, and Options or Menu to pause. Requires a browser that reports a standard gamepad mapping.

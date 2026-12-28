@@ -19,6 +19,10 @@ Keep the lowered, scrolling outdoor camera, its wider framing and the 0.75 pitch
 
 Check the opening route around Scout Pim after scenery changes. Preserve visibility of NPCs and the intended possibility of the player disappearing behind tall scenery.
 
+## Opening menu
+
+Show Continue, New Game and Settings over the moonlit village. Disable Continue until this build has a readable save. Reuse the existing confirmation with Keep playing selected first. Cancel returns to the title. Keep Settings within the title screen and preserve the selected sound and screen mode into play. Fade only when entering the campaign. Respect reduced motion.
+
 ## Controls and accessibility
 
 | Action | Keyboard | PlayStation | Xbox |
