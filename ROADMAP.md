@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v100
+## Current audit · v1.1
 
 The latest release adds a title menu and fade into play. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -14,7 +14,8 @@ The latest release adds a title menu and fade into play. It retains redesigned e
 
 ## Verification history
 
-- v100 simulated first launch without a warning, confirmation and cancellation with a save, and Continue using keyboard and standard gamepads.
+- v1.1 tested 705 tree approaches across the world, reached the southeast trees from home and verified that Scout Pim still gates Mosspath.
+- v1.0 (previously v100) simulated first launch without a warning, confirmation and cancellation with a save, and Continue using keyboard and standard gamepads.
 
 - v99 simulated keyboard and standard gamepad controls. Tested no-save launch, both reset paths, cancellation, settings navigation, return to indoor and outdoor tiles, and mid-intro resume. Browser layout, audio output and physical devices still need a live check.
 

@@ -222,6 +222,7 @@ body:has(#opening:not([hidden])){overflow:hidden}
 </head>
 <body>
 <section id="opening" aria-label="Main menu">
+<small id="releaseLabel" style="position:absolute;right:14px;bottom:8px;color:#eed5b5;text-shadow:0 1px 4px #060318;pointer-events:none"></small>
 <canvas id="titleArt" aria-hidden="true"></canvas>
 <div id="titleStack"><div><h1>Glimmerwild</h1><div class="legend">The Lantern Keeper</div></div><div id="titleHint" role="status"></div></div>
 </section>
@@ -791,8 +792,10 @@ function stage(c){
 const display=c=>families[c.s][0][stage(c)-1]?.[1]||c.s;
 const fresh=()=>({map:'home',x:7,y:7,face:'n',team:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=100,worldKey='glimmer-v'+buildVersion;
-document.title='Glimmerwild v'+buildVersion;
+const trialMap=null,buildVersion=101,worldKey='glimmer-v'+buildVersion;
+const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
+document.title='Glimmerwild '+releaseLabel;
+document.getElementById('releaseLabel').textContent=releaseLabel;
 let testing=false;
 let S=fresh(),busy=false,fight=null,pop=null,walking=null;
 const PROFILES={"Mossnut":["Rooted defender",[13,16,8,12,9],"Physical",19,["Bark hook","leaf","Physical",23,"Strikes the foe at close range."],["Briar net","leaf","Special",29,"Sends a wave of energy through the foe."]],"Wickbat":["Swift special striker",[8,8,16,10,19],"Special",19,["Cinder fang","fire","Physical",23,"Strikes the foe at close range."],["Soot gale","wind","Special",29,"Sends a wave of energy through the foe."]],"Rivetick":["Armored striker",[17,19,8,9,11],"Physical",19,["Copper grip","zap","Physical",23,"Strikes the foe at close range."],["Magnet pulse","rock","Special",29,"Sends a wave of energy through the foe."]],"Brinell":["Special wall",[8,12,15,18,10],"Special",19,["Tide lash","water","Physical",23,"Strikes the foe at close range."],["Chime shock","zap","Special",29,"Sends a wave of energy through the foe."]],"Quillfin":["Swift mixed attacker",[14,10,15,9,17],"Special",19,["Reef blade","water","Physical",23,"Strikes the foe at close range."],["Salt gust","wind","Special",29,"Sends a wave of energy through the foe."]],"Sootram":["Physical bruiser",[19,17,7,11,9],"Physical",19,["Forge charge","fire","Physical",23,"Strikes the foe at close range."],["Cinder fall","rock","Special",29,"Sends a wave of energy through the foe."]],"Wispowl":["Special hunter",[8,11,19,15,15],"Special",19,["Talon sweep","wind","Physical",23,"Strikes the foe at close range."],["Leaf veil","leaf","Special",29,"Sends a wave of energy through the foe."]],"Voltwig":["Storm striker",[11,10,19,11,16],"Special",19,["Arc fang","zap","Physical",23,"Strikes the foe at close range."],["Storm spiral","wind","Special",29,"Sends a wave of energy through the foe."]],"Tidecoil":["Deep sea bruiser",[19,15,10,16,9],"Physical",19,["Anchor bite","water","Physical",23,"Strikes the foe at close range."],["Pearl wave","rock","Special",29,"Sends a wave of energy through the foe."]],"Vesperyn":["Keeper of the bell",[14,13,21,16,18],"Special",19,["Gilt wing","wind","Physical",23,"Strikes the foe at close range."],["Sacred ember","fire","Special",29,"Sends a wave of energy through the foe."]],"Embercub":["Special striker",[11,9,18,10,14],"Special",19,["Searing claw","fire","Physical",23,"Slashes with claws warmed by its flame crest."],["Solar flare","fire","Special",30,"Unleashes a brilliant burst of crest fire."]],"Puddlet":["Special wall",[7,13,15,20,11],"Special",19,["Rolling wave","water","Special",23,"Sends a rolling wave toward its target."],["Tidal bulwark","water","Physical",27,"Surges bodily forward behind a cushion of water."]],"Sproutling":["Physical bruiser",[16,16,10,12,12],"Physical",19,["Bramble lash","leaf","Physical",24,"Whips the foe with thorny vines."],["Sunseed burst","leaf","Special",29,"Releases stored sunlight in a seed-shaped pulse."]],"Zapmoth":["Fast special striker",[7,7,18,11,17],"Special",19,["Wing pulse","wind","Special",23,"Beats charged wings to launch an air pulse."],["Static storm","zap","Special",29,"Casts a brilliant storm of stored static."]],"Dewfrog":["Balanced special attacker",[10,12,16,13,12],"Special",19,["Pond leap","water","Physical",23,"Springs from the pond into a wet tackle."],["Foam geyser","water","Special",29,"Launches a column of frothing water."]],"Burrmole":["Physical tank",[15,19,7,10,9],"Physical",19,["Stone burrow","rock","Physical",23,"Burrows and throws up a slab of stone."],["Root ram","leaf","Physical",29,"Charges under the cover of twisted roots."]],"Ripplet":["Fast special attacker",[7,9,17,13,13],"Special",19,["Ring current","water","Special",23,"Sends expanding rings of water forward."],["Surging tide","water","Special",29,"Concentrates ripples into a rushing surge."]],"Reedwing":["Swift mixed attacker",[14,8,15,11,15],"Special",19,["Reed dive","water","Physical",23,"Skims through the reeds and dives with a splash."],["Marsh gale","wind","Special",29,"Sweeps damp air into a fierce gale."]],"Lilypup":["Special wall",[10,12,13,20,10],"Special",19,["Pond splash","water","Special",23,"Shakes loose a bright shower of pond water."],["Lily rush","leaf","Physical",29,"Bounds into the foe through a shower of petals."]],"Glowfly":["Fast special striker",[6,7,19,10,16],"Special",19,["Dusk breeze","wind","Special",23,"Stirs a glowing stream of dusk air."],["Beacon flash","zap","Special",30,"Fires a brilliant concentrated electric flash."]],"Mosscub":["Physical bruiser",[18,17,7,11,8],"Physical",19,["Forest shove","leaf","Physical",24,"Lunges with heavy moss-covered paws."],["Timber crash","leaf","Physical",30,"Leans its whole weight into a leafy charge."]],"Capling":["Special wall",[6,12,16,19,7],"Special",19,["Mushroom cloud","leaf","Special",23,"Releases an expanding cloud of glowing spores."],["Fungal bloom","leaf","Special",29,"Erupts in a concentrated spore blast."]],"Shalehog":["Physical tank",[15,21,7,12,8],"Physical",19,["Plate charge","rock","Physical",24,"Charges while braced behind shale plates."],["Ridge quake","rock","Physical",30,"Stamps the ground and sends jagged stone flying."]],"Cindernewt":["Fast special striker",[9,9,19,10,15],"Special",19,["Ember dash","fire","Physical",23,"Dashes from hot stone wreathed in embers."],["Magma spit","fire","Special",30,"Spits an intense stream of hot cinders."]],"Oredillo":["Physical tank",[16,20,6,13,9],"Physical",19,["Copper curl","rock","Physical",24,"Rolls in a tight ball with its copper armor."],["Ore avalanche","rock","Physical",30,"Rushes forward in a tumble of ore fragments."]],"Cliffhawk":["Fast physical striker",[19,10,9,9,18],"Physical",19,["Ledge strike","rock","Physical",23,"Knocks a loose stone from a ledge with its talons."],["Sky plunge","wind","Physical",30,"Plunges from high above with wings tucked."]],"Gustling":["Fast special attacker",[7,8,17,12,16],"Special",19,["Breeze bubble","wind","Special",23,"Compresses air into a bouncing bubble."],["Cyclone burst","wind","Special",29,"Releases a swirling vortex of air."]],"Pebblit":["Physical tank",[13,20,7,12,7],"Physical",19,["Stone shove","rock","Physical",24,"Shoves its rocky body into the target."],["Boulder tumble","rock","Physical",30,"Rumbles downhill in a heavy tumble."]],"Cragmaw":["Heavy physical boss",[21,22,9,15,6],"Physical",21,["Granite slam","rock","Physical",26,"Slams its massive granite jaw into the ground."],["Mountain crush","rock","Physical",32,"Crashes down with the weight of a small mountain."]]};
@@ -2425,16 +2428,13 @@ const edgeSides=[0,1,2,3,4,1,1,1];
 function townEdge(t){return edgeSides[t]||0}
 const edgeMasks=[0,0b000000111,0b111000000,0b001001001,0b100100100];
 const microCache=new WeakMap();
-// Keep connected border forests solid, even where the edge bends inland.
+// Only perimeter tiles form the boundary. An adjacent tree can still
+// have a walkable strip behind it, even if its crown touches the forest.
 function treeFootprints(rows,masks){
- const h=rows.length,w=rows[0].length,wall=[];
- function mark(x,y){
-  if(rows[y]?.[x]!=='T'||masks[y][x]===511)return;
-  masks[y][x]=511;wall.push([x,y])
+ const h=rows.length,w=rows[0].length;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  if(rows[y][x]==='T'&&(!x||!y||x===w-1||y===h-1))masks[y][x]=511
  }
- for(let x=0;x<w;x++){mark(x,0);mark(x,h-1)}
- for(let y=1;y<h-1;y++){mark(0,y);mark(w-1,y)}
- for(const [x,y] of wall){mark(x-1,y);mark(x+1,y);mark(x,y-1);mark(x,y+1)}
  // The back of an interior tree extends an existing path. Block the
  // south edge in both directions so the trunk cannot be crossed.
  const ground=(x,y)=>'.PGfFuv1234'.includes(rows[y]?.[x]||'?');
@@ -2443,7 +2443,9 @@ function treeFootprints(rows,masks){
   // One tree tile is part of the Tide Gym facade.
   const facade=rows===MAPS.haven.m&&y===3&&x===25;
   const behind=ground(x,y-1)&&!(masks[y-1][x]&(1<<7));
-  const path=!facade&&behind&&[-1,1].some(d=>{
+  // The Mosspath hedge must funnel players through Scout Pim.
+  const checkpoint=rows===MAPS.route.m&&x===14&&y===12;
+  const path=!facade&&!checkpoint&&behind&&[-1,1].some(d=>{
    const openSide=j=>ground(x+d,j)&&!(masks[j][x+d]&(1<<(4-d)));
    return openSide(y)||(!(masks[y-1][x]&(1<<(4+d)))&&openSide(y-1))
   });

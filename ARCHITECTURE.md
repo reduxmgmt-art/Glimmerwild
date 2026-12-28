@@ -11,7 +11,7 @@ The deployed game is a single [index.html](index.html). Open it directly or serv
 1. `handleGameKey`, `pollPads` and `useDirection` route keyboard, standard gamepad and pointer actions. `choose` creates menu buttons. `navigateMenu` and `markOption` manage focus. Inspect `pauseMenu` for field commands and `openTeam` for the six slots.
 2. `press`, `keepWalking` and `releaseDirection` maintain held directions. `move` handles turns and reversals. `tryStep` checks transitions, collision, NPCs and doors. `fieldAction` handles deliberate interactions. Verify both when editing an approach tile.
 3. `MAPS` holds terrain rows. `homes` anchors buildings. `NPCS()` derives the current cast from story state. The rear roof strips are prepared before the species table. `microGrid` caches 3 × 3 occupancy masks by row-array identity. Replace the array or invalidate the cache when changing live terrain.
-4. `treeFootprints` follows connected boundary trees, then checks the north and side approaches of interior trees. `edgeBlocked` tests both sides of a step. The south strip of a passable tree stays closed. Preserve the Dawnharbor gym exception.
+4. `treeFootprints` blocks the outermost tree tiles, then checks the north and side approaches of interior trees. `edgeBlocked` tests both sides of a step. The south strip of a passable tree stays closed. Preserve the Dawnharbor gym exception.
 5. `walk` and `walkPoint` interpolate movement. `paintWorld` selects `paintLoweredWorld` outdoors or the room renderer indoors. Outdoor scenery is prepared by `cameraLayer` and sorted by ground contact. Check `roomRelief`, `furnishRoom` and `roomActors` for indoor depth. Avoid recalculating static geometry on idle frames.
 
 ## Encounters, combat and presentation

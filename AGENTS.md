@@ -10,6 +10,10 @@ Start with the latest numbered entry in [CHANGELOG.md](CHANGELOG.md). Compare it
 - When asked for a test first, use a separate preview with isolated saves. Leave the live game untouched until the owner requests integration.
 - Keep access limited to the owner and authorized tools operating on their behalf. Do not invite contributors, grant write access, publish credentials or include private workspace links.
 
+## Release numbering
+
+Build 100 is v1.0. Increment the minor number from 0 through 99, then increment the major number and reset the minor to 0. The order includes v1.9, v1.10 and later v1.99, v2.0. Use the integer build ID (100 × major + minor) for storage and the dotted label for releases, links and checkpoint branches.
+
 ## Complete a change
 
 1. Keep the offline game self-contained. Run the relevant playtests in the roadmap. Record what was inspected, simulated or actually played, including anything still unverified.

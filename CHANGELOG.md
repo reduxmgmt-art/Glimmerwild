@@ -1,6 +1,12 @@
 # Releases
 
-## v100
+## v1.1
+
+Walk behind 36 more trees near map boundaries, including five in southeast Willowmere. The outermost trees and Scout Pim’s checkpoint remain solid. The opening screen and browser title show the dotted release number.
+
+## v1.0
+
+Originally released as v100. The archived file keeps its original title and save key.
 
 New Game fades straight into the introduction when the current save slot is empty. Existing saves still require confirmation.
 

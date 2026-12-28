@@ -14,7 +14,7 @@ Keep the lowered, scrolling outdoor camera, its wider framing and the 0.75 pitch
 | Planter, barrel, crate, lantern or furniture | Keep its footprint solid. Its upper portion may cover the player passing behind. |
 | Accessible building rear | Allow one extra row under the roof. Keep enclosed yards closed. Enter from below only. |
 | Interior tree with a natural rear path | Allow passage behind the crown. Block crossing the trunk from either direction. No fading or shrinking near the player. |
-| Forest connected to a map edge | Keep the barrier intact, including inward bends. Protect the south edge and keep roads and trainers visible. |
+| Tree on the outermost row or column | Keep the perimeter solid. Test adjacent trees independently for walkable ground behind them. Keep Scout Pim’s checkpoint closed until defeated. Protect the south edge and keep roads and trainers visible. |
 | Low garden wall | Block its occupied strip from both sides. Keep the rest of the tile usable. |
 
 Check the opening route around Scout Pim after scenery changes. Preserve visibility of NPCs and the intended possibility of the player disappearing behind tall scenery.

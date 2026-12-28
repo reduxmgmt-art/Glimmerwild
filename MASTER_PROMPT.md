@@ -68,7 +68,7 @@ Move defeated trainers out of travel lanes and persist their victories. Keep thr
 
 ## Camera and collision
 
-Keep the lowered camera at a pitch factor of 0.75 and preserve scrolling. Draw scenery in depth order using the player's moving feet. Raise lanterns, walls, flowers and indoor props with the existing pixel art and lighting. Keep paths, the south boundary and trainers readable. Keep border trees compact and solid. Retain tall interior trees without proximity fading.
+Keep the lowered camera at a pitch factor of 0.75 and preserve scrolling. Draw scenery in depth order using the player's moving feet. Raise lanterns, walls, flowers and indoor props with the existing pixel art and lighting. Keep paths, the south boundary and trainers readable. Keep the outermost tree tiles compact and solid. Check trees adjoining the border individually for rear access. Preserve mandatory trainer routes. Retain tall interior trees without proximity fading.
 
 Let the player walk one tile farther under a roof or tree crown when a clear path exists behind it. The roof or foliage may hide the player. Keep front walls and trunks solid. Enter buildings from the front only. Grass and ground flowers allow movement. Raised planters, crates, barrels, lanterns and furniture occupy solid space.
 
@@ -181,6 +181,8 @@ Ordinary homes continue their town track without restarting. Share one theme per
 Begin on a lantern-lit title screen. Offer Continue, New Game and Settings. Continue resumes the current build’s last saved map, tile or introduction. Disable it without a valid save. When there is no save, go directly into the game. For an existing save, use the campaign reset warning and safe default. Settings opens the existing Sound and Full screen options in place. A simple fade leads into play after Continue or a confirmed new game. Do not write campaign progress from the title screen.
 
 ## Saving and test tools
+
+Build 100 is v1.0. Increment the minor number from 0 through 99, then increment the major number and reset the minor to 0. The order includes v1.9, v1.10 and later v1.99, v2.0. Use the integer build ID (100 × major + minor) for storage and the dotted label for releases, links and checkpoint branches.
 
 Give each new numbered game build a fresh campaign on first launch. Resume that build’s own save on later visits and preserve older keys. Keep developer progress separate. Documentation updates must leave the build number alone.
 
