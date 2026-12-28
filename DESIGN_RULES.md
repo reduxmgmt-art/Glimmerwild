@@ -30,6 +30,10 @@ Check the opening route around Scout Pim after scenery changes. Preserve visibil
 
 Keep touch and mouse controls usable. A tap moves one tile. Holding continues along the grid at 170 ms per step. Allow immediate reversal and clean turns. Stop repeated movement on blur or disconnect. Preserve reduced motion, muted startup, legible menus and keyboard focus.
 
+## Creature evolution
+
+Keep base forms recognizable. Make growth visible in the outline, proportions and colors. Check the back view and small battle sizes. Examples include Bogbaron’s flowering lily pad, Windheron’s spread wings and Pyroskink’s flame sail. Reward each evolution with a side-by-side reveal. Keep progression and stat balance independent of art changes.
+
 ## Combat and saves
 
 - Compare Attack with Defense for physical moves and Special Attack with Special Defense for special moves. Multiply both defending type factors. Speed resolves turn order and the player wins ties.

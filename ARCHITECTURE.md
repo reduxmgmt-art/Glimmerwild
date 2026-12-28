@@ -17,6 +17,10 @@ The deployed game is a single [index.html](index.html). Open it directly or serv
 - `battle` owns the opponent index, active creature, participant tracking and EXP distribution. Inspect its nested `hit` and `shareExp` functions alongside `foePick`, `effect`, `baseDamage`, `rollDamage` and `gain`. Keep battle randomness independent of animation.
 - `performAttack` coordinates the impact with combat state. `paintAttack` and `paintBattle` render it. `score` selects music. Check transitions after a battle, entering a building and leaving it.
 
+## Evolution art
+
+`model` builds geometry shared by portraits and battles. `evolvedCoats` is indexed from the first evolution. Check `renderModel` bounds at all eight angles and `bodyFrame` size limits. The level-up path in `gain` calls `evolutionMoment` after the two growth panels. The temporary canvas closes with the menu and the continuation handles remaining rewards.
+
 ## Progress and recovery
 
 `S` holds campaign state. `fresh` creates defaults. Startup reads `worldKey` from localStorage. Since v96, `buildVersion` selects a separate campaign key and developer key. `switchMode` switches sessions. Changing the URL query alone does not select a build.

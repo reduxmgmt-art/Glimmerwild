@@ -78,6 +78,8 @@ Give Glimmerwild a gloomy gothic fantasy look with original 16-bit RPG pixel art
 
 Check all four directions and both walking poses when changing the player. Keep trainer designs consistent after victories. Preserve story beats, NPC dialogue and interaction triggers when changing art. Give all 73 creature forms across 29 families bright eyes, deep shadows and distinctive silhouettes. Give each family its own anatomy, silhouette, stance and scale. Use compact hovering insects, low amphibians, long-tailed newts, long-legged wading birds, broad-winged raptors and heavy armored beasts.
 
+Give every stage a readable change in silhouette and palette from both battle angles. Build new anatomy around the family theme. Show the old and new forms together on evolution after the stat panels, including for reserve participants. Respect reduced motion and wait for Next before resolving move choices.
+
 Grow each family visibly through evolution. Render into a 232 × 208 working canvas and scale from the visible outline. Keep feet on the platform, allow hovering clearance and scale shadows to body width. Target attacks and Orbs at the displayed body center. Show the same models in starter selection and rotating Team close-ups. Size is visual only. Check faces at actual battle size. Keep pupils, irises and highlights distinct in the three-quarter view.
 
 Use selective dark outlines around eyes, brows, muzzles, beaks and tusks. Keep horns and tusks clear of the eyes. Use bright catchlights, curved scale patterns, tapered stripes and narrow shadows between overlapping parts. Show markings, crests and evolution details from both sides in battle. Use cool dusk colors and warm lanterns in towns, moonlit spires outdoors and luminous crystals underground.

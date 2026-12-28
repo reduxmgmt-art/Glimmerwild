@@ -1,10 +1,10 @@
 # Roadmap and verification
 
-## Current audit · v97
+## Current audit · v98
 
-The latest release has the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
+The latest release includes redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
-| Open item | Evidence in v97 | Completion check |
+| Open item | Evidence in v98 | Completion check |
 | --- | --- | --- |
 | Team thumbnails and levels | `openTeam` builds numbered name rows and battle HP. | Render a front sprite and level for every occupied row. Verify empty, reordered, active and fainted slots. |
 | Field Guide | `pauseMenu` has no guide command. | Add 73 stable form numbers, six entries per page and hidden names and art until seen. Verify that escaping or reloading retains sightings without revealing future opponents. |
@@ -13,6 +13,8 @@ The latest release has the lowered camera, dimensional interiors, walkable groun
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
 
 ## Evidence from earlier releases
+
+- v98 simulated all 44 evolution transitions and checked all 73 models across eight angles in portrait and battle modes. A physical-device playthrough of the new reveal remains open.
 
 - v97 simulated movement checks passed for 611 approaches across 209 rear tree tiles. Willowmere and Mosspath were visually inspected. Recheck after editing the maps or collision code.
 - Earlier checks covered 20 rear building rows, 21 home entry and exit pairs, and 16 ground flower tiles. These counts describe the tested maps.

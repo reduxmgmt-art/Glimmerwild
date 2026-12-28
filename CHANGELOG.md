@@ -1,5 +1,9 @@
 # Releases
 
+## v98
+
+All 44 evolutions now gain distinct shapes and colors. Compare both forms after the level-up panels, then continue to any move choices. Species, stats, move schedules and evolution levels are unchanged.
+
 ## v97
 
 Walk behind interior trees where a path runs along their backs. Trunks and connected map borders remain solid.
