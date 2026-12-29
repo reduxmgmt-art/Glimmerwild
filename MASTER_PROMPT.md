@@ -63,11 +63,15 @@ Full walls block the entire tile. Keep the editor controls, tile dimensions, lay
 | RT 9 · Blackglass Reach | Lv 34–36 · Diver Nere | Cragmaw, Cindernewt, Zapmoth, Cliffhawk, Ripplet |
 | Vesperfall | Third gym, clinic, Bell Foundry, Net Loft and Glass House | None |
 
-Keep towns, houses, docks and gyms free of wild encounters. Use exactly five themed species per wilderness map. Use fixed wild and trainer levels regardless of player level, story flags or revisits. Increase levels along the route. The Sunvault Shade uses levels 20, 21 and 22. Cap all teams at six. Players can use six at any level. Trainers and leaders normally use one to five. For six, every member must be at or below half the local midpoint, rounded down.
+Keep towns, houses, docks and gyms free of wild encounters. Use the base pools plus the additional families and legendary conditions below. Use fixed wild and trainer levels regardless of player level, story flags or revisits. Increase levels along the route. The Sunvault Shade uses levels 20, 21 and 22. Cap all teams at six. Players can use six at any level. Trainers and leaders normally use one to five. For six, every member must be at or below half the local midpoint, rounded down.
 
 Use local reference levels 4 in Willowmere, 7 in Cragford, 8 in the gym and 21 in Dawnharbor, 33 in Gloamspire and 39 in Vesperfall. Lev uses levels 37 and 38. Veyra uses levels 38, 39, 40 and 41. Validate the rule in the editor, on import and in battle. Enable encounters after starter selection. Keep safe paths through the forest and caves, a healing spring at Mirror Lake and two-way travel. When the last conscious creature faints, fade to black.
 
 While the screen is black, restore the entire party and return to the exact approach tile of the last clinic counter or healing spring used. Fade back in before accepting input. Use a brief blackout without fades for reduced motion. Never trigger this transition on a partial faint. Only using the healer sets this location. Visits, Potions and party recovery leave it unchanged. Fall back to Your House for new or older saves with no recorded healing spot.
+
+Roll only on completed encounter tiles. Use 1/9 outdoors including Shale Ridge and Sunset Ascent, and 1/18 in Prism Cave. Skip the check 40% of the time on entry from safe terrain. If free water travel is added, use 1/45 there. Keep docks and boat transfers safe.
+
+Generate a fresh campaign seed before partner selection. Save it with the eligible step count. With matching version, progress and route, copied saves reproduce encounter timing, species, levels and IVs. Keep partner, Keeper, lead, battle rolls, menus, canceled steps and time out of this sequence. Preserve pending wild opponents when resuming a battle.
 
 Hide encounters in all three Prism Cave chambers and on Shale Ridge. Render the same stone texture, shadows and flecks on ordinary and encounter ground. Keep worn paths subtle. Preserve visible grass in grassland and forest zones. Reserve tall crystals for impassable stone.
 
@@ -197,7 +201,7 @@ On New Game only, show Boy and Girl in the starter observatory. Let players brow
 
 Build 100 is v1.0. Increment the minor number from 0 through 99, then increment the major number and reset the minor to 0. The order includes v1.9, v1.10 and later v1.99, v2.0. Use the integer build ID (100 × major + minor) for storage and the dotted label for releases, links and checkpoint branches.
 
-Give each new numbered game build a fresh campaign on first launch. Resume that build’s own save on later visits and preserve older keys. Keep developer progress separate. Documentation updates must leave the build number alone.
+New builds normally start fresh. As a one-time exception, v1.9 copies an existing v1.8 campaign on the same browser and origin into an empty v1.9 slot and assigns its encounter seed. Resume that build’s own save on later visits and preserve older keys. Keep developer progress separate. Documentation updates must leave the build number alone.
 
 Keep Save game and New game inside the Enter menu, separated by Options. Save immediately on click and briefly show Saved ✓ only on success. Save immediately after starter selection, healing at a clinic or spring, entering a fight, and resolving a victory, catch, escape or blackout. Record the healed return position even during a defeat animation. Save on visibilitychange to hidden and on pagehide for phone app switches, closing, refreshing or navigation.
 

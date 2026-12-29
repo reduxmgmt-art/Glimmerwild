@@ -36,7 +36,8 @@ The map key `ascent` owns Route 8. `cliffGrid` derives walkable rows and grass f
 
 ## Encounters, combat and presentation
 
-- `encounterPool` and `reroll` populate wild encounters. Inspect the grass check in `tryStep` before altering spawn timing.
+- On arrival, `tryStep` increments `wildStep` once per eligible tile, even for a miss. `wildAt` mixes the two saved seed words, ordinal, map and destination. It uses separate draws for entry protection, trigger, weighted species through `encounterPool`, level and individual stats. Developer markers preview the next ordinal without advancing it.
+- `startWild` keeps the opponent in the unresolved battle checkpoint only. Continue restarts that fight with the counter already advanced. Build 109 alone imports a missing campaign slot from build 108, preserving the source.
 - `SP`, `families`, `TYPE2`, `PROFILES`, `schedules` and `learnset` describe species, evolution and moves. `stats` calculates final values. `model` supplies creature artwork.
 - `battle` owns the opponent index, active creature, participant tracking and EXP distribution. Inspect its nested `hit` and `shareExp` functions alongside `foePick`, `effect`, `baseDamage`, `rollDamage` and `gain`. Keep battle randomness independent of animation.
 - `battleEntry` captures the last overworld frame and selects a visual effect independently of combat. `paintBattleFade` covers the scene change at 500 ms. The opening gates start 125 ms before the transition ends.

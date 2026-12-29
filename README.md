@@ -26,7 +26,7 @@ Build 100 is v1.0. Increment the minor number from 0 through 99, then increment 
 
 Use GitHub Pages with the root of the main branch as the publishing source. The homepage is the complete game. To update it, replace `index.html` with the tested HTML build, update the changelog and push to main.
 
-Progress is stored in the browser separately for each build. Increment buildVersion for each release so its first launch starts a fresh game. A hosted copy uses its own browser storage and will not automatically inherit progress from a downloaded copy.
+Progress is stored in the browser separately for each build. New builds normally start fresh. As a one-time exception, v1.9 copies an existing v1.8 campaign on the same browser and origin into an empty v1.9 slot and assigns its encounter seed. A hosted copy uses its own browser storage and will not automatically inherit progress from a downloaded copy.
 
 ## Continue development
 

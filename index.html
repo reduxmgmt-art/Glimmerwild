@@ -888,9 +888,15 @@ function stage(c){
  return n
 }
 const display=c=>families[c.s][0][stage(c)-1]?.[1]||c.s;
-const fresh=()=>({keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
+function newWildSeed(){
+ const words=new Uint32Array(2);
+ if(globalThis.crypto?.getRandomValues)crypto.getRandomValues(words);
+ else for(let i=0;i<2;i++)words[i]=Math.floor(Math.random()*4294967296);
+ return Array.from(words)
+}
+const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=108,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=109,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1011,9 +1017,19 @@ function warning(message){
 }
 try{
  lastSave=localStorage.getItem(worldKey)??null;
- if(lastSave!==null){
-  const loaded=JSON.parse(lastSave);
+ // Import a validated campaign once, without writing to the previous slot.
+ const candidate=lastSave??(buildVersion===109?localStorage.getItem('glimmer-v108'):null);
+ if(candidate!=null){
+  const loaded=JSON.parse(candidate);
   if(!loaded||!validVault(loaded)||!MAPS[loaded.map]||!Array.isArray(loaded.team)||loaded.team.length>PARTY_LIMIT||!loaded.team.every(c=>SP[c.s]&&Number.isInteger(c.lv)&&c.lv>0))throw Error();
+  if(loaded.wildSeed!=null&&(!Array.isArray(loaded.wildSeed)||loaded.wildSeed.length!==2||
+     !loaded.wildSeed.every(n=>Number.isInteger(n)&&n>=0&&n<=0xffffffff)||
+     !Number.isSafeInteger(loaded.wildStep)||loaded.wildStep<0))throw Error();
+  if(loaded.pendingWild){
+   const w=loaded.pendingWild;
+   if(!SP[w.s]||!Number.isInteger(w.lv)||w.lv<1||w.lv>100||!Array.isArray(w.ivs)||
+      w.ivs.length!==traits.length||!w.ivs.every(v=>Number.isInteger(v)&&v>=0&&v<=31))throw Error()
+  }
   S={...fresh(),...loaded};restoreGym(S);
   if(eastern.includes(MAPS[S.map].town||S.map)&&!northOpen())Object.assign(S,{map:'willow',x:6,y:6});
   else if(S.gridVersion!==2&&!MAPS[S.map].town){
@@ -1025,6 +1041,12 @@ try{
   if(S.introPage!=null&&S.map!=='home')delete S.introPage;
   if(!testing&&MAPS[MAPS[S.map].town||S.map]?.isle&&!(S.done.shade&&S.done.maris&&S.done.harborLit))Object.assign(S,{map:'haven',x:15,y:18});
   S.team.forEach(c=>delete c.shown);
+  if(lastSave===null||loaded.wildSeed==null){
+   if(loaded.wildSeed==null){S.wildSeed??=newWildSeed();S.wildStep=0}
+   const migrated=JSON.stringify({...loaded,wildSeed:S.wildSeed,wildStep:S.wildStep});
+   if((localStorage.getItem(worldKey)??null)!==lastSave)throw Error();
+   localStorage.setItem(worldKey,migrated);lastSave=migrated
+  }
  }else S.introPage=0;
 }catch(e){
  locked=true;S.introPage=0;
@@ -1074,12 +1096,12 @@ function switchMode(){
  if(trialMap||voyage||fight||walking||viewing||recovering)return;
  if(clipOrigin)landClip();
  save();
- sessions.set(testing,{S,lastSave,locked,steps,spawns,spawnMap,notice:document.getElementById('saveNotice').textContent});
+ sessions.set(testing,{S,lastSave,locked,steps,notice:document.getElementById('saveNotice').textContent});
  testing=!testing;
  const target=sessions.get(testing);
  warning('');
  if(target){
-  ({S,lastSave,locked,steps,spawns,spawnMap}=target);
+  ({S,lastSave,locked,steps}=target);
   warning(target.notice)
  }else{
   lastSave=null;locked=false;steps=0;
@@ -1095,12 +1117,11 @@ function switchMode(){
   }catch{
    devStart();locked=true;warning('Developer save unavailable. Changes will stay in this session.')
   }
-  reroll()
  }
  shownArea=null;stopHold();devMarkers=true;devCatch=devPeace=false;setInfinite(false);syncClip();
 
  status();draw();
- if(S.introPage!=null)intro();else if(testing)devHub()
+ if(S.introPage!=null)intro();else if(testing&&S.pendingWild)startWild(S.pendingWild);else if(testing)devHub()
 }
 function save(reset=false,state=S){
  if(onTitle||viewing?.keeper)return false;
@@ -1120,7 +1141,7 @@ function save(reset=false,state=S){
  }catch(e){warning('Save failed. Check browser storage before closing the game.')}
 }
 const maxHp=c=>stats(c).hp;
-const mon=(s,lv)=>{const c={s,lv:Math.min(100,lv),xp:0};initTraits(c);c.hp=maxHp(c);return c};
+const mon=(s,lv,ivs)=>{const c={s,lv:Math.min(100,lv),xp:0,ivs};initTraits(c);c.hp=maxHp(c);return c};
 const heal=()=>S.team.forEach(c=>c.hp=maxHp(c));
 const rnd=a=>a[Math.random()*a.length|0];
 
@@ -1876,7 +1897,7 @@ function newGame(keepSound=false,keeper=null){
  clipOrigin=null;syncClip();setInfinite(false);
  if(!keepSound){muted=true;document.getElementById('snd').textContent='Sound: off'}
  soundLevel();
- reroll();if(testing){status();devHub()}else intro();
+ if(testing){status();devHub()}else intro();
 }
 function confirmNewGame(cancel=()=>{},accept=()=>newGame()){
  // Check the active slot at selection time, including saves made in another tab.
@@ -1893,7 +1914,7 @@ function confirmNewGame(cancel=()=>{},accept=()=>newGame()){
 let voyage=null;
 const canSail=()=>!!(S.done.shade&&S.done.maris&&S.done.harborLit);
 function landAt(map,x,y,face){
- Object.assign(S,{map,x,y,face});steps++;reroll();status();draw()
+ Object.assign(S,{map,x,y,face});steps++;status();draw()
 }
 function harborKeeper(){
  const line=canSail()?'The beacon’s burning bright. Captain Sol is waiting at the end of the pier.':
@@ -2152,7 +2173,7 @@ function northPass(x,y,free){
  if(!out&&!back)return false;
  if(out&&!free&&!northOpen()){say(['The north gate is sealed. '+northHint()]);return true}
  S.map=out?'briar':'willow';S.x=out?5:14;S.y=out?20:1;if(out&&!free)supplyOrbs(true);
- steps++;reroll();status();draw();return true
+ steps++;status();draw();return true
 }
 function jasper(){
  if(S.done.shade)return say(['Guard Jasper: '+smallTalk.jasper]);
@@ -2472,7 +2493,7 @@ function restoreAfterLoss(){
  if(!recovering||recovering.message)return;
  fight=null;pop=null;stopHold();walking=null;
  const {map,x,y,face,place}=recoveryDestination();
- Object.assign(S,{map,x,y,face});heal();reroll();
+ Object.assign(S,{map,x,y,face});heal();
  recovering.message='You wake up at '+place+'. Your whole team is fully healed.';
  save()
 }
@@ -2615,9 +2636,13 @@ function foePick(f,target,id,history){
  return pick;
 }
 
-function battle(team,id){
+function startWild(found){
+ delete S.pendingWild;
+ battle([mon(found.s,found.lv,found.ivs)],null,found)
+}
+function battle(team,id,pendingWild){
  if(!legalRoster(S.map,team.map(c=>c.lv)))return say(['This team exceeds the local limit. Use up to five creatures, or six at Lv '+weakLimit(S.map)+' or below.']);
- const checkpoint=snapshot(S);
+ const checkpoint=snapshot(pendingWild?{...S,pendingWild}:S);
  let me=S.team.find(c=>c.hp>0),i=0;
  if(!me)return recoverParty();
  const foe=()=>team[i];
@@ -2845,10 +2870,10 @@ function clipMove(x,y,dy,M){
   else if(S.map==='gym'&&M.m[y][x]==='D'&&dy===1){S.map='crag';S.x=15;S.y=6}
   else{
    const from=[S.x,S.y];S.x=x;S.y=y;steps++;
-   return walk(from,()=>{reroll();status();draw()})
+   return walk(from,()=>{status();draw()})
   }
  }
- steps++;reroll();status();draw()
+ steps++;status();draw()
 }
 function landClip(){
  const origin=clipOrigin,M=MAPS[S.map],town=M.town||S.map;
@@ -2866,7 +2891,7 @@ function landClip(){
   }));
   Object.assign(S,spot||origin)
  }
- reroll();status()
+ status()
 }
 const finds={...Object.fromEntries(cliffLoot.map(([x,y,key])=>['ascent/'+x+'/'+y,[key,1]])),'strand/7/6':['prismOrbs',2],'spire/23/17':['potions',3],'willow/17/4':['orbs',2],'meadow/23/13':['potions',1],'ridge/25/16':['orbs',3],'briar/6/12':['potions',2],'lake/9/10':['orbs',3],'haven/28/16':['potions',2]};
 // Pin each glimmer to the ground beneath the actors, independent of encounter rolls.
@@ -3011,7 +3036,7 @@ function tryStep(dx,dy){
   if(!to)return;
 
   if(!S.team.length)return say(['It’s unsafe out there without a partner. See Professor Wren.']);
-  S.map=to[0];if(S.map==='haven')S.done.harborReached=1;S.x=to[1];S.y=11;steps++;reroll();status();supplyOrbs(true);return draw();
+  S.map=to[0];if(S.map==='haven')S.done.harborReached=1;S.x=to[1];S.y=11;steps++;status();supplyOrbs(true);return draw();
  }
  const npc=NPCS().find(n=>n.map===S.map&&n.x===x&&n.y===y);
  if(npc)return;
@@ -3026,8 +3051,14 @@ function tryStep(dx,dy){
  else if(t==='D'){
   if(S.map==='crag'){S.map='gym';S.x=7;S.y=9}else{S.map='crag';S.x=15;S.y=6}
  }else{from=[S.x,S.y];S.x=x;S.y=y}
- const found=t==='G'&&spawns[x+','+y];steps++;
- const arrive=()=>{if(from)exploreTile();reroll();status();draw();if(!devPeace&&!clipOrigin&&found&&S.team.length&&!busy)battle([mon(found.s,found.lv)])};
+ steps++;
+ const arrive=()=>{
+  if(from)exploreTile();
+  const found=from&&t==='G'&&!devPeace&&!clipOrigin&&S.team.length&&!busy
+   ?wildAt(x,y,M.m[from[1]][from[0]]!=='G',S.wildStep++):null;
+  status();draw();
+  if(found)startWild(found)
+ };
  if(from)walk(from,arrive);else arrive();
 }
 
@@ -5000,7 +5031,7 @@ function devWarp(map,x,y){
   best=score;spot={map,x:i,y:j,face:'n'}
  }));
  if(!spot)return say(['No open tile here.'],devHub);
- if(S.map!==map)enterTide(map);Object.assign(S,spot);reroll();status();draw()
+ if(S.map!==map)enterTide(map);Object.assign(S,spot);status();draw()
 }
 function devSpecies(apply,back){
  const pick=()=>devList('Species',Object.keys(SP).map(s=>[s,()=>level(s,10)]),back);
@@ -5046,7 +5077,7 @@ function devStory(){
  };
  const lit=['leader','end'];
  devMenu('Replace story progress',[
-  ['Family opening',()=>devMenu('Reset developer party and story?', [['Restart opening',()=>{clipOrigin=null;S=fresh();S.introPage=0;reroll();intro()}]],devStory)],
+  ['Family opening',()=>devMenu('Reset developer party and story?', [['Restart opening',()=>{clipOrigin=null;S=fresh();S.introPage=0;intro()}]],devStory)],
   ['Pick a starter',()=>devMenu('Replace developer party and story?', [['Start selection',scene([],'lab',7,6,()=>{S.team=[];wren()})]],devStory)],
   ['Before the gym',scene([],'gym',7,3)],
   ['Return the shard',scene(['leader'],'lab',7,6,wren)],
@@ -5068,7 +5099,7 @@ function devTools(i=0){
  ],devHub,i)
 }
 
-let spawns={},spawnMap='',steps=0;
+let steps=0;
 const newHabitats={"route":["Mossnut"],"briar":["Mossnut","Wispowl"],"ridge":["Wickbat"],"grotto":["Wickbat","Rivetick"],"ascent":["Rivetick","Voltwig"],"lake":["Brinell","Quillfin"],"strand":["Brinell","Quillfin","Tidecoil"],"vault":["Sootram"],"reach":["Sootram","Voltwig","Tidecoil","Vesperyn"],"fen":["Wispowl"]};
 const encounterWeights={Common:20,Uncommon:14,Rare:8,Starter:0,'Pseudo-legendary':2,Legendary:1};
 const habitatCache=new Map();
@@ -5084,24 +5115,43 @@ function encounterPool(map){
  }
  return habitatCache.get(key)
 }
-function reroll(){
- const M=MAPS[S.map],pool=M.wild?encounterPool(S.map):[];spawns={};spawnMap=S.map;
- // Visit encounter cells in the same order without spreading every row.
- for(let y=0;y<M.m.length;y++){
-  const row=M.m[y];
-  for(let x=row.indexOf('G');x>=0;x=row.indexOf('G',x+1)){
-   if(Math.random()<.14)spawns[x+','+y]={s:rnd(pool),lv:M.lv+Math.floor(Math.random()*(M.high-M.lv+1))}
-  }
- }
+// A counter-based draw per purpose. Battle, animation and preview calls cannot consume a step.
+function wildMix(n){
+ n=Math.imul(n^(n>>>16),0x7feb352d);
+ n=Math.imul(n^(n>>>15),0x846ca68b);
+ return (n^(n>>>16))>>>0
+}
+function wildAt(x,y,entering,step){
+ const area=MAPS[S.map],[a,b]=S.wildSeed;
+ let key=wildMix(a^step);
+ key=wildMix(key^b^Math.floor(step/4294967296));
+ for(let i=0;i<S.map.length;i++)key=wildMix(key^S.map.charCodeAt(i));
+ key=wildMix(key^(y<<16)^x);
+ const roll=i=>wildMix(key+Math.imul(i,0x9e3779b9))/4294967296;
+ if(entering&&roll(0)<.4)return null;
+ const cave=['grotto','lake','vault'].includes(S.map);
+ if(roll(1)>=1/(cave?18:9))return null;
+ const pool=encounterPool(S.map);
+ if(!pool.length)return null;
+ return {s:pool[Math.floor(roll(2)*pool.length)],lv:area.lv+Math.floor(roll(3)*(area.high-area.lv+1)),
+  ivs:traits.map((_,i)=>Math.floor(roll(4+i)*32))}
 }
 const markerPool=[];
 let markerSource,markerList;
 function showSpawns(paintOnly=false){
  const d=document.getElementById('dbg');if(!paintOnly)d.textContent='';
  if(!testing||!devMarkers)return;
- if(markerSource!==spawns){
-  markerSource=spawns;
-  markerList=Object.entries(spawns).map(([k,c])=>{const [x,y]=k.split(',').map(Number);return {x,y,c}})
+ // Preview hypothetical next destinations only in developer mode.
+ const rows=MAPS[S.map].m,entering=rows[S.y]?.[S.x]!=='G';
+ const source=[S.map,...S.wildSeed,S.wildStep,entering,MAPS[S.map].wild?encounterPool(S.map).length:0].join('/');
+ if(markerSource!==source){
+  markerSource=source;markerList=[];
+  rows.forEach((row,y)=>{
+   for(let x=row.indexOf('G');x>=0;x=row.indexOf('G',x+1)){
+    const c=wildAt(x,y,entering,S.wildStep);
+    if(c)markerList.push({x,y,c})
+   }
+  })
  }
  const list=paintOnly?null:[];let used=0;
  for(const {x,y,c} of markerList){
@@ -5120,7 +5170,7 @@ function showSpawns(paintOnly=false){
   const badge=markerPool[used++]??=document.createElement('span');badge.className='mark';badge.style.left=sx*100/480+'%';badge.style.top=sy*100/352+'%';badge.title=c.s+' Lv '+c.lv;overlay.append(badge);
   list.push(`${display(c)} Lv${c.lv} (column ${x}, row ${y})`);
  }
- if(!paintOnly)d.textContent=`${S.map} · ${S.x}, ${S.y} · Step ${steps}. ${list.length?list.join('\n'):'No creatures nearby.'}`;
+ if(!paintOnly)d.textContent=`${S.map} · ${S.x}, ${S.y} · Next wild step ${S.wildStep+1}. ${list.length?list.join('\n'):'No creatures nearby.'}`;
 }
 let infiniteHP=false;
 const hpToggle=document.getElementById('infinite');
@@ -5628,7 +5678,7 @@ function draw(){
   return;
  }
  if(viewing){document.getElementById('area').textContent=viewing.keeper?'Lantern Keeper':'First partner';document.getElementById('arrival').textContent='';return paintStarters(performance.now())}
- if(spawnMap!==S.map)reroll();
+
  paintWorld(false);
 }
 let camX=0,camY=0,tideOverlay=null;
@@ -6752,6 +6802,7 @@ function enterCampaign(restart){
   busy=false;shownArea=null;
   if(restart)newGame(true);
   else if(S.introPage!=null)intro();
+  else if(S.pendingWild)startWild(S.pendingWild);
   else status();
   resizeScene();syncAmbient();
   fade.style.opacity='0';

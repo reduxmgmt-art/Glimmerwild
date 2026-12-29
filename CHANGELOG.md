@@ -1,5 +1,9 @@
 # Releases
 
+## v1.9
+
+Wild encounters now follow a saved sequence. Each completed encounter step has a 1 in 9 outdoor chance or 1 in 18 in Prism Cave. Entering from safe ground skips 40% of checks. Starter choice, menus and battle rolls leave that sequence alone. Continue restores unfinished wild battles from their opening. On first launch, v1.9 copies a valid v1.8 campaign on the same browser and origin and leaves v1.8 intact.
+
 ## v1.8
 
 Clinic shops now sell multiple items per purchase. Adjust the quantity with left and right, the arrow buttons or the slider. The maximum is the smaller of 99 and the number you can afford. Check the total and remaining Glimmer before buying.
