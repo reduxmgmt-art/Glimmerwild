@@ -1,8 +1,8 @@
 # Roadmap and verification
 
-## Current audit · v1.3
+## Current audit · v1.4
 
-The latest release adds Lantern Gate entrances on both sides of battle and keeps one-time Keeper selection to New Game. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
+The latest release adds three randomized battle transitions and reduces Lantern Gate sparkles. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
 | Open item | Evidence in v98 | Completion check |
 | --- | --- | --- |
@@ -13,6 +13,8 @@ The latest release adds Lantern Gate entrances on both sides of battle and keeps
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
 
 ## Verification history
+
+- v1.4 simulated all three visual selections, checked rendered frames on both sides of the midpoint and confirmed a 1000 ms transition without combat rolls or early actions. Simulated trainer and wild encounters, switches, knockouts, reduced motion, fresh start, resume and previous save preservation. Controller checks used simulated input.
 
 - v1.3 simulated wild and trainer openings, trainer replacements, manual and forced switches with stubbed damage and EXP, reduced motion, and controller input. Checked palette coverage for all families, rendered Vesperyn opposite Embercub, and verified fresh launch, resume and preservation of the v1.2 save. Physical devices remain untested.
 

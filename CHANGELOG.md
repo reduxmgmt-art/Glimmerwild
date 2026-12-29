@@ -1,5 +1,9 @@
 # Releases
 
+## v1.4
+
+Each battle opens with a randomly chosen Classic Fade, Lantern Iris or Diamond Fade. Each lasts one second total. Lantern Gate uses about 17% fewer sparkles on both sides, including Legendary arrivals.
+
 ## v1.3
 
 Lantern Gate reveals both creatures together when battle starts. Switches and replacements light only the incoming platform. Rings reflect both types, and Legendary creatures get a gold halo and a second rising ring. Reduced motion skips the reveal.

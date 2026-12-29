@@ -114,6 +114,8 @@ Mark each clinic with a white cross on a red roof. Place the medic behind a soli
 
 ## Team, moves and battle
 
+Choose Classic Fade, Lantern Iris or Diamond Fade independently at each battle opening. Fade out for 500 ms and back in for 500 ms. Skip the transition for reduced motion. Do not replay it on switches or consume gameplay rolls. Keep the lighter v1.4 sparkle density on both sides.
+
 Use Lantern Gate for both opening creatures, wild encounters, trainer and boss teams, voluntary switches and replacements after a knockout. Show both types on separate rings for dual types. Allow 800 ms for a standard arrival and 1150 ms for Legendary creatures with a gold halo. Run simultaneous entrances together. Respect reduced motion and preserve turn costs.
 
 Preserve all 29 families, their roles, evolution levels, type pairings and individual move schedules. Give each creature HP, Attack, Defense, Special Attack, Special Defense and Speed. Pair physical moves with Attack and Defense, special moves with Special Attack and Special Defense. Multiply both defensive type matchups. At level 100, include HP in the six-stat total before IV and EV bonuses. Use 739 for Common, 795 for Uncommon, 832 for Rare, 850 for Starter, 924 for Pseudo-legendary and 998 for Legendary.

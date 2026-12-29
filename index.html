@@ -792,7 +792,7 @@ function stage(c){
 const display=c=>families[c.s][0][stage(c)-1]?.[1]||c.s;
 const fresh=()=>({keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=103,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=104,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -5237,6 +5237,40 @@ function paintAttack(f){
  g.restore()
 }
 
+// Freeze the field before drawing any battle UI. Use a separate visual roll.
+const battleFadeMs=1000;
+function battleEntry(){
+ const field=document.createElement('canvas');
+ field.width=g.canvas.width;field.height=g.canvas.height;
+ field.getContext('2d').drawImage(g.canvas,0,0);
+ const sample=new Uint32Array(1);
+ if(globalThis.crypto?.getRandomValues)globalThis.crypto.getRandomValues(sample);
+ else sample[0]=Math.floor(performance.now()*1000);
+ return {field,style:sample[0]%3,elapsed:0}
+}
+// Classic Fade, Lantern Iris, Diamond Fade
+function paintBattleFade(k,p){
+ const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
+ if(!p)return;
+ const dark='#08091a';
+ if(k===0){g.fillStyle='rgba(0,0,0,'+smooth(p)+')';g.fillRect(0,0,480,352);return}
+ if(k===1){
+ let r=354-415*smooth(p);
+ const grad=g.createRadialGradient(256,176,0,256,176,440);
+ for(let [d,c] of [[-52,'#ffd66600'],[-16,'#ffb54255'],[-4,'#ffd78a99'],[0,'#ffedac'],[3,'#d7893e'],[13,'#4c2941'],[40,dark]]){
+ grad.addColorStop(clamp((d+r)/440),c)}
+ if(r<52){g.fillStyle=dark;g.globalAlpha=smooth((52-r)/102);g.fillRect(0,0,480,352);g.globalAlpha=1}
+ g.fillStyle=grad;g.fillRect(0,0,480,352);return
+ }
+ g.fillStyle='#10132c';g.globalAlpha=p*.48;g.fillRect(0,0,480,352);
+ for(let y=-16;y<=368;y+=16)for(let x=(y%32?0:-16);x<=496;x+=32){
+ const z=clamp((p-.61*((x+480-y)/992)-.07*(.5+.5*Math.sin(x*57+y*3)))/.32);
+ if(!z)continue;
+ let r=17*smooth(z);g.globalAlpha=clamp(z*2);g.fillStyle=z<.42?'#9affed':z<.65?'#29a6ac':z<.82?'#1d4766':dark;
+ g.beginPath();g.moveTo(x-r,y);g.lineTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.fill()
+ }
+ g.globalAlpha=1
+}
 // Send-outs own the panel until the last gate settles. No combat rolls here.
 const gateColors={fire:'#ff7045',water:'#48bcff',leaf:'#77f577',zap:'#ffeb38',rock:'#efa66a',wind:'#c9a1ff'};
 function lanternGate(side,message,next){
@@ -5244,12 +5278,19 @@ function lanternGate(side,message,next){
  if(motionPref?.matches)return finish();
  const duration=c=>rarity[c.s]==='Legendary'?1150:800;
  const fx=owner.gate={ms:0,near:side==='foe'?0:duration(owner.me),far:side==='me'?0:duration(owner.foe)};
+ if(side==='both')fx.entry=battleEntry();
  choose(message||'Go, '+display(owner.me)+'!',[]);
  document.getElementById('speech').hidden=true;
  let last;
  function advance(now){
   if(owner!==fight||owner.gate!==fx)return;
-  if(last!=null)fx.ms+=Math.min(80,Math.max(0,now-last));
+  const dt=last==null?0:Math.max(0,now-last);
+  if(fx.entry){
+   fx.entry.elapsed+=document.hidden?0:dt;
+   // Match the previews by overlapping the first gate sparks with the last 125 ms.
+   fx.ms=Math.max(0,Math.min(battleFadeMs,fx.entry.elapsed)-battleFadeMs+125);
+   if(fx.entry.elapsed>=battleFadeMs){delete fx.entry;draw()}
+  }else fx.ms+=Math.min(80,dt);
   last=now;
   if(motionPref?.matches||fx.ms>=Math.max(fx.near,fx.far)){
    delete owner.gate;finish();return
@@ -5283,14 +5324,14 @@ function paintGate(c,near,t){
  if(royal){
   ring(y-2,84*a,19*a,gold);
   const r=89*a;
-  for(let j=0;j<12;j++){
-   const b=j*pi/6-t*2;
+  for(let j=0;j<10;j++){
+   const b=j*pi/5-t*2;
    star(x+r*Math.cos(b),cy+r*.85*Math.sin(b),j%3?3:6,gold)
   }
   ring(cy,r,r*.85,gold)
  }
- for(let j=0;j<10;j++){
-  const b=j*pi/5+2*t,u=x+60*a*Math.cos(b),v=y-2+13*a*Math.sin(b);
+ for(let j=0;j<8;j++){
+  const b=j*pi/4+2*t,u=x+60*a*Math.cos(b),v=y-2+13*a*Math.sin(b);
   star(u,v,3,gold);
   const beam=Math.round(height*sat(t*1.7-j%3*.15));
   R((j%2?primary:secondary)+'59',Math.round(u),Math.round(v)-beam,2,beam)
@@ -5305,12 +5346,22 @@ function paintGate(c,near,t){
   if(royal)ring(top+8,r+6,6,gold);
   star(x+(r-8)*Math.cos(p*pi),top,5,'#ffffff')
  }
- for(let j=0;j<(royal?35:19);j++){
+ for(let j=0;j<(royal?29:16);j++){
   const b=(t*1.16+j*.37)%1;
   star(x-64+j*37%128,y-1-(height+12)*b,4*Math.sin(pi*b)*fade*sat(t*6),j%2?secondary:gold)
  }
 }
 function paintBattle(now){
+ const entry=fight.gate?.entry;
+ if(!entry)return paintBattleScene(now);
+ const t=entry.elapsed/battleFadeMs;
+ g.save();
+ if(t<.5)g.drawImage(entry.field,0,0,480,352);
+ else paintBattleScene(now);
+ paintBattleFade(entry.style,1-Math.abs(2*t-1));
+ g.restore()
+}
+function paintBattleScene(now){
  worldTime=motionPref?.matches?0:now;
   landscape(true);
   placeCreature(fight.me,true);if(!fight.captured)placeCreature(fight.foe,false);
@@ -5342,6 +5393,7 @@ function draw(){
  if(areaLabel.textContent!==name)areaLabel.textContent=name;
  if(fight){
   paintBattle(performance.now());
+  if(fight.gate?.entry)return;
   bar(fight.foe,20,20);bar(fight.me,280,280);
   if(pop){const foeHit=pop.c===fight.foe,node=document.createElement('span');node.className='hit';node.textContent='−'+pop.n;node.style.left=foeHit?'79%':'34%';node.style.top=foeHit?'15%':'52%';overlay.append(node)}
   return;
