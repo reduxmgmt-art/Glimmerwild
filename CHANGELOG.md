@@ -1,5 +1,9 @@
 # Releases
 
+## v1.6
+
+After six teammates, successful catches go to the shared Mage Portal. Face the violet portal in the left corner of any clinic and press Space, Cross or A. Browse stored creatures, inspect stats and moves, deposit, withdraw or swap directly with a teammate.
+
 ## v1.5
 
 Walk onto Lantern Fen’s eastern boat for an instant crossing to Sunset Ascent. Climb two ladders, explore two treasure ledges and meet Climber Sil before entering Gloamspire. The town has a clinic, shop counter, reading room and two homes. Lantern Fen’s healing spring doubles as a recovery point.

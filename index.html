@@ -218,6 +218,7 @@ body:has(#opening:not([hidden])){overflow:hidden}
  #titleHint{margin-top:9px}
 }
 @media(prefers-reduced-motion:reduce){#startFade{transition:none}}
+.portal-icon{width:34px;height:34px;vertical-align:middle;image-rendering:pixelated;margin-right:7px}
 </style>
 </head>
 <body>
@@ -882,9 +883,9 @@ function stage(c){
  return n
 }
 const display=c=>families[c.s][0][stage(c)-1]?.[1]||c.s;
-const fresh=()=>({keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
+const fresh=()=>({keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=105,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=106,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1007,7 +1008,7 @@ try{
  lastSave=localStorage.getItem(worldKey)??null;
  if(lastSave!==null){
   const loaded=JSON.parse(lastSave);
-  if(!loaded||!MAPS[loaded.map]||!Array.isArray(loaded.team)||loaded.team.length>PARTY_LIMIT||!loaded.team.every(c=>SP[c.s]&&Number.isInteger(c.lv)&&c.lv>0))throw Error();
+  if(!loaded||!validVault(loaded)||!MAPS[loaded.map]||!Array.isArray(loaded.team)||loaded.team.length>PARTY_LIMIT||!loaded.team.every(c=>SP[c.s]&&Number.isInteger(c.lv)&&c.lv>0))throw Error();
   S={...fresh(),...loaded};restoreGym(S);
   if(eastern.includes(MAPS[S.map].town||S.map)&&!northOpen())Object.assign(S,{map:'willow',x:6,y:6});
   else if(S.gridVersion!==2&&!MAPS[S.map].town){
@@ -1083,7 +1084,7 @@ function switchMode(){
    else{
     const data=JSON.parse(lastSave);
     restoreGym(data);
-    if(!MAPS[data.map]?.m[data.y]?.[data.x]||!Array.isArray(data.team)||data.team.length>PARTY_LIMIT||!data.team.every(c=>SP[c.s]&&Number.isInteger(c.lv)&&c.lv>=1&&c.lv<=100))throw Error();
+    if(!validVault(data)||!MAPS[data.map]?.m[data.y]?.[data.x]||!Array.isArray(data.team)||data.team.length>PARTY_LIMIT||!data.team.every(c=>SP[c.s]&&Number.isInteger(c.lv)&&c.lv>=1&&c.lv<=100))throw Error();
     S={...fresh(),...data};restorePartyStats();
    }
   }catch{
@@ -1290,7 +1291,7 @@ function status(){
   archive:'Talk to Archivist Mira. Leave through the rug below.',
   crag:S.done.leader?'The shadow over Cragford has lifted. '+northHint():'Enter the gold-emblem gym to challenge Brenna.'
  };
- const goal=clipOrigin?'No Clip · Walk through obstacles and gates. Doors still work from below. Saves keep your starting location.':(neighbors[S.map]?'Visit '+neighbors[S.map][0]+'. Leave through the rug below.':guide[S.map])||(MAPS[S.map].kind==='clinic'?'Face the counter to heal or the right cabinet to shop. Press Space.':S.map==='library'?'Field notes: Water and Leaf moves are strong against Rock.':S.map==='tobin'?'Talk to Old Tobin. Walk down across the rug to leave.':S.map==='lab'?'Face Professor Wren and press Space. Exit through the rug below.':!S.team.length?'Enter the purple-roofed lab on the left to meet Professor Wren.':!S.done.leader?'Win the Sunstone Shard at Cragford Gym, east of here.':!S.done.end?'Return the shard to Wren’s purple-roofed lab in Willowmere.':'The lantern shines. Keep exploring!');
+ const goal=clipOrigin?'No Clip · Walk through obstacles and gates. Doors still work from below. Saves keep your starting location.':(neighbors[S.map]?'Visit '+neighbors[S.map][0]+'. Leave through the rug below.':guide[S.map])||(MAPS[S.map].kind==='clinic'?'Mage Portal on the left · Healing ahead · Shop on the right. Face one and press Space.':S.map==='library'?'Field notes: Water and Leaf moves are strong against Rock.':S.map==='tobin'?'Talk to Old Tobin. Walk down across the rug to leave.':S.map==='lab'?'Face Professor Wren and press Space. Exit through the rug below.':!S.team.length?'Enter the purple-roofed lab on the left to meet Professor Wren.':!S.done.leader?'Win the Sunstone Shard at Cragford Gym, east of here.':!S.done.end?'Return the shard to Wren’s purple-roofed lab in Willowmere.':'The lantern shines. Keep exploring!');
  panel.hidden=true;field.hidden=false;
  document.getElementById('goal').textContent=goal;
  menuKey.innerHTML='<kbd>ENTER</kbd> Menu';
@@ -1464,7 +1465,7 @@ function gain(c,amount,next,reserve=false){
  fill();
 }
 function restorePartyStats(){
-S.team.forEach((c,slot)=>{
+[...S.team,...S.vault].forEach((c,slot)=>{
  const legacy=!Array.isArray(c.ivs);initTraits(c,slot);
  if(S.moveVersion!==2){
   const prior=learnset(c.s).filter((m,i)=>(previousSchedule[c.s][i]??m.level)<=c.lv);
@@ -1509,7 +1510,106 @@ function applySlots(slots){
 }
 function addCatch(c){
  const slots=partySlots(),i=slots.indexOf(null);
- if(i>=0){slots[i]=c;applySlots(slots)}
+ if(c.s==='Vesperyn')S.done.vesperynCaught=1;
+ if(i>=0){slots[i]=c;applySlots(slots);return true}
+ delete c.partySlot;S.vault.push(c);return false
+}
+// The portal moves the original creatures, preserving individual progress.
+function validVault(state){
+ return state.vault===undefined||Array.isArray(state.vault)&&state.vault.every(c=>
+  c&&SP[c.s]&&Number.isInteger(c.lv)&&c.lv>=1&&c.lv<=100&&Number.isFinite(c.hp))
+}
+function portalOpen(note=''){
+ if(fight||MAPS[S.map].kind!=='clinic')return;
+ const n=S.vault.length,team=S.team.length;
+ choose((note?note+'\n':'')+'Mage Portal · Team '+team+'/6 · Stored '+n+'\nAll clinics share this collection.',[
+  ['Stored creatures · '+n,n?()=>portalList():null],
+  ['Deposit a teammate',team>1?()=>portalList(true):null],
+  ['Back',()=>{}]
+ ])
+}
+function portalList(party=false,page=0,swap=null){
+ const slots=partySlots(),list=party?S.team:S.vault,pages=Math.ceil(list.length/6);
+ if(!pages)return portalOpen();
+ page=Math.min(page,pages-1);
+ const show=()=>portalList(party,page,swap);
+ const items=list.slice(page*6,page*6+6);
+ const rows=items.map((c,i)=>{
+  const num=party?slots.indexOf(c)+1:page*6+i+1;
+  return [num+' · '+display(c)+'  Lv '+c.lv+'  ·  '+c.hp+'/'+maxHp(c)+' HP',()=>{
+   if(swap){
+    return choose('Swap '+display(c)+' (Lv '+c.lv+') for '+display(swap.c)+' (Lv '+swap.c.lv+')?',[
+     ['Confirm swap',()=>portalTransfer(c,swap.c)],['Back',show]
+    ])
+   }
+   const detail=()=>{
+    const options=[];
+    if(party)options.push(['Deposit',()=>portalTransfer(c,null)]);
+    else{
+     if(S.team.length<PARTY_LIMIT)options.push(['Withdraw',()=>portalTransfer(null,c)]);
+     if(S.team.length)options.push(['Swap with teammate',()=>portalList(true,0,{c,page})])
+    }
+    options.push(['View details',()=>teamCard(c,0,null,detail)],['Back',show]);
+    choose(display(c)+' · Lv '+c.lv+' · '+typesOf(c.s).map(cap).join(' / ')+'\n'+c.hp+'/'+maxHp(c)+' HP'+(!party&&S.team.length===PARTY_LIMIT?' · Team full':''),
+     options)
+   };
+   detail()
+  }]
+ });
+ if(pages>1)rows.push(['◀ Previous',()=>portalList(false,(page+pages-1)%pages),2],['Next ▶',()=>portalList(false,(page+1)%pages),1]);
+ rows.push(['Back',swap?()=>portalList(false,swap.page):()=>portalOpen()]);
+ choose(swap?'Choose a teammate to swap for '+display(swap.c):party?'Choose a teammate to deposit':'Mage Portal · '+list.length+' stored · Page '+(page+1)+'/'+pages,rows);
+ const buttons=panel.querySelectorAll('button');
+ items.forEach((c,i)=>{
+  const icon=document.createElement('canvas');icon.width=icon.height=38;icon.className='portal-icon';
+  const ctx=icon.getContext('2d'),{sprite,box}=bodyFrame(c,7),scale=36/Math.max(box.w,box.h);
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,box.x,box.y,box.w,box.h,Math.round(19-box.w*scale/2),Math.round(19-box.h*scale/2),Math.round(box.w*scale),Math.round(box.h*scale));
+  buttons[i].prepend(icon)
+ })
+}
+function portalTransfer(outgoing,incoming){
+ if(fight||MAPS[S.map].kind!=='clinic')return;
+ const slots=partySlots(),i=slots.indexOf(outgoing),j=S.vault.indexOf(incoming);
+ if(i<0||(incoming&&j<0)||(!incoming&&!outgoing))return portalOpen();
+ slots[i]=incoming;
+ if(!slots.some(c=>c&&c.hp>0))return portalOpen('Keep at least one healthy creature on your team.');
+ const old=S.team,vault=S.vault.slice();
+ if(incoming)vault.splice(j,1,...(outgoing?[outgoing]:[]));
+ else vault.push(outgoing);
+ const prior=S.vault,oldSlot=outgoing?.partySlot;
+ if(outgoing)delete outgoing.partySlot;
+ S.vault=vault;applySlots(slots);
+ if(!save()){
+  S.team=old;S.vault=prior;
+  if(incoming)delete incoming.partySlot;
+  if(outgoing&&oldSlot!=null)outgoing.partySlot=oldSlot;
+  return portalOpen('Could not save. No creatures moved.')
+ }
+ cue(['glass',67,.1],['bell',74,.09,.1]);
+ portalOpen(incoming?(outgoing?display(incoming)+' swapped with '+display(outgoing)+'.':display(incoming)+' joined your team.'):display(outgoing)+' entered the portal.')
+}
+function paintMagePortal(){
+ const x=Math.round(roomX(112,248)),y=Math.round(roomY(248)),t=motionPref?.matches?0:worldTime/1050;
+ g.save();g.translate(x,y);
+ glow(0,-20,49,'#9057ff');disc('#190f29aa',0,5,23,6);
+ const bands=['#211636','#553872','#db9a60','#fff0ad','#433174','#342467','#6535bb','#43228a','#221b51'];
+ bands.forEach((c,i)=>disc(c,0,-22,21-i,27-i));
+ for(let j=0;j<65;j++){
+  const a=j*.22+t,r=12-j*.165;
+  R(j%4?'#70ddff':'#f1dfff',Math.round(r*Math.cos(a))-1,Math.round(1.4*r*Math.sin(a))-23,2,2)
+ }
+ for(const side of [-1,1]){
+  const u=side*17;
+  R('#241837',u-4,-21,9,23);R('#895572',u-2,-20,5,21);
+  for(const v of [-23,-17,-4])R('#fbd783',u-4,v,9,3);
+ }
+ for(let i=-6;i<=6;i++)R(Math.abs(i)>4?'#fff3c7':'#6fffff',-6+Math.abs(i),i-48,13-2*Math.abs(i),1);
+ R('#261538',-21,-2,43,9);R('#a36568',-19,-2,39,5);R('#ffda89',-19,-2,39,2);
+ for(let j=0;j<5;j++){
+  const a=t+j*1.257,u=Math.round(Math.cos(a)*24),v=Math.round(Math.sin(a)*24)-24;
+  R('#aaffff',u-2,v,5,1);R('#fff7da',u,v-2,1,5)
+ }
+ g.restore()
 }
 let cancelSwap=null;
 function openTeam(back,from=-1){
@@ -1563,7 +1663,7 @@ function openTeam(back,from=-1){
  });
  if(armed){cancelSwap=()=>openTeam(back);markOption(buttons[nameIndex[from]],keyboardMode)}
 }
-function teamCard(c,p,back){
+function teamCard(c,p,back,portalBack=null){
  const need=c.lv*7,st=stats(c),role=PROFILES[c.s][0],moves=learned(c),evo=families[c.s][0][stage(c)];
  const pages=[
   `${ABOUT[c.s]}
@@ -1582,11 +1682,11 @@ Speed: ${st.speed}`,
 Current EXP: ${c.xp}/${need}
 EXP to next level: ${need-c.xp}`];
  const go=d=>{
-  teamCard(c,(p+d+4)%4,back);
+  teamCard(c,(p+d+4)%4,back,portalBack);
   markOption(menuButtons().find(b=>b.textContent===(d>0?'▶':'◀')),keyboardMode)
  };
  choose(`${display(c)}: ${['About','Moves','Stats','Experience'][p]} (${p+1} of 4)
-${pages[p]}`,[['◀',()=>go(-1),1],['▶',()=>go(1),1],...(p===1?moves:[]).map((m,i)=>[m.name,()=>moveInfo(c,m,()=>{teamCard(c,p,back);markOption(menuButtons()[i+2],keyboardMode)})]),['Back to team',()=>{openTeam(back);markOption(menuButtons().filter(b=>b.classList.contains('party-name'))[S.team.indexOf(c)],keyboardMode)}]]);
+${pages[p]}`,[['◀',()=>go(-1),1],['▶',()=>go(1),1],...(p===1?moves:[]).map((m,i)=>[m.name,()=>moveInfo(c,m,()=>{teamCard(c,p,back,portalBack);markOption(menuButtons()[i+2],keyboardMode)})]),portalBack?['Back',portalBack]:['Back to team',()=>{openTeam(back);markOption(menuButtons().filter(b=>b.classList.contains('party-name'))[S.team.indexOf(c)],keyboardMode)}]]);
  const card=panel.firstChild;if(p===0)turntable(c,card);let sx=null;card.style.touchAction='pan-y';
  card.onpointerdown=e=>{sx=e.pointerType==='touch'?e.clientX:null};
  card.onpointercancel=()=>{sx=null};
@@ -2569,7 +2669,10 @@ function battle(team,id){
    S[item.key]--;const f=foe();
    const checks=devCatch?4:orbChecks(f,Math.random,item.bonus),caught=checks===4;
    throwOrb(f,caught,()=>{
-   if(caught){if(S.team.length<PARTY_LIMIT){addCatch(f);if(f.s==='Vesperyn')S.done.vesperynCaught=1;end([`You caught ${display(f)}! Team · ${S.team.length} / ${PARTY_LIMIT}`])}else end([`You befriend ${display(f)}, but your team is full (6 / 6), so it goes free.`])}
+   if(caught){
+    const joined=addCatch(f);
+    end([joined?`You caught ${display(f)}! Team · ${S.team.length} / ${PARTY_LIMIT}`:`You caught ${display(f)}! Your team is full. ${display(f)} went to the Mage Portal in the left corner of every clinic.`])
+   }
    else foeTurn(display(f)+' broke free!');
    },checks,item);
   };
@@ -2839,6 +2942,7 @@ function fieldAction(){
  const npc=NPCS().find(n=>n.map===S.map&&n.x===x&&n.y===y);
  if(npc)return npc.talk();
  if(t==='S'){healAtSpot();return say(['The spring restores your entire team.'])}
+ if(M.kind==='clinic'&&x===3&&y===7&&t==='X')return portalOpen();
  if(M.kind==='clinic'&&x===11&&y===7&&t==='X')return supplyShop();
  if(t==='C')return nurse();
  return takeFind(S.x,S.y)||takeFind(x,y)
@@ -3099,7 +3203,7 @@ function roomArt(M){
   R('#924742',x-9,y+4,18,11);R('#e47d58',x-11,y,22,5);
   for(const i of [-1,1,0])O(i===0?'#6dae52':'#397b4d',x+i*7,y-6-(i===0?6:0),7);
  }
- if(clinic)for(const x of [112,368])plant(x,269);
+ if(clinic)plant(368,269);
  R(accent,221,274,38,22);R(bright,224,276,32,17);
  for(let i=0;i<5;i++)R(cream,231+i*2,281+i*2,18-i*4,2);
  if(clinic){
@@ -3115,7 +3219,7 @@ function roomArt(M){
   for(let i=0;i<5;i++){R('#d3ffd8',273+i*3,150,2,4);R('#fff',120+i*13,154,1,6)}
   for(let i=0;i<4;i++){R('#ad775d',317+i*7,153,5,11);R('#f9c85e',318+i*7,151,3,4)}
   R(accent,217,169,46,21);cross(240,179);
-  for(const x of [98,354]){R(edge,x,223,28,32);R('#fffbdf',x+2,225,24,27);R('#de9978',x+3,226,22,7);R('#699ccc',x+3,235,22,6);R('#83ba63',x+3,243,22,6)}
+  for(const x of [354]){R(edge,x,223,28,32);R('#fffbdf',x+2,225,24,27);R('#de9978',x+3,226,22,7);R('#699ccc',x+3,235,22,6);R('#83ba63',x+3,243,22,6)}
   R('#251933',351,219,34,37);R('#ffcd71',352,220,32,13);
   g.save();g.fillStyle='#301929';g.textAlign='center';g.font='bold 10px sans-serif';g.fillText('SHOP',368,230);
   g.drawImage(itemPicture(medicine.find(i=>i.key==='phoenixStones')),358,233,21,21);g.restore();
@@ -4955,7 +5059,7 @@ const newHabitats={"route":["Mossnut"],"briar":["Mossnut","Wispowl"],"ridge":["W
 const encounterWeights={Common:20,Uncommon:14,Rare:8,Starter:0,'Pseudo-legendary':2,Legendary:1};
 const habitatCache=new Map();
 function encounterPool(map){
- const area=MAPS[map],legend=map==='reach'&&S.done.bell&&!S.done.vesperynCaught&&!S.team.some(c=>c.s==='Vesperyn');
+ const area=MAPS[map],legend=map==='reach'&&S.done.bell&&!S.done.vesperynCaught&&!S.team.some(c=>c.s==='Vesperyn')&&!S.vault.some(c=>c.s==='Vesperyn');
  const key=legend?map+'+bell':map;
  if(!habitatCache.has(key)){
   const pool=[...area.wild,...(newHabitats[map]||[])].flatMap(s=>{
@@ -5736,7 +5840,7 @@ function roomRelief(){
   R('#12233480',96,192,288,5);R('#ffd981',96,188,288,2);
   for(const x of [115,363])pool(x,228,32,40,'#76ffea45')
  }
- if(clinic)for(const x of [112,368]){
+ if(clinic)for(const x of [368]){
   disc('#26163380',x+3,284,13,4);
   for(const [a,b] of [[-6,-6],[7,-7],[0,-13]]){
    disc('#19453e',x+a,269+b,7,7);disc('#448456',x+a-1,267+b,6,5);disc('#8dbc67',x+a-3,265+b,3,2)
@@ -5934,10 +6038,11 @@ function roomActors(px,py,footLift){
  }else if(MAPS[S.map].kind==='clinic'){
   // The medic stands behind the counter. Retain the register and bottle tops.
   through(176);
-  for(const [x,y,w,h] of [[96,157,288,35],[264,145,35,15],[119,146,62,12],[317,149,27,10],[98,219,28,37],[350,219,36,37]]){
+  for(const [x,y,w,h] of [[96,157,288,35],[264,145,35,15],[119,146,62,12],[317,149,27,10],[350,219,36,37]]){
    const left=roomX(x,y+h),right=roomX(x+w,y+h),top=roomY(y);
    g.drawImage(layer.cutaway,left,top,right-left,roomY(y+h)-top,left,top,right-left,roomY(y+h)-top)
   }
+  through(248);paintMagePortal()
  }
  through(Infinity)
 }

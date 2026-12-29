@@ -26,6 +26,10 @@ Harbormaster Ivo explains the next objective on Action. Show a locked chain and 
 
 Offer a return trip and a still boarding scene for reduced motion. Walk north to Saltveil Strand and east to Vesperfall. Defeat Cantor Lev and Leader Veyra, then hang the Moon Chime on the bell south of the gym to lift the islands’ darkness. Save lens placement, arrival and restoration.
 
+**Mage Portal**
+
+Place an animated violet portal in the left corner of every clinic. Face it and use Action to open storage. Keep the shop on the right and the nurse at the counter. Share storage across clinics within one campaign. Use six entries per page with sprites, levels and health, plus access to the normal creature details. Let players deposit, withdraw into the first empty slot or swap directly with an occupied slot. Always keep a healthy teammate. Preserve each creature’s health, level, experience, moves and training. Save changes immediately and roll back failed transfers. Keep the collection separate from battles, team healing and EXP distribution.
+
 **World map**
 
 Use 30 × 22 tiles for the 17 standard outdoor and cave maps, including the two docks. The 18th map, Sunset Ascent, uses a side view with 45 columns and 34 rows. Retain the 480 × 352 logical canvas. Use the lowered, scrolling perspective outdoors and preserve the wider field of view. Keep all building interiors including all three gyms and practice halls at 15 × 11. Connect Saltveil Strand, Lantern Fen, Sunset Ascent, Gloamspire, Blackglass Reach and Vesperfall in that order. Show buildings, trainer sprites and healing springs on future world maps without labeling individual landmarks.
@@ -175,7 +179,7 @@ Animate Orb throws only against wild foes. Use a base rate per evolutionary form
 
 Use Dusk in Amberbough and the cave mouth, Prism from Mirror Lake onward. Track each type separately and show distinct artwork. Use the [Generation VI–VII regular capture curve](https://www.dragonflycave.com/mechanics/gen-vi-vii-capturing/). Set X to the form rate times the Orb multiplier times (3 × maximum HP − 2 × current HP) divided by (3 × maximum HP). Keep fractional precision and cap X at 255.
 
-Each of four independent 16-bit rolls must be below floor(65536 × (X / 255)^(3/16)). Reject fainted targets. No critical catches or first-route guarantees. Show up to three shakes before capture or release. Keep the odds hidden during play. A full party releases the catch. Keep the shard, Tide Lens and Moon Chime in the Bag until their respective handoffs. Inspection costs no turn. Switching, successful Potion or Phoenix Stone use and failed captures allow a reply.
+Each of four independent 16-bit rolls must be below floor(65536 × (X / 255)^(3/16)). Reject fainted targets. No critical catches or first-route guarantees. Show up to three shakes before capture or release. Keep the odds hidden during play. When all six slots are occupied, send every successful capture to the shared Mage Portal, including Vesperyn. Tell the player where it went and record the capture immediately. Keep the shard, Tide Lens and Moon Chime in the Bag until their respective handoffs. Inspection costs no turn. Switching, successful Potion or Phoenix Stone use and failed captures allow a reply.
 
 ## Music and effects
 
@@ -199,7 +203,7 @@ Keep Save game and New game inside the Enter menu, separated by Options. Save im
 
 Use the last completed tile. Skip duplicate writes and routine walking. Browser storage is local and a forced shutdown can skip lifecycle events.
 
-Resume from the current build’s `glimmer-vN` storage key, including intro progress, indoor map and tile, six-slot order, last healing spot, party, HP, levels, EXP, moves, inventory, victories, gifts, seen creature forms and story flags. During unresolved battles or move decisions save the pre-battle state, merging only newly recorded sightings so Field Guide progress survives without committing partial combat or inventory changes.
+Resume from the current build’s `glimmer-vN` storage key, including intro progress, indoor map and tile, six-slot order, Mage Portal collection, last healing spot, party, HP, levels, EXP, moves, inventory, victories, gifts, seen creature forms and story flags. During unresolved battles or move decisions save the pre-battle state, merging only newly recorded sightings so Field Guide progress survives without committing partial combat or inventory changes.
 
 After resolution keep the result. Exclude transient animation and test flags. Warn on failed writes or newer saves in another tab. For pre-expansion saves, move outdoor and gym positions to safe landing tiles while preserving the team, inventory, and story progress. Keep ordinary interior positions.
 
