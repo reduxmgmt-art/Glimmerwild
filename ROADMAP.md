@@ -1,16 +1,20 @@
 # Roadmap and verification
 
-## Current audit · v1.9
+## Current audit · v1.10
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid and the new town before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
 | Open item | Evidence in v98 | Completion check |
 | --- | --- | --- |
 | Team thumbnails and levels | `openTeam` builds numbered name rows and battle HP. | Render a front sprite and level for every occupied row. Verify empty, reordered, active and fainted slots. |
-| Field Guide | `pauseMenu` has no guide command. | Add 73 stable form numbers, six entries per page and hidden names and art until seen. Verify that escaping or reloading retains sightings without revealing future opponents. |
+| Field Guide | `pauseMenu` has no guide command. | Add 81 stable form numbers, six entries per page and hidden names and art until seen. Verify that escaping or reloading retains sightings without revealing future opponents. |
 | Temporary battle effects | The damage path in `battle` handles critical hits without the five temporary stat effects. | Test Burn, Shock, Soak, Snare and Fracture on both sides. Check chance, immunity to stacking, switch and faint cleanup, turn order, damage, AI and labels. |
 | Neutral attack balance | `EFF` lacks matching-element resistance. `rollDamage` currently ranges from 0.95 to just under 1.05. | Keep Pounce at 15. Test same-element matchups and dual types. Confirm whether the requested 10% variation means total spread or ±10% before changing the roll. |
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
+
+## Verification history
+
+- v1.10 checked reachability across 11 wild maps, defeated trainer dialogue, both springs and cliff prizes. Simulated all 21 new trainers with instant knockouts to verify their 43 opponents and one-time payouts. Checked pool limits before and after the bell quest, all eight new forms in eight directions in both rendering modes, base growth through 100, seeded appearances, capture and save data. Simulated fresh launch and controller input. Full campaign balance and the separate editor’s new roster remain unverified.
 
 ## Verification history
 

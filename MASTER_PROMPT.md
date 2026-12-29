@@ -46,24 +46,24 @@ Full walls block the entire tile. Keep the editor controls, tile dimensions, lay
 |---|---|---|
 | RT 3 · Stillwater Meadow | Pond and meadow, wild levels 2–3 | Dewfrog, Ripplet, Reedwing, Lilypup, Glowfly |
 | Willowmere | Family home, lantern, Professor Wren and nurse | None |
-| RT 1 · Mosspath | Deep forest, wild levels 4–5, Scout Pim | Burrmole, Mosscub, Capling, Zapmoth, Gustling |
+| RT 1 · Mosspath | Deep forest, wild levels 4–5, Scout Pim | Burrmole, Mosscub, Capling, Zapmoth, Gustling, Mossnut |
 | Cragford | Highland town, nurse, Old Tobin and gym entrance | None |
-| RT 2 · Shale Ridge | Rocky highlands, wild levels 6–8 | Pebblit, Shalehog, Cindernewt, Oredillo, Cliffhawk |
-| RT 4 · Amberbough Forest | Autumn canopy, levels 9–11 | Mosscub, Capling, Lilypup, Reedwing, Burrmole |
-| RT 5 · Prism Cave · Mouth | Jade crystals, levels 12–14 | Pebblit, Shalehog, Oredillo, Glowfly, Cindernewt |
-| RT 5 · Prism Cave · Mirror Lake | Blue crystals and healing spring, levels 15–17 | Ripplet, Dewfrog, Reedwing, Glowfly, Oredillo |
-| RT 5 · Prism Cave · Sunvault | Amber crystals, levels 18–20 | Cragmaw, Cindernewt, Cliffhawk, Shalehog, Pebblit |
+| RT 2 · Shale Ridge | Rocky highlands, wild levels 6–8 | Pebblit, Shalehog, Cindernewt, Oredillo, Cliffhawk, Wickbat |
+| RT 4 · Amberbough Forest | Autumn canopy, levels 9–11 | Mosscub, Capling, Lilypup, Reedwing, Burrmole, Mossnut, Wispowl |
+| RT 5 · Prism Cave · Mouth | Jade crystals, levels 12–14 | Pebblit, Shalehog, Oredillo, Glowfly, Cindernewt, Wickbat, Rivetick |
+| RT 5 · Prism Cave · Mirror Lake | Blue crystals and healing spring, levels 15–17 | Ripplet, Dewfrog, Reedwing, Glowfly, Oredillo, Brinell, Quillfin |
+| RT 5 · Prism Cave · Sunvault | Amber crystals, levels 18–20 | Cragmaw, Cindernewt, Cliffhawk, Shalehog, Pebblit, Sootram |
 | Dawnharbor | Harbor town with six interiors including Dawnharbor Gym | None |
 | Dawnharbor Quay | Beacon and Silverwake boarding | None |
 | Saltveil Pier | Return crossing and northern exit | None |
-| RT 6 · Saltveil Strand | Lv 25–27 · Pilot Ness | Ripplet, Dewfrog, Reedwing, Lilypup, Glowfly |
-| RT 7 · Lantern Fen | Lv 28–30 · Healing spring and Lantern Tender Ori | Mosscub, Zapmoth, Capling, Glowfly, Burrmole |
-| RT 8 · Sunset Ascent | Lv 31–33 · Climber Sil | Cliffhawk, Pebblit, Oredillo, Gustling, Shalehog |
+| RT 6 · Saltveil Strand | Lv 25–27 · Pilot Ness | Ripplet, Dewfrog, Reedwing, Lilypup, Saltip, Brinell, Quillfin, Tidecoil |
+| RT 7 · Lantern Fen | Lv 28–30 · Healing spring and Lantern Tender Ori | Mosscub, Zapmoth, Capling, Glowfly, Burrmole, Wispowl, Fenfawn, Dewfrog |
+| RT 8 · Sunset Ascent | Lv 31–33 · Climber Sil | Cliffhawk, Pebblit, Oredillo, Gustling, Shalehog, Rivetick, Voltwig, Kiteray |
 | Gloamspire | No gym. Clinic with shop, Clifftop Reading Room, Ria’s House and Fenwick’s House | None |
-| RT 9 · Blackglass Reach | Lv 34–36 · Diver Nere | Cragmaw, Cindernewt, Zapmoth, Cliffhawk, Ripplet |
+| RT 9 · Blackglass Reach | Lv 34–36 · Diver Nere | Cragmaw, Cindernewt, Cliffhawk, Scorling, Sootram, Voltwig, Tidecoil, Vesperyn (conditional) |
 | Vesperfall | Third gym, clinic, Bell Foundry, Net Loft and Glass House | None |
 
-Keep towns, houses, docks and gyms free of wild encounters. Use the base pools plus the additional families and legendary conditions below. Use fixed wild and trainer levels regardless of player level, story flags or revisits. Increase levels along the route. The Sunvault Shade uses levels 20, 21 and 22. Cap all teams at six. Players can use six at any level. Trainers and leaders normally use one to five. For six, every member must be at or below half the local midpoint, rounded down.
+Keep towns, houses, docks and gyms free of wild encounters. Give each new route one or two original families. Include familiar creatures in later habitats when they fit. Maintain five to eight distinct wild families per wilderness area, counting conditional encounters when unlocked. Use fixed wild and trainer levels regardless of player level, story flags or revisits. Increase levels along the route. The Sunvault Shade uses levels 20, 21 and 22. Cap all teams at six. Players can use six at any level. Trainers and leaders normally use one to five. For six, every member must be at or below half the local midpoint, rounded down.
 
 Use local reference levels 4 in Willowmere, 7 in Cragford, 8 in the gym and 21 in Dawnharbor, 33 in Gloamspire and 39 in Vesperfall. Lev uses levels 37 and 38. Veyra uses levels 38, 39, 40 and 41. Validate the rule in the editor, on import and in battle. Enable encounters after starter selection. Keep safe paths through the forest and caves, a healing spring at Mirror Lake and two-way travel. When the last conscious creature faints, fade to black.
 
@@ -75,7 +75,7 @@ Generate a fresh campaign seed before partner selection. Save it with the eligib
 
 Hide encounters in all three Prism Cave chambers and on Shale Ridge. Render the same stone texture, shadows and flecks on ordinary and encounter ground. Keep worn paths subtle. Preserve visible grass in grassland and forest zones. Reserve tall crystals for impassable stone.
 
-Move defeated trainers out of travel lanes and persist their victories. Keep three eastern forest trainers and six cave trainers. Preserve Tobin’s one-time gift of three Orbs and two Potions and Captain Sol’s four Orbs and three Potions. Once a battle, gift or story action is complete, keep the character available for a short personal observation about everyday life. Preserve unfinished objectives and never repeat rewards. Medics follow the healing rule below.
+Move defeated trainers out of travel lanes and persist their victories. Keep two trainers in Stillwater Meadow, three each in Mosspath, Shale Ridge, Amberbough Forest and each Prism Cave chamber, four each in Saltveil Strand, Lantern Fen and Blackglass Reach, and three on Sunset Ascent. Place one trainer on each main cliff ledge. Keep both treasure ladders optional. Preserve Tobin’s one-time gift of three Orbs and two Potions and Captain Sol’s four Orbs and three Potions. Once a battle, gift or story action is complete, keep the character available for a short personal observation about everyday life. Preserve unfinished objectives and never repeat rewards. Medics follow the healing rule below.
 
 ## Camera and collision
 
@@ -87,7 +87,7 @@ Let the player walk one tile farther under a roof or tree crown when a clear pat
 
 Give Glimmerwild a gloomy gothic fantasy look with original 16-bit RPG pixel art. The Lantern Keeper wears a crimson cape, silver hair, dark armor and a turquoise clasp. Use plum, midnight blue and antique gold for the interface. Give each NPC a stable identity with a distinct silhouette, hairstyle, skin tone, outfit and role-specific accessories. Preserve the three medics’ shared cross insignia.
 
-Check all four directions and both walking poses when changing the player. Keep trainer designs consistent after victories. Preserve story beats, NPC dialogue and interaction triggers when changing art. Give all 73 creature forms across 29 families bright eyes, deep shadows and distinctive silhouettes. Give each family its own anatomy, silhouette, stance and scale. Use compact hovering insects, low amphibians, long-tailed newts, long-legged wading birds, broad-winged raptors and heavy armored beasts.
+Check all four directions and both walking poses when changing the player. Keep trainer designs consistent after victories. Preserve story beats, NPC dialogue and interaction triggers when changing art. Give all 81 creature forms across 33 families bright eyes, deep shadows and distinctive silhouettes. Give each family its own anatomy, silhouette, stance and scale. Use compact hovering insects, low amphibians, long-tailed newts, long-legged wading birds, broad-winged raptors and heavy armored beasts.
 
 Give every stage a readable change in silhouette and palette from both battle angles. Build new anatomy around the family theme. Show the old and new forms together on evolution after the stat panels, including for reserve participants. Respect reduced motion and wait for Next before resolving move choices.
 
@@ -129,15 +129,17 @@ Choose Classic Fade, Lantern Iris or Diamond Fade independently at each battle o
 
 Use Lantern Gate for both opening creatures, wild encounters, trainer and boss teams, voluntary switches and replacements after a knockout. Show both types on separate rings for dual types. Allow 800 ms for a standard arrival and 1150 ms for Legendary creatures with a gold halo. Run simultaneous entrances together. Respect reduced motion and preserve turn costs.
 
-Preserve all 29 families, their roles, evolution levels, type pairings and individual move schedules. Give each creature HP, Attack, Defense, Special Attack, Special Defense and Speed. Pair physical moves with Attack and Defense, special moves with Special Attack and Special Defense. Multiply both defensive type matchups. At level 100, include HP in the six-stat total before IV and EV bonuses. Use 739 for Common, 795 for Uncommon, 832 for Rare, 850 for Starter, 924 for Pseudo-legendary and 998 for Legendary.
+Preserve all 33 families, their roles, evolution levels, type pairings and individual move schedules. Give each creature HP, Attack, Defense, Special Attack, Special Defense and Speed. Pair physical moves with Attack and Defense, special moves with Special Attack and Special Defense. Multiply both defensive type matchups. At level 100, include HP in the six-stat total before IV and EV bonuses. Use 739 for Common, 795 for Uncommon, 832 for Rare, 850 for Starter, 924 for Pseudo-legendary and 998 for Legendary.
 
 Keep the v78 distribution across six stats and preserve family specialties. Increase all six base stats every level through level 30, then at least five every level through 100. Stagger slower gains so no stat falls. Preserve the health fraction and fainted state when migrating older saves. Keep damage in proportion to the lower HP curve. Show the tier on Team → About and keep the budget hidden during play.
+
+Saltip evolves at level 28, Fenfawn at 31, Kiteray at 34 and Scorling at 37. Each can be caught on its home island route before evolution.
 
 Preserve the new Mossnut, Wickbat, Rivetick, Brinell, Quillfin, Sootram, Wispowl, Voltwig, Tidecoil and Vesperyn families. Weight wild encounters by tier. Vesperyn appears in Blackglass Reach after the Moon Chime restores the bell and can be kept once per save. Assign six fixed IVs from 0–31 and six zero EVs. Add floor((IV + floor(EV / 4)) × level / 100) to each stat. Show only the six final stats in Team → Stats, with current/max HP.
 
 Keep IVs, EVs, bonus breakdowns and training details hidden throughout the game. Retain training through evolution, switching and saves. Give old parties stable IVs and zero EVs while preserving their health fraction and fainted states. Show a small front-facing pixel sprite, name and current level in every occupied Team slot during exploration, reordering and battle. Preserve battle HP, Send out and fainted status.
 
-Leave empty slots free of sprites and levels. Enter → Field Guide shows the regional index with 73 numbered forms from 29 families. Keep families together in evolution order. Start with the Grass, Fire and Water starter lines, follow route order, then finish with Voltwig and Tidecoil families and #073 Vesperyn. Preserve assigned numbers on later additions. Show six entries per page with a seen counter.
+Leave empty slots free of sprites and levels. Enter → Field Guide shows the regional index with 81 numbered forms from 33 families. Keep families together in evolution order. Start with the Grass, Fire and Water starter lines, follow route order, and retain Voltwig, Tidecoil and #073 Vesperyn in their original positions. Append Saltip and Breakclaw at #074–075, Fenfawn and Lumenhart at #076–077, Kiteray and Galefin at #078–079, and Scorling and Kilnsting at #080–081. Preserve assigned numbers on later additions. Show six entries per page with a seen counter.
 
 Hide both name and sprite behind ??? until that specific form appears. Show seen sprites, names and types on inspection. Record starter previews, party members, evolutions, captures and individual opponents when they appear. Never reveal an entire trainer roster beforehand. Retain sightings through escape, defeat and mid-battle reload without committing partial battle progress. For older saves recover current party forms only.
 

@@ -1,5 +1,9 @@
 # Releases
 
+## v1.10
+
+Meet 21 additional trainers with 43 opponents across ten wilderness maps. On Sunset Ascent, Torren and Aella guard the lower and middle ledges and move aside after defeat. The island introduces Saltip, Fenfawn, Kiteray and Scorling, each with an evolution. All wilderness pools contain five to eight wild families. Dewfrog returns in Lantern Fen. The new build starts with a separate save and leaves v1.9 intact.
+
 ## v1.9
 
 Wild encounters now follow a saved sequence. Each completed encounter step has a 1 in 9 outdoor chance or 1 in 18 in Prism Cave. Entering from safe ground skips 40% of checks. Starter choice, menus and battle rolls leave that sequence alone. Continue restores unfinished wild battles from their opening. On first launch, v1.9 copies a valid v1.8 campaign on the same browser and origin and leaves v1.8 intact.

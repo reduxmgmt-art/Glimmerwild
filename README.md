@@ -16,6 +16,17 @@ Face the right cabinet in a clinic and select an item. Use left and right, tap t
 
 Keep six creatures on your team. Additional catches go to the same collection at all five clinics. Stand to the right of the violet portal in the left corner, face left and press Space, Cross or A. Choose a stored creature to inspect it, withdraw it or swap it into a full team. Deposits and swaps must leave one healthy teammate. Transfers save immediately and preserve HP and training.
 
+## New encounters in v1.10
+
+Face a trainer and press Space, Cross or A to battle. On Sunset Ascent, defeat the trainer on each level to cross. The two treasure ladders remain optional. Each build has its own save, so v1.10 starts fresh.
+
+| Habitat | New family | Evolves at | Types |
+|---|---|---|---|
+| Saltveil Strand | Saltip → Breakclaw | 28 | Water / Rock |
+| Lantern Fen | Fenfawn → Lumenhart | 31 | Leaf / Electric |
+| Sunset Ascent | Kiteray → Galefin | 34 | Wind / Water |
+| Blackglass Reach | Scorling → Kilnsting | 37 | Fire / Rock |
+
 ## Island route
 
 In Lantern Fen, face the glowing spring and press Space, Cross or A to heal. Walk onto the eastern boat to reach Route 8. Walk left and right along ledges, use up and down on ladders and face chests to open them with the action button. The summit cave leads to Gloamspire. Walk west out of town to return.

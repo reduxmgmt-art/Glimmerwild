@@ -2,6 +2,10 @@
 
 These decisions explain the player experience. [MASTER_PROMPT.md](MASTER_PROMPT.md) contains the complete design targets. [ROADMAP.md](ROADMAP.md) separates open requirements from shipped behavior.
 
+## Wilderness
+
+Give each new route one or two new creature families and bring back familiar species where appropriate. Keep five to eight available wild families in each wilderness pool, including unlocked legendary creatures. Offer extra trainer battles beside paths. On narrow ledges, move defeated trainers clear of ladders, exits and treasure.
+
 ## World and depth
 
 Use original gothic pixel art. Keep the Keeper’s silver hair, crimson cape and turquoise clasp distinct in the dark. Use warm windows and lanterns against cool dusk colors. Maintain sharp pixel edges, dimensional furnishings and readable roofs, doors, encounter grass and paths.
