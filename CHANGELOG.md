@@ -1,5 +1,9 @@
 # Releases
 
+## v1.12
+
+Walk onto a glowing cross in Amberbough Forest, Mirror Lake or Lantern Fen to heal your entire party and set your blackout return point. A short confirmation appears while you keep moving. Clinics still use the action button.
+
 ## v1.11
 
 Use the healing spring beside the eastern exit of Amberbough Forest before facing Warden Ash. Ranger Fern and Warden Ash now guard the forest route. Caver Luma, Angler Brook and Scout Opal guard the three Prism Cave chambers. Each trainer steps aside after one victory. Teams, EXP and encounter rates are unchanged.

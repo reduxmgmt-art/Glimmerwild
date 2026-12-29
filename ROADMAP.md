@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v1.11
+## Current audit · v1.12
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid and the new town before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -13,6 +13,8 @@ All five clinics support bulk purchases and share the Mage Portal and the same p
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
 
 ## Verification history
+
+- v1.12 tested all three springs for adjacent action, reversal, completed and repeat visits, fainted party members, reload and exact blackout return. Rechecked all five mandatory crossings, fresh launch and simulated controllers. Eight of nine scripted all-trainer campaign runs reached the final bell. One lost at Scout Pim. The external editor template still needs the walk-on behavior.
 
 - v1.11 checked both directions for all trainer flag combinations across the forest and three cave maps. Inspected crossing renders, saved spring healing, reload and recovery. Simulated both controller layouts. Eight of nine all-trainer solo runs with purchases completed the bell quest. In 150 direct solo attempts with two potions per fight and three tries, 28 reached Jasper at median level 16 and none defeated him. No balance rules changed. Standalone editor exports still need the revised rows, trainer positions and spring rendering.
 

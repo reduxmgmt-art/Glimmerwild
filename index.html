@@ -922,7 +922,7 @@ function newWildSeed(){
 }
 const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=111,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=112,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1310,20 +1310,20 @@ function locationName(){
  const area=MAPS[S.map];
  return area.rt?'RT '+area.rt+' · '+area.name:area.name;
 }
-function updateArrival(){
+function updateArrival(message=''){
  const host=document.getElementById('arrival');
  if(fight){if(host.firstChild)host.textContent='';return}
- if(shownArea===S.map)return;
+ if(!message&&shownArea===S.map)return;
  shownArea=S.map;
  host.textContent='';
  const area=MAPS[S.map],card=document.createElement('div');
  card.className='area-card';
- if(area.rt){
+ if(!message&&area.rt){
   const prefix=document.createElement('span');
   prefix.textContent='RT '+area.rt;
   card.append(prefix);
  }
- card.append(area.name);
+ card.append(message||area.name);
  card.onanimationend=()=>card.remove();
  host.append(card);
 }
@@ -1333,16 +1333,16 @@ function status(){
   home:S.team.length?'Visit your family or step out through the rug.':'Leave through the rug. Head northwest to Wren’s purple-roofed lab.',
   willow:!S.team.length?'Meet Professor Wren in the purple-roofed lab.':northHint(),
   ridge:'The trail ends here. Head west to Cragford. '+northHint(),
-  briar:'Face the glowing cross by the eastern exit and press Space to heal before Prism Cave.',
+  briar:'Step onto the glowing cross by the eastern exit to heal before Prism Cave.',
   grotto:'Chamber 1 of 3 · The tunnel winds east toward Mirror Lake.',
-  lake:'Chamber 2 of 3 · Face the glowing cross and press Space to heal. Follow the north shore east.',
+  lake:'Chamber 2 of 3 · Step onto the glowing cross to heal. Follow the north shore east.',
   vault:S.done.shade?'Sunvault is clear. Dawnharbor lies east.':'Chamber 3 of 3 · '+(S.done.jasper?'Speak to Guard Jasper again to face the Shade.':'Find Guard Jasper on the amber trail.'),
   tide:tideFailed()?'The lamps are cold. Leave and re-enter to retry.':S.done.maris?(canSail()?'The beacon is burning.':'Place the Tide Lens on the south quay.'):!S.done.shade?'The amber is cold. Find Jasper in Sunvault.':lamps()===7?'Challenge Leader Maris.':'Light all three lamps · '+(3-(S.tideSteps||0))+' plate presses left.',
   haven:S.x===15&&S.y===18&&!S.done.maris?'Pier closed · Face left or south and press Space to ask the harbormaster.':cleansed('haven')?'Board the Silverwake at the south pier.':S.done.maris?'Take the Tide Lens down the central pier to the beacon.':S.done.shade?'The beacon is dark. Visit the blue gym in the northeast.':'The harbor lights are fading. Find Guard Jasper in Sunvault to the west.',
   sunquay:canSail()?'Press Space facing south at the pier to board · North to town':'Fit the Tide Lens at the beacon on the left. North to town.',
   moonquay:'North to Saltveil Strand · Press Space facing south at the pier to sail back',
   strand:'South pier for the Silverwake · East to Lantern Fen',
-  fen:'Face the spring and press Space to heal. Walk onto the boat at the east shore.',
+  fen:'Step onto the spring to heal. Walk onto the boat at the east shore.',
   ascent:'Up and down to climb · Space opens chests · Enter the cave at the summit.',
   spire:'Clinic northwest · West to Sunset Ascent · East to Blackglass Reach.',
   reach:'Follow the glass shore east to Vesperfall.',
@@ -2502,7 +2502,7 @@ function wren(){
  });
  say(['Professor Wren: '+(northOpen()?'I left my tea on the windowsill and a Sproutling took root in it.':'A Sproutling slept in my satchel again. Brenna guards the shard east of Mosspath. Bring it back to me.')]);
 }
-// Record the walkable approach, not the blocked counter or spring tile.
+// Save the clinic approach or the spring tile beneath the Keeper.
 function healAtSpot(){
  const {map,x,y,face}=S;
  S.lastHeal={map,x,y,face};
@@ -2543,7 +2543,7 @@ function restoreAfterLoss(){
 }
 function recoveryDestination(){
  const spot=S.lastHeal,m=spot&&MAPS[spot.map],tile=m?.m?.[spot.y]?.[spot.x];
- const valid=tile&&'.PGFbcdefghuv1234'.includes(tile)&&(!eastern.includes(m.town||spot.map)||northOpen())&&(!MAPS[m.town||spot.map]?.isle||canSail()||testing);
+ const valid=tile&&'.PGFSbcdefghuv1234'.includes(tile)&&(!eastern.includes(m.town||spot.map)||northOpen())&&(!MAPS[m.town||spot.map]?.isle||canSail()||testing);
  const {map,x,y,face}=valid?spot:fresh();
  const place=valid?(m.kind==='clinic'?m.name:(m.crystal||spot.map==='fen'||spot.map==='briar')?'the spring in '+m.name:m.name):'your house';
  return {map,x,y,face,place}
@@ -2971,6 +2971,11 @@ function enterTide(map){
 }
 function exploreTile(){
  if(clipOrigin)return;
+ if(MAPS[S.map].m[S.y][S.x]==='S'){
+  healAtSpot();restoreChime();
+  updateArrival('Team fully healed');
+  return
+ }
  if(S.map==='tide'&&S.y===7&&lamps()!==7&&!tideFailed()){
   const i=[4,7,10].indexOf(S.x);
   if(i>=0){
@@ -3050,7 +3055,6 @@ function fieldAction(){
  if(S.map==='tide'&&x===7&&y===5&&lamps()!==7)return say([tideFailed()?'The lock has gone cold. Step outside to reset it.':'The bars hum. Three chains run to the floor.']);
  const npc=NPCS().find(n=>n.map===S.map&&n.x===x&&n.y===y);
  if(npc)return npc.talk();
- if(t==='S'){healAtSpot();return say(['The spring restores your entire team.'])}
  if(M.kind==='clinic'&&x===3&&y===7&&t==='X')return portalOpen();
  if(M.kind==='clinic'&&x===11&&y===7&&t==='X')return supplyShop();
  if(t==='C')return nurse();
@@ -3088,7 +3092,7 @@ function tryStep(dx,dy){
  if(npc)return;
  const t=(M.m[y]||'')[x];
  const home=Object.keys(homes).find(id=>{const b=MAPS[id];return b.town===S.map&&x===b.x&&y===b.y});
- if(t==='S'||t==='C')return;
+ if(t==='C')return;
  let from=null;
  if((home||t==='D'&&S.map==='crag')&&dy!==-1)return;
  if(home){enterTide(home);S.map=home;S.x=7;S.y=8}

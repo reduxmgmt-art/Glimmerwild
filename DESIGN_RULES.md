@@ -14,6 +14,7 @@ Keep the lowered, scrolling outdoor camera, its wider framing and the 0.75 pitch
 
 | Situation | Expected result |
 | --- | --- |
+| Healing spring | Walk onto the glowing cross to heal and set the return point without pausing. |
 | Flower clump or decoration at grass level | Walk over it. Keep encounter behavior tied to the terrain. |
 | Planter, barrel, crate, lantern or furniture | Keep its footprint solid. Its upper portion may cover the player passing behind. |
 | Accessible building rear | Allow one extra row under the roof. Keep enclosed yards closed. Enter from below only. |

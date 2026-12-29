@@ -18,7 +18,7 @@ Keep six creatures on your team. Additional catches go to the same collection at
 
 ## Amberbough and Prism Cave
 
-Face each trainer and press Space, Cross or A to challenge them. Defeat Ranger Fern at the forest entrance, then follow the eastern road. Before facing Warden Ash, stand beside the glowing cross just south of Ash and use the same button to heal. The spring becomes your return point after a blackout. Beat Caver Luma at the Mouth exit, Angler Brook at the Mirror Lake exit and Scout Opal just inside Sunvault. You can walk back freely after each win.
+Face each trainer and press Space, Cross or A to challenge them. Defeat Ranger Fern at the forest entrance, then follow the eastern road. Before facing Warden Ash, step onto the glowing cross just south of Ash to heal. The spring in Mirror Lake works the same way. You return to the last spring or clinic used after a blackout. Beat Caver Luma at the Mouth exit, Angler Brook at the Mirror Lake exit and Scout Opal just inside Sunvault. You can walk back freely after each win.
 
 ## New encounters in v1.10
 
@@ -33,7 +33,7 @@ Face a trainer and press Space, Cross or A to battle. On Sunset Ascent, defeat t
 
 ## Island route
 
-In Lantern Fen, face the glowing spring and press Space, Cross or A to heal. Walk onto the eastern boat to reach Route 8. Walk left and right along ledges, use up and down on ladders and face chests to open them with the action button. The summit cave leads to Gloamspire. Walk west out of town to return.
+In Lantern Fen, walk onto the glowing spring to heal. Walk onto the eastern boat to reach Route 8. Walk left and right along ledges, use up and down on ladders and face chests to open them with the action button. The summit cave leads to Gloamspire. Walk west out of town to return.
 
 ## Publishing
 
