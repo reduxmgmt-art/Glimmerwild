@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v1.10
+## Current audit · v1.11
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid and the new town before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -14,9 +14,9 @@ All five clinics support bulk purchases and share the Mage Portal and the same p
 
 ## Verification history
 
-- v1.10 checked reachability across 11 wild maps, defeated trainer dialogue, both springs and cliff prizes. Simulated all 21 new trainers with instant knockouts to verify their 43 opponents and one-time payouts. Checked pool limits before and after the bell quest, all eight new forms in eight directions in both rendering modes, base growth through 100, seeded appearances, capture and save data. Simulated fresh launch and controller input. Full campaign balance and the separate editor’s new roster remain unverified.
+- v1.11 checked both directions for all trainer flag combinations across the forest and three cave maps. Inspected crossing renders, saved spring healing, reload and recovery. Simulated both controller layouts. Eight of nine all-trainer solo runs with purchases completed the bell quest. In 150 direct solo attempts with two potions per fight and three tries, 28 reached Jasper at median level 16 and none defeated him. No balance rules changed. Standalone editor exports still need the revised rows, trainer positions and spring rendering.
 
-## Verification history
+- v1.10 checked reachability across 11 wild maps, defeated trainer dialogue, both springs and cliff prizes. Simulated all 21 new trainers with instant knockouts to verify their 43 opponents and one-time payouts. Checked pool limits before and after the bell quest, all eight new forms in eight directions in both rendering modes, base growth through 100, seeded appearances, capture and save data. Simulated fresh launch and controller input. Full campaign balance and the separate editor’s new roster remain unverified.
 
 - v1.9 simulated 100,000 entry and 100,000 continuing checks each on Mosspath, Shale Ridge, Sunset Ascent and the three cave maps. Compared 1,000 rolls across all three starters. Tested migration, safe steps, reversal, a miss, battle reload with matching IVs, Vesperyn eligibility, fresh campaign and reset with simulated controller input. The standalone editor export still needs verification against v1.9.
 

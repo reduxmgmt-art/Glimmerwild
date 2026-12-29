@@ -1,5 +1,9 @@
 # Releases
 
+## v1.11
+
+Use the healing spring beside the eastern exit of Amberbough Forest before facing Warden Ash. Ranger Fern and Warden Ash now guard the forest route. Caver Luma, Angler Brook and Scout Opal guard the three Prism Cave chambers. Each trainer steps aside after one victory. Teams, EXP and encounter rates are unchanged.
+
 ## v1.10
 
 Meet 21 additional trainers with 43 opponents across ten wilderness maps. On Sunset Ascent, Torren and Aella guard the lower and middle ledges and move aside after defeat. The island introduces Saltip, Fenfawn, Kiteray and Scorling, each with an evolution. All wilderness pools contain five to eight wild families. Dewfrog returns in Lantern Fen. The new build starts with a separate save and leaves v1.9 intact.

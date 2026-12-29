@@ -49,7 +49,7 @@ Full walls block the entire tile. Keep the editor controls, tile dimensions, lay
 | RT 1 · Mosspath | Deep forest, wild levels 4–5, Scout Pim | Burrmole, Mosscub, Capling, Zapmoth, Gustling, Mossnut |
 | Cragford | Highland town, nurse, Old Tobin and gym entrance | None |
 | RT 2 · Shale Ridge | Rocky highlands, wild levels 6–8 | Pebblit, Shalehog, Cindernewt, Oredillo, Cliffhawk, Wickbat |
-| RT 4 · Amberbough Forest | Autumn canopy, levels 9–11 | Mosscub, Capling, Lilypup, Reedwing, Burrmole, Mossnut, Wispowl |
+| RT 4 · Amberbough Forest | Autumn canopy, levels 9–11, eastern healing spring | Mosscub, Capling, Lilypup, Reedwing, Burrmole, Mossnut, Wispowl |
 | RT 5 · Prism Cave · Mouth | Jade crystals, levels 12–14 | Pebblit, Shalehog, Oredillo, Glowfly, Cindernewt, Wickbat, Rivetick |
 | RT 5 · Prism Cave · Mirror Lake | Blue crystals and healing spring, levels 15–17 | Ripplet, Dewfrog, Reedwing, Glowfly, Oredillo, Brinell, Quillfin |
 | RT 5 · Prism Cave · Sunvault | Amber crystals, levels 18–20 | Cragmaw, Cindernewt, Cliffhawk, Shalehog, Pebblit, Sootram |
@@ -74,6 +74,8 @@ Roll only on completed encounter tiles. Use 1/9 outdoors including Shale Ridge a
 Generate a fresh campaign seed before partner selection. Save it with the eligible step count. With matching version, progress and route, copied saves reproduce encounter timing, species, levels and IVs. Keep partner, Keeper, lead, battle rolls, menus, canceled steps and time out of this sequence. Preserve pending wild opponents when resuming a battle.
 
 Hide encounters in all three Prism Cave chambers and on Shale Ridge. Render the same stone texture, shadows and flecks on ordinary and encounter ground. Keep worn paths subtle. Preserve visible grass in grassland and forest zones. Reserve tall crystals for impassable stone.
+
+Require Ranger Fern at the Amberbough entrance and Warden Ash at its eastern exit. Place a healing spring one tile south of Ash. Keep it usable before and after that battle. Require Caver Luma at the Mouth exit, Angler Brook at the Mirror Lake exit and Scout Opal inside Sunvault before Guard Jasper. Keep alternate routes from bypassing these trainers. Preserve free return travel after victory.
 
 Move defeated trainers out of travel lanes and persist their victories. Keep two trainers in Stillwater Meadow, three each in Mosspath, Shale Ridge, Amberbough Forest and each Prism Cave chamber, four each in Saltveil Strand, Lantern Fen and Blackglass Reach, and three on Sunset Ascent. Place one trainer on each main cliff ledge. Keep both treasure ladders optional. Preserve Tobin’s one-time gift of three Orbs and two Potions and Captain Sol’s four Orbs and three Potions. Once a battle, gift or story action is complete, keep the character available for a short personal observation about everyday life. Preserve unfinished objectives and never repeat rewards. Medics follow the healing rule below.
 

@@ -400,14 +400,14 @@ briar:{name:'Amberbough Forest',rt:4,lv:9,high:11,wild:['Mosscub','Capling','Lil
 'T.P...TGGPTGG.T.P.PWWWW.P....T',
 'T.PPPPTGGPPP.TT.PWWWWWWWPP..LT',
 'T....PTTTTTPPP..PuuuuuuuPPPPPP',
-'TTTT.P.GGGTP.PPPPWWWWWWWLP...T',
+'TTTT.P.GGGTP.PPPPWWWWWWWLP..ST',
 'TGGT.PLGGGTP..T.P.WWWWW..P...T',
 'TGGT.PPPPPPPGGT.PPPP....TPGGGT',
 'TGG...TP...TTTTTT..PL.GPPPGGGT',
 'T.....TPPPP....GGT.PPPGPTTTT.T',
 'T...TTTPGG.T.PPPPT...P.PPPT..T',
 'T...G..PGG.T.P..PTTTTP...P.GGT',
-'T...G..PTTTT.P..PPGGGPPPPPTTTT',
+'T...GTTPTTTT.P..PPGGGPPPPPTTTT',
 'T...LPPPPPPPPP....GGG........T',
 'TTTTTPTTTTTTTTTTTTTTTTTTTTTTTT'
 ]},
@@ -422,7 +422,7 @@ grotto:{name:'Prism Cave · Mouth',rt:5,lv:12,high:14,wild:['Pebblit','Shalehog'
 'X..X..PPPPPPP..P......PX.....X',
 'X.....P.....PPPP.XX...PX.....X',
 'X....XPXX..XP....XX...P......X',
-'X.....PGGG.XPGGG....PPPPPPP..X',
+'X.....PGGG.XPGGG....PPPPPPP.XX',
 'PPPPPPPGGG.XPGGG..GGP.X...PPPP',
 'X.GGG.P....XPGGG..GGP.X..XXXXX',
 'X.GGG.PPPP..P.......P.XGGG...X',
@@ -448,7 +448,7 @@ lake:{name:'Prism Cave · Mirror Lake',rt:5,lv:15,high:17,wild:['Ripplet','Dewfr
 'XXXX..P..WWWWW.P.WWWGP.P.X...X',
 'X....PP.X.WWWW.P.WWWWPPP.....X',
 'PPPPPP..X.WWWWWvWWWWW..PPPPPPP',
-'XGGG.PGGX.WWWWWvWWWWW..P.....X',
+'XGGG.PGGX.WWWWWvWWWWW..P....XX',
 'XGGG.PGGX...WWWvWWWWPPPPXXXX.X',
 'X....PPP.......vWWWPPX.PX....X',
 'X.XXXX.P.....PPPPPPP.X.PX.GGGX',
@@ -470,9 +470,9 @@ vault:{name:'Prism Cave · Sunvault',rt:5,lv:18,high:20,wild:['Cragmaw','Cindern
 'X..X....P...P..P....P..X.....X',
 'X....PPPP...PPPP.XX.P..X.....X',
 'X....PXXX..X...P.XX.P........X',
-'X....P.GGG.X.WWWPPPPPPPPP....X',
+'XX...P.GGG.X.WWWPPPPPPPPP....X',
 'PPPPPP.GGG.XWWWWW.GPG.X.PPPPPP',
-'X.GGGP.....XWWWWW.GPG.X..PXXXX',
+'XXGGGP.....XWWWWW.GPG.X..PXXXX',
 'X.GGGPPPPPP..WWWPPPP..XGGP...X',
 'X.GGG..X..P.....PX.PPPXGGP...X',
 'XXXXXX.X..PPPPPPPXGGGP...PX..X',
@@ -598,10 +598,11 @@ function paintCliff(px,py,paintOnly){
  }
  g.restore()
 }
-function fenLandmarks(){
- const x=13*32+16,y=9*32+16;
+function outdoorSpring(x,y){
  disc('#192e44',x,y,19,16);disc('#759e96',x,y,17,14);
  disc('#146575',x,y,15,12);disc('#48e3c0',x,y,11,9);glow(x,y,40,'#68ffe9');cross(x,y);
+}
+function fenLandmarks(){
  const a=29*32+10,b=11*32+16;
  R('#224666',a-10,b-16,32,32);
  disc('#12233a',a,b+4,19,13);disc('#af6536',a,b,18,12);disc('#ffd789',a,b,17,10);
@@ -827,15 +828,15 @@ const trailTrainers=[
  ['ori','fen',12,5,12,4,'Lantern Tender Ori','#a68445','A spark in the reeds!','Follow the causeway.',[['Glowfly',28],['Zapmoth',29],['Capling',30]]],
  ['sil','ascent',27,8,5,8,'Climber Sil','#a06551','Stone remembers every footstep.','The cave leads into Gloamspire.',[['Oredillo',31],['Gustling',32],['Cliffhawk',33]]],
  ['nere','reach',16,13,16,12,'Diver Nere','#664c91','Even the waves have stopped ringing.','Town is just east.',[['Ripplet',34],['Cindernewt',35],['Cragmaw',36]]],
- ['fern','briar',15,5,15,6,'Ranger Fern','#359a73','Watch the treetops!','The path bends south beyond the canopy.',[['Mosscub',9],['Reedwing',10]]],
+ ['fern','briar',6,20,6,18,'Ranger Fern','#359a73','Watch the treetops!','The path bends south beyond the canopy.',[['Mosscub',9],['Reedwing',10]]],
  ['pip','briar',5,12,4,12,'Forager Pip','#d76145','My mushroom has a mean sneeze.','The grass here hides Lilypup.',[['Capling',10]]],
- ['ash','briar',25,11,26,10,'Warden Ash','#dc9631','Ready for the dark?','Follow the gold trail. The second chamber has a spring.',[['Burrmole',10],['Lilypup',11]]],
+ ['ash','briar',28,11,26,10,'Warden Ash','#dc9631','Ready for the dark?','Follow the gold trail. The second chamber has a spring.',[['Burrmole',10],['Lilypup',11]]],
  ['flint','grotto',6,10,5,10,'Miner Flint','#db8346','Hear that tapping?','Head north at the next bend.',[['Pebblit',12],['Oredillo',13]]],
- ['luma','grotto',15,7,16,7,'Caver Luma','#639fd5','Light the way, Glowfly!','Sometimes I hear an extra pair of footsteps behind me.',[['Glowfly',14]]],
- ['brook','lake',11,6,10,7,'Angler Brook','#438db3','The lake mirrors every move.','That turquoise pool with a cross heals your team.',[['Dewfrog',15],['Ripplet',16]]],
+ ['luma','grotto',28,11,27,10,'Caver Luma','#639fd5','Light the way, Glowfly!','Sometimes I hear an extra pair of footsteps behind me.',[['Glowfly',14]]],
+ ['brook','lake',28,11,27,12,'Angler Brook','#438db3','The lake mirrors every move.','That turquoise pool with a cross heals your team.',[['Dewfrog',15],['Ripplet',16]]],
  ['reeve','lake',22,13,22,12,'Diver Reeve','#995cb0','One quick match before I dive?','The eastern shore leads to Sunvault.',[['Reedwing',17]]],
  ['jasper','vault',24,10,24,9,'Guard Jasper','#954e47','One last test before daylight.','Follow the amber seam east to Dawnharbor.',[['Shalehog',18],['Cindernewt',19],['Cragmaw',20]]],
- ['opal','vault',12,6,12,5,'Scout Opal','#bb5895','Even underground, we fly!','Cliffhawk nests in the vents above us.',[['Cliffhawk',18],['Glowfly',19]]]
+ ['opal','vault',2,11,3,10,'Scout Opal','#bb5895','Even underground, we fly!','Cliffhawk nests in the vents above us.',[['Cliffhawk',18],['Glowfly',19]]]
 ];
 
 const homes={
@@ -921,7 +922,7 @@ function newWildSeed(){
 }
 const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=110,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=111,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1332,7 +1333,7 @@ function status(){
   home:S.team.length?'Visit your family or step out through the rug.':'Leave through the rug. Head northwest to Wren’s purple-roofed lab.',
   willow:!S.team.length?'Meet Professor Wren in the purple-roofed lab.':northHint(),
   ridge:'The trail ends here. Head west to Cragford. '+northHint(),
-  briar:'South to Willowmere · Follow the trail east to Prism Cave.',
+  briar:'Face the glowing cross by the eastern exit and press Space to heal before Prism Cave.',
   grotto:'Chamber 1 of 3 · The tunnel winds east toward Mirror Lake.',
   lake:'Chamber 2 of 3 · Face the glowing cross and press Space to heal. Follow the north shore east.',
   vault:S.done.shade?'Sunvault is clear. Dawnharbor lies east.':'Chamber 3 of 3 · '+(S.done.jasper?'Speak to Guard Jasper again to face the Shade.':'Find Guard Jasper on the amber trail.'),
@@ -2544,7 +2545,7 @@ function recoveryDestination(){
  const spot=S.lastHeal,m=spot&&MAPS[spot.map],tile=m?.m?.[spot.y]?.[spot.x];
  const valid=tile&&'.PGFbcdefghuv1234'.includes(tile)&&(!eastern.includes(m.town||spot.map)||northOpen())&&(!MAPS[m.town||spot.map]?.isle||canSail()||testing);
  const {map,x,y,face}=valid?spot:fresh();
- const place=valid?(m.kind==='clinic'?m.name:(m.crystal||spot.map==='fen')?'the spring in '+m.name:m.name):'your house';
+ const place=valid?(m.kind==='clinic'?m.name:(m.crystal||spot.map==='fen'||spot.map==='briar')?'the spring in '+m.name:m.name):'your house';
  return {map,x,y,face,place}
 }
 function trainer(id,line,team){
@@ -6387,7 +6388,8 @@ function cameraLayer(){
   }
  }finally{g=screen}
  const props=layer.objects,cave=!!M.crystal,cliffs=cave||S.map==='ridge';
- const height=cave?56:32;
+ // Keep the player visible along the three trainer crossings on row 11.
+ const crossing=cave?(S.map==='vault'?2:28):null;
  for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){
   const x=i*32,y=j*32,t=rows[j][i],seed=i+j*30;
   if(t==='L'){
@@ -6426,6 +6428,8 @@ function cameraLayer(){
     if(compact)tree(x,y,seed);else cameraTree(x,y,seed);
    });
   }else if(t==='X'&&cliffs){
+   const approach=cave&&Math.abs(i-crossing)<=2&&j>=12&&j<=14;
+   const height=approach?6+20*(j-12):cave?56:32;
    const exposed=rows[j+1]?.[i]!=='X';
    props.push({x,base:y+32,priority:-1,cliff:true,y,height,exposed,tile:i,edgeL:rows[j]?.[i-1]!=='X',edgeR:rows[j]?.[i+1]!=='X',face:exposed?cameraCliffFace(i,j,height,M.crystal):null});
    if(cave&&exposed&&noise(i,j,31)>.72){
@@ -7074,6 +7078,7 @@ function paintMap(layer){
  islandScene(layer,grid);
  if(S.map==='fen')fenLandmarks();
  grid.forEach((row,y)=>[...row].forEach((t,x)=>{
+  if(t==='S'&&!MAPS[S.map].crystal)outdoorSpring(x*32+16,y*32+16);
   if(!cameraBake&&townEdge(t))townDetail(t,x*32,y*32,S.map,grid);
   if(t==='u'||t==='v')bridgeTile(t,x*32,y*32);
   if(!cameraBake&&t==='L'&&S.map!=='willow'){

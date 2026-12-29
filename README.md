@@ -16,6 +16,10 @@ Face the right cabinet in a clinic and select an item. Use left and right, tap t
 
 Keep six creatures on your team. Additional catches go to the same collection at all five clinics. Stand to the right of the violet portal in the left corner, face left and press Space, Cross or A. Choose a stored creature to inspect it, withdraw it or swap it into a full team. Deposits and swaps must leave one healthy teammate. Transfers save immediately and preserve HP and training.
 
+## Amberbough and Prism Cave
+
+Face each trainer and press Space, Cross or A to challenge them. Defeat Ranger Fern at the forest entrance, then follow the eastern road. Before facing Warden Ash, stand beside the glowing cross just south of Ash and use the same button to heal. The spring becomes your return point after a blackout. Beat Caver Luma at the Mouth exit, Angler Brook at the Mirror Lake exit and Scout Opal just inside Sunvault. You can walk back freely after each win.
+
 ## New encounters in v1.10
 
 Face a trainer and press Space, Cross or A to battle. On Sunset Ascent, defeat the trainer on each level to cross. The two treasure ladders remain optional. Each build has its own save, so v1.10 starts fresh.
