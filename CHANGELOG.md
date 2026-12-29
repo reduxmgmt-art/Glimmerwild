@@ -1,5 +1,9 @@
 # Releases
 
+## v1.7
+
+All five clinics now use the houses’ perspective and furniture depth ordering. Raised counters, stocked cabinets, hanging lamps and a woven center aisle frame the medic. The Mage Portal remains on the left and the shop on the right.
+
 ## v1.6
 
 After six teammates, successful catches go to the shared Mage Portal. Face the violet portal in the left corner of any clinic and press Space, Cross or A. Browse stored creatures, inspect stats and moves, deposit, withdraw or swap directly with a teammate.

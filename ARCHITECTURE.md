@@ -10,6 +10,10 @@ The deployed game is a single [index.html](index.html). Open it directly or serv
 
 `chooseKeeper` holds a provisional choice in `viewing` and `paintKeepers` reuses the starter observatory. Automatic saves are suspended during selection. `confirmKeeper` passes the chosen identity to `newGame`, which stores `S.keeper` with the introduction. Existing records without an identity default to Boy. `castSprite` caches the models separately and `person` applies the saved choice to interior, exterior and voyage scenes.
 
+## Clinic interiors
+
+`roomArt` paints the tiled floor and runner. `furnishRoom` uses the house projection for clinic rows 4, 5 and 7. `roomActors` draws the medic between the cabinet and desk layers and the portal over its pedestal. Keep these contacts aligned with the existing solid tiles.
+
 ## Clinic storage
 
 `addCatch` fills the first open team slot or appends to `S.vault`. `portalTransfer` exchanges creature records between this reserve and `partySlots()` and reverts failed saves. `portalList` and `teamCard` provide inspection. The solid tile at (3, 7) handles Action in each clinic and `paintMagePortal` renders it between actor passes. The Sunvault map key is independent of the collection.

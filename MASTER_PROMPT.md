@@ -117,7 +117,7 @@ Give each home a visible door, furnished room, solid furniture, indoor residents
 
 Their conversations are independent of the main quest.
 
-Mark each clinic with a white cross on a red roof. Place the medic behind a solid checkout counter with a register, bottles and stocked shelves. Walking into the front heals the whole party for free, including fainted creatures. Every visit gives only “Your whole team is fully healed.” Keep the Mirror Lake spring’s text limited to restoring the team. Never add social dialogue, quest hints or cleansing commentary to healing.
+Use the same projected furniture and depth ordering in clinics as in homes. Keep the medic visible behind the raised desk, with stocked potion cabinets, hanging lamps and a low shop display. Mark each clinic with a white cross on a red roof. Place the medic behind a solid checkout counter with a register, bottles and stocked shelves. Walking into the front heals the whole party for free, including fainted creatures. Every visit gives only “Your whole team is fully healed.” Keep the Mirror Lake spring’s text limited to restoring the team. Never add social dialogue, quest hints or cleansing commentary to healing.
 
 ## Team, moves and battle
 

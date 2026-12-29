@@ -885,7 +885,7 @@ function stage(c){
 const display=c=>families[c.s][0][stage(c)-1]?.[1]||c.s;
 const fresh=()=>({keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=106,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=107,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -3187,42 +3187,18 @@ function roomArt(M){
  for(const i of [98,287])R('#482c4033',i,clinic?128:156,94,7);
  if(clinic){R('#18455444',96,192,288,6);R('#18455422',96,198,288,3)}
  else for(const x of [128,288])R('#53264244',x+4,199,65,31);
- function shelf(x,y,w){
-  R(wood,x,y,w,36);
-  for(let j=0;j<2;j++){
-   for(let i=4;i<w-6;i+=8){
-    let h=9+(i+j*3)%5,Y=y+15+j*16;
-    R([accent,'#ecaa51','#529b8e','#ed7973',cream][(i/8-.5+j)%5],x+i,Y-h,6,h);
-    R(cream,x+i,Y-h+2,5,1);R('#ffeab780',x+i,Y-h,1,h);
-    R('#28183955',x+i+5,Y-h,1,h);R('#fcd47b',x+i+1,Y-3,3,1);
-   }
-   R('#bd8050',x+1,y+15+j*16,w-2,3);
-  }
- }
- function plant(x,y){
-  R('#924742',x-9,y+4,18,11);R('#e47d58',x-11,y,22,5);
-  for(const i of [-1,1,0])O(i===0?'#6dae52':'#397b4d',x+i*7,y-6-(i===0?6:0),7);
- }
- if(clinic)plant(368,269);
  R(accent,221,274,38,22);R(bright,224,276,32,17);
  for(let i=0;i<5;i++)R(cream,231+i*2,281+i*2,18-i*4,2);
  if(clinic){
-  shelf(102,87,86);shelf(292,87,86);
-  R('#fff8e5',208,85,64,34);R(accent,211,88,58,28);cross(240,102);
-  R('#2c5357',96,159,288,33);R('#43958b',99,165,282,24);
-  for(let i=101;i<380;i+=35){R('#29756f',i,170,2,18);R('#f3d67b',i+12,175,10,2)}
-  R('#f9efcf',96,157,288,12);R('#ce9f63',96,166,288,4);
-  // Register and customer display beside the open service point.
-  R('#253746',268,145,27,18);R('#8ee5ba',271,148,21,9);
-  R('#4f6172',264,159,35,7);R('#283949',270,161,19,3);
-  for(let i=0;i<5;i++){const x=119+i*13;R('#fff5d9',x,149,9,15);R(i%2?accent:edge,x,153,9,7);R('#53697c',x+1,146,7,4)}
-  for(let i=0;i<5;i++){R('#d3ffd8',273+i*3,150,2,4);R('#fff',120+i*13,154,1,6)}
-  for(let i=0;i<4;i++){R('#ad775d',317+i*7,153,5,11);R('#f9c85e',318+i*7,151,3,4)}
-  R(accent,217,169,46,21);cross(240,179);
-  for(const x of [354]){R(edge,x,223,28,32);R('#fffbdf',x+2,225,24,27);R('#de9978',x+3,226,22,7);R('#699ccc',x+3,235,22,6);R('#83ba63',x+3,243,22,6)}
-  R('#251933',351,219,34,37);R('#ffcd71',352,220,32,13);
-  g.save();g.fillStyle='#301929';g.textAlign='center';g.font='bold 10px sans-serif';g.fillText('SHOP',368,230);
-  g.drawImage(itemPicture(medicine.find(i=>i.key==='phoenixStones')),358,233,21,21);g.restore();
+  // Tiled treatment hall with a woven aisle leading to the healing desk.
+  for(const x of [101,292])R('#1d38474d',x,121,88,17);
+  R('#16384288',198,190,87,82);R('#173f50',198,190,84,79);
+  R('#f5c67b',200,191,80,76);R('#196162',202,192,76,73);
+  R('#32847c',211,192,58,73);
+  for(let y=198;y<265;y+=8)for(const x of [206,274])disc('#92ddc7',x,y,2,2);
+  for(let i=-18;i<=18;i++)for(const d of [-1,1])R('#e6ce89',239+d*(18-Math.abs(i)),230+i,3,2);
+  cross(240,230);
+  for(let x=202;x<=278;x+=4)R('#ffdf95',x,268,2,3);
  }else{
   for(const x of [121,219,317]){const y=x===219?92:78;pane(x,y);pane(x+21,y)}
 
@@ -5828,23 +5804,11 @@ function roomRelief(){
   for(const b of [125,255])brassLamp(x,b,true);
   pool(x,186,30,98,'#160f2b70')
  }
- if(clinic)for(const x of [102,292]){
-  const y=clinic?87:125,w=clinic?86:91;
-  R(dark,x-2,y-8,w+4,10);R('#bf8050',x,y-7,w,7);R('#f9ce90',x,y-7,w,2);
-  R('#421e36',x+w-5,y-5,5,40);R('#fbb75b',x+1,y,2,34);
-  R('#170e2a55',x+3,y+36,w,4)
- }
  if(!clinic){
   for(const x of [142,240,338]){pool(x,100,56,39,'#ffb54573');pool(x,150,33,55,'#ffdd8440')}
  }else{
   R('#12233480',96,192,288,5);R('#ffd981',96,188,288,2);
   for(const x of [115,363])pool(x,228,32,40,'#76ffea45')
- }
- if(clinic)for(const x of [368]){
-  disc('#26163380',x+3,284,13,4);
-  for(const [a,b] of [[-6,-6],[7,-7],[0,-13]]){
-   disc('#19453e',x+a,269+b,7,7);disc('#448456',x+a-1,267+b,6,5);disc('#8dbc67',x+a-3,265+b,3,2)
-  }
  }
 }
 // Stand the furniture above the projected floor. Heights are measured from
@@ -5994,6 +5958,108 @@ function furnishRoom(row){
    const u=X(130,y);R(ink,u-4,Y(y,34),8,31);R(amber,u-3,Y(y,33),3,28);stud(u,Y(y,35))
   }
  }
+ // Clinic fittings share the same perspective and occlusion passes as homes.
+ if(kind==='clinic'){
+  const teal='#176062',jade='#35968a',ivory='#fff2ce';
+  function vial(x,y,i,h=10){
+   const c=['#37dbbe','#ff6666','#ac82fd','#ffbd48','#78c6ff'][i%5];
+   disc('#150d2888',x+2,y,6,2);
+   R(ink,x-4,y-h,9,h);R(ink,x-2,y-h-4,5,5);
+   R('#e5ffff',x-3,y-h+1,7,h-2);R(c,x-3,y-h+3,7,h-4);
+   R('#17062b66',x+2,y-h+2,2,h-3);R('#ffffff',x-2,y-h+2,1,4);
+   R('#bc6733',x-2,y-h-4,5,3);R(gold,x-2,y-h-4,4,1)
+  }
+  if(row===4){
+   for(const x of [102,292]){
+    shadow(x,112,86,20);
+    box(x,111,86,20,0,49,oak,ink);
+    for(let j=0;j<2;j++){
+     const z=4+j*21;
+     box(x+4,124,78,9,z,2,honey,oak);
+     for(let i=0;i<7;i++)vial(X(x+12+i*10,131),Y(131,z+3),i+3*j+(x===102?0:2),9+(i+j)%3*2);
+     box(x+3,132,80,2,z,2,amber,oak)
+    }
+    for(const u of [x,x+80]){
+     box(u,120,6,14,0,49,honey,oak);
+     R(amber,X(u+1,134),Y(134,45),3,42);
+     for(const z of [4,43])stud(X(u+3,134),Y(134,z))
+    }
+    box(x-2,118,90,17,46,5,amber,ink);
+    box(x-1,120,88,14,50,3,honey,oak);
+    for(let j=0;j<3;j++)box(x-1,120+j*4,88,4,53,1,j===0?'#ffdc94':'#d68440',oak);
+    box(x,133,86,2,49,3,honey,oak);
+    for(const u of [x+6,x+80])stud(X(u,134),Y(134,50));
+    const a=X(x+(x<200?12:74),128),b=Y(128,54);
+    disc(ink,a,b,11,3);R('#bc5f39',a-7,b-10,15,10);R(honey,a-8,b-10,17,3);
+    for(const [u,v] of [[-6,-13],[6,-14],[0,-18]]){
+     disc('#174048',a+u,b+v,6,6);disc('#35866d',a+u,b+v-1,5,4);
+     R('#a4d377',a+u-3,b+v-4,5,2)
+    }
+   }
+   // Enamel sign with a recessed ruby face and brass edging.
+   for(const [r,c] of [[27,ink],[25,'#bd683a'],[23,gold],[21,ink],[19,accent],[16,'#ee5457']])disc(c,240,90,r,r);
+   R('#9a2738',229,88,23,8);R('#9a2738',237,80,7,23);
+   R(ivory,229,86,23,7);R(ivory,237,78,7,23);
+   for(const x of [201,279]){
+    const a=X(x,122);
+    R(ink,a-1,65,3,21);R(honey,a,66,1,19);
+    pool(a,99,34,45,'#ffb937a0');
+    R(ink,a-6,87,13,21);R(gold,a-4,88,9,17);R('#fff9ca',a-2,89,5,14);
+    for(const v of [84,105]){R(ink,a-8,v,17,4);R(amber,a-7,v,15,2)}
+   }
+   return
+  }
+  if(row===5){
+   shadow(98,167,284,25);
+   box(98,166,284,26,0,24,teal,ink);
+   for(let i=0;i<9;i++){
+    const x=100+i*31;
+    box(x,188,30,5,3,19,jade,teal);
+    const a=X(x+2,193),b=Y(193,20);
+    R(jade,a,b,30,15);R('#4db8a0',a,b,30,2);R('#125157',a,b+13,30,2);
+    stud(a+15,b+6)
+   }
+   box(96,177,288,17,21,5,honey,oak);
+   box(95,177,290,17,25,4,'#ebd3a4',ivory);
+   box(98,178,284,12,29,1,'#fff2ce',honey);
+   for(const u of [98,192,287,380])R('#ce9654',X(u,190),Y(190,30),2,5);
+   // Service runner and clinic seal.
+   box(222,177,36,18,1,29,accent,'#ad2945');
+   for(const u of [224,254])R(gold,X(u,195),Y(195,28),2,26);
+   cross(240,Y(195,13));
+   for(const u of [110,370]){
+    pool(X(u,182),Y(182,30),27,14,'#ffb634aa')
+   }
+   for(const u of [110,370])flame(X(u,182),Y(182,30));
+   box(125,178,54,10,30,3,oak,ink);
+   for(let i=0;i<4;i++)vial(X(132+i*13,182),Y(182,33),i,10+i%2*4);
+   box(271,177,29,10,30,5,'#627083',ink);
+   box(273,175,25,6,35,13,'#ad997d','#263048');
+   const a=X(276,181),b=Y(181,46);
+   R('#56cfbe',a,b,22,9);R('#bdfff3',a+2,b+1,17,2);
+   for(let i=0;i<5;i++)R(ivory,a+4*i,b+13,3,2);
+   for(let i=0;i<3;i++)vial(X(323+i*12,180),Y(180,30),3+i,9+i%2*3);
+   return
+  }
+  if(row===7){
+   for(const x of [98,354]){
+    shadow(x,230,28,25);
+    box(x-1,231,30,24,0,6,amber,ink);
+    box(x,230,28,24,5,4,honey,oak)
+   }
+   box(354,240,28,14,7,20,teal,ink);
+   box(353,238,30,16,23,4,honey,oak);
+   const a=X(368,254),b=Y(254,24);
+   R('#432539',a-16,b,33,19);
+   for(const d of [-15,13])R(amber,a+d,b,3,19);
+   stud(a,b+13);
+   for(let i=0;i<3;i++)vial(X(359+i*9,249),Y(249,27),i+1,8);
+   R(ink,a-23,b-7,46,16);R(gold,a-21,b-5,42,12);
+   g.save();g.textAlign='center';g.fillStyle=ink;g.font='bold 10px sans-serif';g.fillText('SHOP',a,b+5);g.restore();
+   return
+  }
+  return
+ }
  if(row===4){for(const x of [101,292])cabinet(x);return}
  if(row===8){for(const x of [112,368])pot(X(x,282),Y(282,0));return}
  if(home)bed();else table(128);
@@ -6027,22 +6093,18 @@ function roomActors(px,py,footLift){
    if(!n){indoorPerson(px,py-footLift,'keeper');continue}
    const dx=S.x-n.x,dy=S.y-n.y;
    const face=Math.abs(dx)+Math.abs(dy)<=2?(Math.abs(dx)>Math.abs(dy)?dx<0?'w':'e':dy<0?'n':'s'):'s';
-   indoorPerson(n.x,n.y-footLift,n.look||n.map,face)
+   indoorPerson(n.x,n.y-footLift-(MAPS[S.map].kind==='clinic'?.19:0),n.look||n.map,face)
   }
  }
- if(!hall()&&MAPS[S.map].kind!=='clinic'){
-  if(!layer.furniture)layer.furniture=[4,6,8].map(row=>({
+ if(!hall()){
+  const clinic=MAPS[S.map].kind==='clinic';
+  if(!layer.furniture)layer.furniture=(clinic?[4,5,7]:[4,6,8]).map(row=>({
    feet:row*32+16,image:cameraSurface(480,352,()=>furnishRoom(row))
   }));
-  for(const prop of layer.furniture){through(prop.feet);g.drawImage(prop.image,0,0)}
- }else if(MAPS[S.map].kind==='clinic'){
-  // The medic stands behind the counter. Retain the register and bottle tops.
-  through(176);
-  for(const [x,y,w,h] of [[96,157,288,35],[264,145,35,15],[119,146,62,12],[317,149,27,10],[350,219,36,37]]){
-   const left=roomX(x,y+h),right=roomX(x+w,y+h),top=roomY(y);
-   g.drawImage(layer.cutaway,left,top,right-left,roomY(y+h)-top,left,top,right-left,roomY(y+h)-top)
+  for(const prop of layer.furniture){
+   through(prop.feet);g.drawImage(prop.image,0,0)
   }
-  through(248);paintMagePortal()
+  if(clinic)paintMagePortal()
  }
  through(Infinity)
 }
