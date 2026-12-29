@@ -8,6 +8,10 @@ Move with WASD or the arrow keys. Space interacts, Enter opens the menu and F to
 
 Connect a PlayStation or Xbox controller and press a button in the focused game. Use the left stick or D-pad to move, Cross or A to interact, Circle or B to go back, and Options or Menu to pause. Requires a browser that reports a standard gamepad mapping.
 
+## Buying supplies
+
+Face the right cabinet in a clinic and select an item. Use left and right, tap the arrows or drag the slider to change the quantity. Confirm Buy with Space, Enter, Cross or A. Back cancels the order. Each purchase is limited to 99 items and your available Glimmer.
+
 ## Mage Portal
 
 Keep six creatures on your team. Additional catches go to the same collection at all five clinics. Stand to the right of the violet portal in the left corner, face left and press Space, Cross or A. Choose a stored creature to inspect it, withdraw it or swap it into a full team. Deposits and swaps must leave one healthy teammate. Transfers save immediately and preserve HP and training.

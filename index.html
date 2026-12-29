@@ -77,6 +77,11 @@ progress{width:100%;accent-color:#ffcf79;height:13px}
 .spin{float:right;margin:0 0 4px 10px;padding:4px;width:104px;background:#344766;color:#fff2cc;font-size:13px}
 .spin canvas{width:100%;image-rendering:pixelated;border:0;box-shadow:none}
 #panel .dialogue{display:flow-root}
+.shop-amount{display:flex;gap:9px;align-items:center;padding:9px;margin:8px 0;background:#19162a;border:1px solid #785668;border-radius:5px}
+#panel .shop-amount button{margin:0;min-width:38px;padding:5px 9px;touch-action:manipulation}
+.shop-amount button:disabled{opacity:.4;cursor:default}
+.shop-amount input{min-width:0;flex:1;accent-color:#ffc76c;height:34px;cursor:pointer}
+.shop-amount strong{font-variant-numeric:tabular-nums;color:#ffdc98;white-space:nowrap;min-width:6ch;text-align:center}
 .growth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:6px;font-size:clamp(13px,3.2vw,16px)}
 .growth div{display:flex;justify-content:space-between;align-items:center;background:#2b3a58;color:#f6f5ff;padding:4px 7px;border-radius:5px}
 .growth strong{color:#ffd571;font-variant-numeric:tabular-nums}
@@ -885,7 +890,7 @@ function stage(c){
 const display=c=>families[c.s][0][stage(c)-1]?.[1]||c.s;
 const fresh=()=>({keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=107,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=108,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1120,9 +1125,9 @@ const heal=()=>S.team.forEach(c=>c.hp=maxHp(c));
 const rnd=a=>a[Math.random()*a.length|0];
 
 // Follow the same button rows used for touch and mouse controls.
-let cursor=null,pauseRoot=false,keyboardMode=false;
+let cursor=null,pauseRoot=false,keyboardMode=false,shopAdjust=null;
 function menuButtons(){
- return Array.from(panel.querySelectorAll?.('button')||[]).filter(b=>!b.disabled&&!b.hidden)
+ return Array.from(panel.querySelectorAll?.('button')||[]).filter(b=>!b.shopArrow&&!b.disabled&&!b.hidden)
 }
 function markOption(b,focus=false){
  if(cursor!==b)cursor?.classList.remove('key-choice');
@@ -1135,6 +1140,7 @@ function markOption(b,focus=false){
  }
 }
 function navigateMenu(dx,dy){
+ if(dx&&shopAdjust)return shopAdjust(dx);
  const buttons=menuButtons();
  if(!buttons.length)return;
  const i=buttons.indexOf(cursor);
@@ -1153,7 +1159,7 @@ function navigateMenu(dx,dy){
  markOption(next.find(b=>col(b)===col(cursor))||next[0],true)
 }
 panel.addEventListener('focusin',e=>{
- if(busy&&e.target.tagName==='BUTTON'&&!e.target.disabled)markOption(e.target)
+ if(busy&&e.target.tagName==='BUTTON'&&!e.target.shopArrow&&!e.target.disabled)markOption(e.target)
 });
 const field=document.getElementById('field'),menuKey=document.getElementById('menuKey'),dock=document.getElementById('panelDock');
 function displayMenu(title,entries,index,root){
@@ -1194,6 +1200,7 @@ function enterFieldMenu(){
  if(!busy&&!fight)pauseMenu()
 }
 function resetPanel(){
+ shopAdjust=null;
  panel.classList.remove('dev-panel');
  if(panel.classList.contains('map-menu')){
   panel.classList.remove('map-menu');dock.append(panel)
@@ -1744,20 +1751,51 @@ function supplyShop(){
  if(S.duskPack)stock.push(orbTypes[1]);
  if(S.prismPack)stock.push(orbTypes[2]);
  choose('Clinic shop · '+wallet(),[
-  ...stock.map(item=>{
-   const price=shopPrices[item.key];
-   return [item.n+' · '+price+' Glimmer',()=>{
-    const canBuy=S.glimmer>=price;
-    const detail=item.n+' ×'+S[item.key]+' — '+item.d+'\n'+wallet()+' · '+(canBuy?'After purchase: '+(S.glimmer-price):'Need '+(price-S.glimmer)+' more');
-    choose(detail,[
-     ['Back',supplyShop],[canBuy?'Buy for '+price+' Glimmer':'Not enough Glimmer',canBuy?()=>{
-      if(S.glimmer<price)return supplyShop();
-      S.glimmer-=price;S[item.key]++;save();
-      say(['Bought '+item.n+'. You have '+wallet()+' left.'],supplyShop)
-     }:null]])
-   },0,item]
-  }),['Leave',()=>{}]
+  ...stock.map((item,index)=>[item.n+' · '+shopPrices[item.key]+' Glimmer',()=>shopQuantity(item,index),0,item]),
+  ['Leave',()=>{}]
  ])
+}
+function shopQuantity(item,index){
+ const price=shopPrices[item.key],limit=Math.min(99,Math.floor(S.glimmer/price));
+ const back=()=>{supplyShop();markOption(menuButtons()[index],keyboardMode)};
+ const info=item.n+' · '+price+' Glimmer each · Owned '+S[item.key]+'\n'+item.d;
+ if(limit<1)return choose(info+'\n'+wallet()+' · Need '+(price-S.glimmer)+' more Glimmer.',[['Back',back]]);
+ let qty=1;
+ function purchase(){
+  const cost=qty*price;
+  if(!Number.isInteger(qty)||qty<1||qty>99||cost>S.glimmer)return shopQuantity(item,index);
+  S.glimmer-=cost;S[item.key]+=qty;
+  if(!save()){
+   S.glimmer+=cost;S[item.key]-=qty;
+   return say(['Could not save. No Glimmer spent.'],back)
+  }
+  say(['Bought '+qty+' × '+item.n+' for '+cost+' Glimmer. '+wallet()+' left.'],back)
+ }
+ choose(info,[['Buy',purchase],['Back',back]]);
+ const buy=menuButtons()[0],row=document.createElement('div'),bar=document.createElement('input');
+ const count=document.createElement('strong'),balance=document.createElement('div');
+ row.className='shop-amount';bar.type='range';bar.min='1';bar.max=String(limit);bar.step='1';
+ bar.setAttribute('aria-label','Quantity of '+item.n);bar.disabled=limit===1;
+ balance.setAttribute('aria-live','polite');
+ function arrow(delta){
+  const b=document.createElement('button');b.type='button';b.shopArrow=true;
+  b.textContent=delta<0?'◀':'▶';b.setAttribute('aria-label',delta<0?'Decrease quantity':'Increase quantity');
+  b.onclick=()=>set(qty+delta);return b
+ }
+ const less=arrow(-1),more=arrow(1);
+ function set(n){
+  qty=Math.max(1,Math.min(limit,Math.round(n)));
+  bar.value=String(qty);count.textContent=qty+' / '+limit;
+  less.disabled=qty===1;more.disabled=qty===limit;
+  buy.textContent='Buy '+qty+' × '+item.n+' · '+qty*price+' Glimmer';
+  balance.textContent=wallet()+' · '+(S.glimmer-qty*price)+' left after purchase'
+ }
+ row.append(less,bar,more,count);panel.firstChild.append(row,balance);
+ bar.oninput=()=>set(Number(bar.value));
+ // Return control to the game after dragging so D-pad and Action still work.
+ bar.onchange=()=>bar.blur();
+ shopAdjust=dx=>set(qty+dx);
+ set(1)
 }
 const itemPictures=new Map();
 function itemPicture(item){
@@ -6356,7 +6394,7 @@ addEventListener('keydown',handleGameKey);
 function handleGameKey(e,source){
  if(starting){e.preventDefault();return}
  if(recovering||voyage&&!motionPref?.matches)return;
- if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+ if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.target.isContentEditable||(!shopAdjust&&['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)))return;
  const key=e.key.length===1?e.key.toLowerCase():e.key;
  if(key==='F2'){e.preventDefault();if(!onTitle&&!e.repeat)devButton.click();return}
  if(e.target===devButton&&(key==='Enter'||key===' '))return;
@@ -6368,7 +6406,7 @@ function handleGameKey(e,source){
  }
  if(Array.isArray(k)){
   e.preventDefault();keyboardMode=true;
-  if(!e.repeat){if(busy)navigateMenu(...k);else if(!fight)press(source??key,k)}
+  if(!e.repeat||(shopAdjust&&k[0])){if(busy)navigateMenu(...k);else if(!fight)press(source??key,k)}
   return
  }
  const space=e.code==='Space'||key===' '||key==='Spacebar';
@@ -6385,7 +6423,7 @@ function handleGameKey(e,source){
   if(pauseRoot&&key==='Enter')return resumePlay();
   const buttons=menuButtons();
   const target=buttons.includes(cursor)?cursor:buttons[0];
-  if(target&&(onTitle||viewing?.keeper||space||target.classList.contains('advance')))target.click();
+  if(target&&(onTitle||viewing?.keeper||shopAdjust||space||target.classList.contains('advance')))target.click();
   return
  }
  if(key==='Enter'){

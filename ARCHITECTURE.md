@@ -10,6 +10,10 @@ The deployed game is a single [index.html](index.html). Open it directly or serv
 
 `chooseKeeper` holds a provisional choice in `viewing` and `paintKeepers` reuses the starter observatory. Automatic saves are suspended during selection. `confirmKeeper` passes the chosen identity to `newGame`, which stores `S.keeper` with the introduction. Existing records without an identity default to Boy. `castSprite` caches the models separately and `person` applies the saved choice to interior, exterior and voyage scenes.
 
+## Clinic shop
+
+`supplyShop` filters unlocked items. `shopQuantity` reads `shopPrices`, clamps all input to the affordable range and handles the transaction. `navigateMenu` forwards horizontal input to `shopAdjust` until `resetPanel` clears it. Quantity changes do not alter the inventory.
+
 ## Clinic interiors
 
 `roomArt` paints the tiled floor and runner. `furnishRoom` uses the house projection for clinic rows 4, 5 and 7. `roomActors` draws the medic between the cabinet and desk layers and the portal over its pedestal. Keep these contacts aligned with the existing solid tiles.

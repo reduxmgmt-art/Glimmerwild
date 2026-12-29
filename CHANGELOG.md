@@ -1,5 +1,9 @@
 # Releases
 
+## v1.8
+
+Clinic shops now sell multiple items per purchase. Adjust the quantity with left and right, the arrow buttons or the slider. The maximum is the smaller of 99 and the number you can afford. Check the total and remaining Glimmer before buying.
+
 ## v1.7
 
 All five clinics now use the houses’ perspective and furniture depth ordering. Raised counters, stocked cabinets, hanging lamps and a woven center aisle frame the medic. The Mage Portal remains on the left and the shop on the right.
