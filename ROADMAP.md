@@ -1,8 +1,8 @@
 # Roadmap and verification
 
-## Current audit · v1.4
+## Current audit · v1.5
 
-The latest release adds three randomized battle transitions and reduces Lantern Gate sparkles. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
+Route 8 now climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid and the new town before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
 | Open item | Evidence in v98 | Completion check |
 | --- | --- | --- |
@@ -13,6 +13,8 @@ The latest release adds three randomized battle transitions and reduces Lantern 
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
 
 ## Verification history
+
+- v1.5 simulated both directions from the Fen to Blackglass Reach, spring recovery after a knockout, both treasures, wild and Sil battle entry, four interiors, clinic shop, summit save and reload, and fresh start with earlier saves present. Inspected canvas renders and the world map. No physical controller or browser playthrough this release.
 
 - v1.4 simulated all three visual selections, checked rendered frames on both sides of the midpoint and confirmed a 1000 ms transition without combat rolls or early actions. Simulated trainer and wild encounters, switches, knockouts, reduced motion, fresh start, resume and previous save preservation. Controller checks used simulated input.
 

@@ -1,5 +1,9 @@
 # Releases
 
+## v1.5
+
+Walk onto Lantern Fen’s eastern boat for an instant crossing to Sunset Ascent. Climb two ladders, explore two treasure ledges and meet Climber Sil before entering Gloamspire. The town has a clinic, shop counter, reading room and two homes. Lantern Fen’s healing spring doubles as a recovery point.
+
 ## v1.4
 
 Each battle opens with a randomly chosen Classic Fade, Lantern Iris or Diamond Fade. Each lasts one second total. Lantern Gate uses about 17% fewer sparkles on both sides, including Legendary arrivals.

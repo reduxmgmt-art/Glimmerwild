@@ -28,9 +28,11 @@ Offer a return trip and a still boarding scene for reduced motion. Walk north to
 
 **World map**
 
-Use 30 × 22 tiles for all 17 outdoor and cave maps, including the two docks. Retain the 480 × 352 logical canvas. Use the lowered, scrolling perspective outdoors and preserve the wider field of view. Keep all building interiors including all three gyms and practice halls at 15 × 11. Keep the five island maps as a chain of small landmasses with branching routes, corner islands and 47 bridge crossings plus the landing pier.
+Use 30 × 22 tiles for the 17 standard outdoor and cave maps, including the two docks. The 18th map, Sunset Ascent, uses a side view with 45 columns and 34 rows. Retain the 480 × 352 logical canvas. Use the lowered, scrolling perspective outdoors and preserve the wider field of view. Keep all building interiors including all three gyms and practice halls at 15 × 11. Connect Saltveil Strand, Lantern Fen, Sunset Ascent, Gloamspire, Blackglass Reach and Vesperfall in that order. Show buildings, trainer sprites and healing springs on future world maps without labeling individual landmarks.
 
-Use wooden bridges on Saltveil Strand and in Lantern Fen, basalt crossings in Gloamspire Cliffs and Blackglass Reach, and canals in Vesperfall. Restrict volcanoes, lava and the editor’s lava brush to Gloamspire Cliffs and Blackglass Reach. Block lava in normal play. A single required grass tile in Lantern Fen is enough. Keep other encounter patches optional on the main route. Move older saves on newly blocked ground to the nearest safe path.
+Use wooden bridges on Saltveil Strand and in Lantern Fen, basalt crossings in Blackglass Reach, and canals in Vesperfall. Restrict volcanoes, lava and the editor’s lava brush to Blackglass Reach. Block lava in normal play. A single required grass tile in Lantern Fen is enough. Keep other encounter patches optional except on Sunset Ascent.
+
+The small boat at the east edge of Lantern Fen and the dock at the bottom of Sunset Ascent exchange areas immediately on foot. Use no prompt or voyage animation. Keep the Silverwake voyage separate. Scroll both axes on the cliff. Keep five two-tile grass patches on the main path and one on each of two optional half-ladder ledges. The lower chest contains a Prism Orb and the upper one a Phoenix Stone. Collect each once. Meet Sil on the summit path. The cave connects to the west side of Gloamspire. Move older saves on newly blocked ground to the nearest safe path.
 
 The upper road starts north of Willowmere and runs east from Amberbough to Dawnharbor. Keep the route numbers even where they differ from travel order. Keep the main roads, doors, bridges and story landmarks clear. Use an internal 3×3 collision grid within each tile. Low stone walls occupy the north, south, east or west strip. Block that strip from both sides and keep the center lane open. Align feet and wall art to the collision grid.
 
@@ -51,14 +53,15 @@ Full walls block the entire tile. Keep the editor controls, tile dimensions, lay
 | Dawnharbor Quay | Beacon and Silverwake boarding | None |
 | Saltveil Pier | Return crossing and northern exit | None |
 | RT 6 · Saltveil Strand | Lv 25–27 · Pilot Ness | Ripplet, Dewfrog, Reedwing, Lilypup, Glowfly |
-| RT 7 · Lantern Fen | Lv 28–30 · Lantern Tender Ori | Mosscub, Zapmoth, Capling, Glowfly, Burrmole |
-| RT 8 · Gloamspire Cliffs | Lv 31–33 · Climber Sil | Cliffhawk, Pebblit, Oredillo, Gustling, Shalehog |
+| RT 7 · Lantern Fen | Lv 28–30 · Healing spring and Lantern Tender Ori | Mosscub, Zapmoth, Capling, Glowfly, Burrmole |
+| RT 8 · Sunset Ascent | Lv 31–33 · Climber Sil | Cliffhawk, Pebblit, Oredillo, Gustling, Shalehog |
+| Gloamspire | No gym. Clinic with shop, Clifftop Reading Room, Ria’s House and Fenwick’s House | None |
 | RT 9 · Blackglass Reach | Lv 34–36 · Diver Nere | Cragmaw, Cindernewt, Zapmoth, Cliffhawk, Ripplet |
 | Vesperfall | Third gym, clinic, Bell Foundry, Net Loft and Glass House | None |
 
 Keep towns, houses, docks and gyms free of wild encounters. Use exactly five themed species per wilderness map. Use fixed wild and trainer levels regardless of player level, story flags or revisits. Increase levels along the route. The Sunvault Shade uses levels 20, 21 and 22. Cap all teams at six. Players can use six at any level. Trainers and leaders normally use one to five. For six, every member must be at or below half the local midpoint, rounded down.
 
-Use local reference levels 4 in Willowmere, 7 in Cragford, 8 in the gym and 21 in Dawnharbor and 39 in Vesperfall. Lev uses levels 37 and 38. Veyra uses levels 38, 39, 40 and 41. Validate the rule in the editor, on import and in battle. Enable encounters after starter selection. Keep safe paths through the forest and caves, a healing spring at Mirror Lake and two-way travel. When the last conscious creature faints, fade to black.
+Use local reference levels 4 in Willowmere, 7 in Cragford, 8 in the gym and 21 in Dawnharbor, 33 in Gloamspire and 39 in Vesperfall. Lev uses levels 37 and 38. Veyra uses levels 38, 39, 40 and 41. Validate the rule in the editor, on import and in battle. Enable encounters after starter selection. Keep safe paths through the forest and caves, a healing spring at Mirror Lake and two-way travel. When the last conscious creature faints, fade to black.
 
 While the screen is black, restore the entire party and return to the exact approach tile of the last clinic counter or healing spring used. Fade back in before accepting input. Use a brief blackout without fades for reduced motion. Never trigger this transition on a partial faint. Only using the healer sets this location. Visits, Potions and party recovery leave it unchanged. Fall back to Your House for new or older saves with no recorded healing spot.
 

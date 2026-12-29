@@ -8,6 +8,10 @@ Move with WASD or the arrow keys. Space interacts, Enter opens the menu and F to
 
 Connect a PlayStation or Xbox controller and press a button in the focused game. Use the left stick or D-pad to move, Cross or A to interact, Circle or B to go back, and Options or Menu to pause. Requires a browser that reports a standard gamepad mapping.
 
+## Island route
+
+In Lantern Fen, face the glowing spring and press Space, Cross or A to heal. Walk onto the eastern boat to reach Route 8. Walk left and right along ledges, use up and down on ladders and face chests to open them with the action button. The summit cave leads to Gloamspire. Walk west out of town to return.
+
 ## Publishing
 
 Build 100 is v1.0. Increment the minor number from 0 through 99, then increment the major number and reset the minor to 0. The order includes v1.9, v1.10 and later v1.99, v2.0. Use the integer build ID (100 × major + minor) for storage and the dotted label for releases, links and checkpoint branches.
