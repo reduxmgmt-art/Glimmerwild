@@ -1,5 +1,9 @@
 # Releases
 
+## v1.3
+
+Lantern Gate reveals both creatures together when battle starts. Switches and replacements light only the incoming platform. Rings reflect both types, and Legendary creatures get a gold halo and a second rising ring. Reduced motion skips the reveal.
+
 ## v1.2
 
 Choose Boy or Girl in the observatory before the family introduction. Confirm the choice once per campaign. Continue restores your Keeper. Both use identical movement, combat and progression rules.

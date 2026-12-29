@@ -23,6 +23,7 @@ The deployed game is a single [index.html](index.html). Open it directly or serv
 - `encounterPool` and `reroll` populate wild encounters. Inspect the grass check in `tryStep` before altering spawn timing.
 - `SP`, `families`, `TYPE2`, `PROFILES`, `schedules` and `learnset` describe species, evolution and moves. `stats` calculates final values. `model` supplies creature artwork.
 - `battle` owns the opponent index, active creature, participant tracking and EXP distribution. Inspect its nested `hit` and `shareExp` functions alongside `foePick`, `effect`, `baseDamage`, `rollDamage` and `gain`. Keep battle randomness independent of animation.
+- `lanternGate` locks actions until the incoming creatures appear. `paintBattle` calls `paintGate` for each platform using independent durations. Keep gate state on the current fight only.
 - `performAttack` coordinates the impact with combat state. `paintAttack` and `paintBattle` render it. `score` selects music. Check transitions after a battle, entering a building and leaving it.
 
 ## Evolution art

@@ -792,7 +792,7 @@ function stage(c){
 const display=c=>families[c.s][0][stage(c)-1]?.[1]||c.s;
 const fresh=()=>({keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=102,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=103,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -2434,12 +2434,12 @@ function battle(team,id){
   faintedThisBattle.add(me);
   const n=S.team.find(c=>c.hp>0);
   if(!n){save();return say([display(me)+' fainted.'],lose)}
-  say([`${display(me)} fainted. Go, ${display(n)}!`],()=>{me=n;participants.add(me);menu()});
+  say([`${display(me)} fainted. Go, ${display(n)}!`],()=>{me=n;participants.add(me);lanternGate('me',null,menu)});
  });
  const foeTurn=msg=>say([msg],()=>foeAttack(menu));
  fight.sendOut=c=>{
   if(c===me||c.hp<=0||!S.team.includes(c))return openTeam(menu);
-  me=c;participants.add(me);foeTurn('Go, '+display(c)+'!')
+  me=c;participants.add(me);lanternGate('me','Go, '+display(c)+'!',()=>foeAttack(menu))
  };
  const attack=m=>{
   const f=foe(),mine=next=>strike(me,f,m,()=>f.hp>0?next():win(f));
@@ -2447,7 +2447,7 @@ function battle(team,id){
  };
  const finishWin=()=>{
   const lines=[];
-  if(++i<team.length){participants.clear();participants.add(me);lines.push(`Next comes ${display(foe())}.`);return say(lines,menu)}
+  if(++i<team.length){participants.clear();participants.add(me);return lanternGate('foe',`Next comes ${display(foe())}.`,menu)}
   i--;
   if(id){S.done[id]=1;const place=MAPS[S.map].town||S.map;
    const prize=orbTypes[['lake','vault','haven',...isles].includes(place)?2:['briar','grotto'].includes(place)?1:0];
@@ -2484,7 +2484,7 @@ function battle(team,id){
   o.push([testing?'End fight':'Run',()=>{if(id&&!testing)return say(['unable to run from a true test'],menu);fight=null;save();say(['You got away.'])}]);
   choose('What will '+display(me)+' do?',o);
  };
- say([id?`A ${display(foe())} is sent out!`:`A wild ${display(foe())} appears!`],menu);
+ lanternGate('both',id?`A ${display(foe())} is sent out!`:`A wild ${display(foe())} appears!`,menu);
 }
 
 // Free movement uses the real map and spawn display, without triggering story events.
@@ -5237,10 +5237,89 @@ function paintAttack(f){
  g.restore()
 }
 
+// Send-outs own the panel until the last gate settles. No combat rolls here.
+const gateColors={fire:'#ff7045',water:'#48bcff',leaf:'#77f577',zap:'#ffeb38',rock:'#efa66a',wind:'#c9a1ff'};
+function lanternGate(side,message,next){
+ const owner=fight,finish=()=>message?say([message],next):next();
+ if(motionPref?.matches)return finish();
+ const duration=c=>rarity[c.s]==='Legendary'?1150:800;
+ const fx=owner.gate={ms:0,near:side==='foe'?0:duration(owner.me),far:side==='me'?0:duration(owner.foe)};
+ choose(message||'Go, '+display(owner.me)+'!',[]);
+ document.getElementById('speech').hidden=true;
+ let last;
+ function advance(now){
+  if(owner!==fight||owner.gate!==fx)return;
+  if(last!=null)fx.ms+=Math.min(80,Math.max(0,now-last));
+  last=now;
+  if(motionPref?.matches||fx.ms>=Math.max(fx.near,fx.far)){
+   delete owner.gate;finish();return
+  }
+  paintBattle(now);requestAnimationFrame(advance)
+ }
+ requestAnimationFrame(advance)
+}
+function paintGate(c,near,t){
+ const angle=near?3:7,x=near?130:350,y=near?296:176,cy=bodyCenter(c,near);
+ if(!(t<1)){creature(c,x,cy,angle);return}
+ const {h,w,lift}=bodyFrame(c,angle),height=h+lift+8;
+ const [primary,secondary=primary]=typesOf(c.s).map(k=>gateColors[k]);
+ const royal=rarity[c.s]==='Legendary',gold='#ffdc83',pi=Math.PI;
+ const sat=v=>Math.min(1,Math.max(0,v)),ease=v=>1-(1-sat(v))**3;
+ const a=ease(t/.31),p=sat((t-.16)/.66),fade=sat((1-t)/.34);
+ function star(u,v,r,col){
+  u=Math.round(u);v=Math.round(v);r=Math.round(r);if(r<1)return;
+  R(col,u-r,v,2*r+1,1);R(col,u,v-r-1,1,2*r+3);
+  if(r>2)R('#fffbe6',u-1,v-1,3,3)
+ }
+ function ring(v,rx,ry,col){
+  for(let j=0;j<256;j++){
+   const b=j*pi/128;
+   R(col,Math.round(x+rx*Math.cos(b)),Math.round(v+ry*Math.sin(b)),2,2)
+  }
+ }
+ g.save();g.globalAlpha=fade;
+ glow(x,y-14,88*a,primary);
+ ring(y-2,53*a,12*a,secondary);ring(y-2,66*a,15*a,primary);
+ if(royal){
+  ring(y-2,84*a,19*a,gold);
+  const r=89*a;
+  for(let j=0;j<12;j++){
+   const b=j*pi/6-t*2;
+   star(x+r*Math.cos(b),cy+r*.85*Math.sin(b),j%3?3:6,gold)
+  }
+  ring(cy,r,r*.85,gold)
+ }
+ for(let j=0;j<10;j++){
+  const b=j*pi/5+2*t,u=x+60*a*Math.cos(b),v=y-2+13*a*Math.sin(b);
+  star(u,v,3,gold);
+  const beam=Math.round(height*sat(t*1.7-j%3*.15));
+  R((j%2?primary:secondary)+'59',Math.round(u),Math.round(v)-beam,2,beam)
+ }
+ g.restore();
+ const top=Math.round(y-height*ease(p));
+ g.save();g.beginPath();g.rect(x-110,top,220,y-top);g.clip();
+ creature(c,x,cy+Math.round(14*(1-p)),angle);g.restore();
+ if(p>0&&p<1){
+  const r=Math.max(52,w/2+4);
+  glow(x,top,52,secondary);ring(top,r,5,primary);
+  if(royal)ring(top+8,r+6,6,gold);
+  star(x+(r-8)*Math.cos(p*pi),top,5,'#ffffff')
+ }
+ for(let j=0;j<(royal?35:19);j++){
+  const b=(t*1.16+j*.37)%1;
+  star(x-64+j*37%128,y-1-(height+12)*b,4*Math.sin(pi*b)*fade*sat(t*6),j%2?secondary:gold)
+ }
+}
 function paintBattle(now){
  worldTime=motionPref?.matches?0:now;
   landscape(true);
   placeCreature(fight.me,true);if(!fight.captured)placeCreature(fight.foe,false);
+  if(fight.gate){
+   const {ms,near,far}=fight.gate;
+   paintGate(fight.foe,false,far?ms/far:1);
+   paintGate(fight.me,true,near?ms/near:1);
+   return
+  }
   if(fight.moveFx)return paintAttack(fight.moveFx);
   const fx=fight.throwing;
   if(fight.captured)orbArt(350,190,11,3);
