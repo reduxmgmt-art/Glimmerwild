@@ -587,6 +587,7 @@ function paintCliff(px,py,paintOnly){
  camY=Math.max(0,Math.min(734,Math.round(cy-210)));
  g.save();g.translate(-camX,-camY);
  if(cliffArt.naturalWidth)g.drawImage(cliffArt,0,0,1448,1086);
+ passageGlow(cliffX(39),cliffY(8)-17);
  for(const [x,y] of cliffLoot)if(!S.finds?.['ascent/'+x+'/'+y])cliffChest(x,y);
  if(testing&&devMarkers)showSpawns(paintOnly);
  for(const n of castList)person((cliffX(n.x)-16)/32,(cliffY(n.y)-28)/32,n.look,px<n.x?'w':'e');
@@ -810,7 +811,7 @@ const trailTrainers=[
  ["pella","ridge",24,13,24,13,"Falconer Pella","#303c6b","My lookout spotted you from the crags.","Cliffhawk can see a berry from three peaks away.",[["Wickbat",7],["Cliffhawk",8]]],
  ["doro","ridge",12,18,12,18,"Fossil Hunter Doro","#86522d","I found a tooth as big as my hand.","Turns out the tooth was a very pointy rock.",[["Oredillo",7],["Cindernewt",7]]],
  ["mica","grotto",21,9,21,9,"Prospector Mica","#433c77","The green seams hum before a fight.","Mind the crystals. They ring for hours.",[["Rivetick",13],["Wickbat",14]]],
- ["iris","lake",16,16,16,16,"Skater Iris","#3b4589","The reflection moves a heartbeat late.","Blink at the water. See what I mean?",[["Brinell",16],["Reedwing",17]]],
+ ["iris","lake",15,16,15,16,"Skater Iris","#3b4589","The reflection moves a heartbeat late.","Blink at the water. See what I mean?",[["Brinell",16],["Reedwing",17]]],
  ["ozren","vault",9,14,9,14,"Archivist Ozren","#81442d","One last entry for my field notes.","The ink dries before I finish a sentence down here.",[["Sootram",18],["Cindernewt",19]]],
  ["linna","strand",14,15,14,15,"Netmaker Linna","#345889","Something tore a hole in every net.","Saltip clips the knots to free the little fish.",[["Saltip",25],["Quillfin",25]]],
  ["keel","strand",23,10,23,10,"Boatswain Keel","#244353","Race you to the far side of the tide!","Keep east for the fen. The tide turns fast.",[["Reedwing",26],["Brinell",26]]],
@@ -920,9 +921,321 @@ function newWildSeed(){
  else for(let i=0;i<2;i++)words[i]=Math.floor(Math.random()*4294967296);
  return Array.from(words)
 }
-const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
+// The Broken Light • chapter data and hooks. All persistent flags live in S.done.
+const BrokenLight=(()=>{
+ const guard=[
+  ['veilSentry',8,'Sentry Rill','You rang it. We heard the windows go from down here.','The others are waiting in the hall.',[['Wickbat',37],['Sootram',38]]],
+  ['veilBinder',12,'Binder Orris','I tied one black thread to that bell. You pulled it tight enough to split a town.','Follow the thread. You’ll find the stone.',[['Quillfin',38],['Wispowl',39]]],
+  ['veilFerrier',16,'Ferrier Ivo','I carried the bell wire across the strait. It hummed the whole way.','The wire went quiet when you stepped here.',[['Saltip',38],['Kiteray',39]]],
+  ['veilMason',20,'Mason Linn','I laid every brick in this hall. I know when someone runs across it.','My sister laid the stones in your square.',[['Rivetick',39],['Cragmaw',39]]],
+  ['veilWatch',24,'Watcher Sable','Can you see the lantern from here? I used to steer by it.','I miss that little light.',[['Wispowl',39],['Scorling',40]]],
+  ['veilWarden',28,'Warden Cor','Vale said the stone would keep the dark out. Listen to what’s beneath the floor.','Nera knows where he hid it.',[['Mossnut',39],['Tidecoil',40]]],
+  ['veilKeeper',32,'Keeper Nera','My brother was in Willowmere. They promised me the houses would be empty.','Please. Take the stone home.',[['Voltwig',39],['Fenfawn',40]]],
+  ['veilPrior',36,'Prior Vale','One little lantern, and every light in the world burns at its mercy. Let it go out.','You still have to carry it back.',[['Sootram',40],['Tidecoil',40],['Wickbat',41]]]
+ ];
+ const active=()=>!!S.done.lightBroken&&!S.done.bell;
+ const ruins=()=>active()&&S.map==='willow';
+ const count=()=>guard.filter(([id])=>S.done[id]).length;
+ const original=MAPS.willow.m;
+ const torn=original.map((r,i)=>i>=19?r.slice(0,15)+'P'+r.slice(16):r);
+ const rows=Array.from({length:40},(_,y)=>Array.from({length:30},(_,x)=>{
+  const d=Math.abs(x-15);
+  if(y<3||y===39||d>4)return 'X';
+  if(y===3&&x===16)return 'S';
+  if(d===4&&y%4===2)return 'L';
+  return 'P'
+ }).join(''));
+ MAPS.hollow={name:'The Veiled Hall',m:rows};
+ guard.forEach(([id,y,name,line,after,team],i)=>{
+  const side=i%2?1:-1;
+  trailTrainers.push([id,'hollow',15+side*2,y,15+side*3,y,name,'#b82354',line,after,team])
+ });
+ // Vesperfall uses the standard return sailing, with a separate boarding pier.
+ MAPS.vesperquay={...MAPS.moonquay,name:'Vesperfall Pier',m:MAPS.moonquay.m.slice()};
+ isles.push('vesperquay');
+ const coast=MAPS.vesper.m;
+ const dock=coast.map((row,y)=>y===17||y===18?row.slice(0,15)+'P'+row.slice(16):
+  y===19?row.slice(0,15)+'v'+row.slice(16):row);
+ const dockOpen=()=>!!(S.done.veyra&&(S.done.lightBroken||S.done.bell));
+ function sync(){
+  MAPS.willow.m=active()?torn:original;
+  MAPS.vesper.m=dockOpen()?dock:coast
+ }
+ function hint(){
+  if(S.map==='vesperquay')return 'Face south at the end of the pier and press Action for Dawnharbor.';
+  if(S.map==='vesper'&&dockOpen())return 'Go around the bell and south to Vesperfall Pier for Dawnharbor.';
+  if(!active())return '';
+  if(S.map==='hollow'&&S.y<=5&&!S.done.dawnstone)return 'Spring northeast of the entrance · Step on the cross to heal.';
+  if(S.map==='hollow')return count()===guard.length?'Exit through the north arch · Return to the lantern.':'The Veil   '+count()+' / '+guard.length+'   ·   Walk south to challenge the next guard.';
+  if(S.map==='willow')return S.done.dawnstone?'North to the lantern · Step left at the lamp post, then face up.':'Follow the red cracks south through the trees by the pond.';
+  return ({
+   reach:'West to Gloamspire · Keep heading for Saltveil.',
+   spire:'West to Sunset Ascent · Descend to the boat.',
+   ascent:'Descend both long ladders. Take the boat at the lower left.',
+   fen:'West to Saltveil Strand.',
+   strand:'Take the southern pier to board the Silverwake.',
+   moonquay:'At the end of the pier, face south and press Action to sail home.',
+   sunquay:'North to Dawnharbor, then west through Prism Cave.',
+   haven:'West to Prism Cave · Cross all three chambers.',
+   vault:'West through Sunvault toward Mirror Lake.',
+   lake:'Head west to the mouth of Prism Cave.',
+   grotto:'Exit west into Amberbough Forest.',
+   briar:'Take the southwest path south into Willowmere.',
+   meadow:'Go east to Willowmere.',route:'Go west to Willowmere.'
+  })[S.map]||'Return to Willowmere.'
+ }
+ const scenes={
+  ruins:['Kit: I got everyone out. Follow the crack south, past the pond.','Kit: Eight people in matching hoods slipped through the roots. One was carrying a glowing stone.'],
+  ring:['One note. The harbor beacon answers. Then the lantern back home.'],
+  break:['The note keeps climbing. Glass bursts along the quay. Every light goes out at once.','Veyra: Run to Willowmere! Take the Silverwake from the pier just south of this bell. It sails straight to Dawnharbor.'],
+  restore:['A single flame catches. The broken beams lift into place. A window glows upstairs in your house.','Across the water, Vesperfall answers with one clear note.','Kit: Look up. Someone left your light on.']
+ };
+ function arrival(){
+  if(!ruins()||S.done.sawRuins)return;
+  S.done.sawRuins=1;save();say(scenes.ruins)
+ }
+ function changeLight(restored){
+  if(restored){
+   if(S.lastHeal?.map==='hollow')S.lastHeal={map:'willow',x:14,y:9,face:'n'};
+   delete S.done.dawnstone;S.done.bell=1
+  }else S.done.lightBroken=1;
+  sync();save()
+ }
+ function playScene(name,next){
+  const bright=name==='restore';
+  if(name!=='ring'){
+   cameraCache.clear();
+   if(!motionPref?.matches)document.getElementById('c').animate?.([
+    {filter:bright?'brightness(3) sepia(1)':'brightness(5)'},
+    {filter:bright?'brightness(1.4)':'brightness(.32) saturate(.5)',offset:.4},{filter:'none'}
+   ],1050)
+  }
+  (name==='break'?faintSound:restoreChime)();
+  say(scenes[name],next)
+ }
+ function ring(){
+  if(active())return say(['Captain Sol is waiting south of the bell. Sail to Dawnharbor and head west to Willowmere.']);
+  choose('The Moon Chime fits perfectly. The same warm glow you saw at the first two gyms gathers in the bell.',[
+   ['Ring the bell',()=>playScene('ring',()=>{changeLight(false);playScene('break')})],
+   ['Back',()=>{}]
+  ])
+ }
+ function win(id,lines){
+  if(!guard.some(([key])=>key===id))return;
+  if(count()===guard.length&&!S.done.dawnstone){
+   S.done.dawnstone=1;
+   lines.push('The black thread snaps. A warm stone falls from Vale’s sleeve.','Dawnstone obtained. Run north and set it in Willowmere’s original lantern.')
+  }else lines.push('The guard steps aside.  '+count()+' / '+guard.length)
+ }
+ function lantern(){
+  if(!S.done.dawnstone)return say(['The glass is cracked. A thread runs from the empty socket toward the south wall.']);
+  choose('The Dawnstone pulses in time with the cracked lantern.',[
+   ['Set the Dawnstone',()=>{changeLight(true);playScene('restore')}],['Wait',()=>{}]
+  ])
+ }
+ function intercept(x,y,action){
+  if(S.map==='vesper'&&dockOpen()&&x===15&&y===19){
+   landAt('vesperquay',15,2,'s');return true
+  }
+  if(ruins()&&x===14&&y===8){lantern();return true}
+  if(action)return false;
+  if(S.map==='hollow'){
+   if(y===2&&x===15){landAt('willow',15,20,'n');return true}
+   // A challenge spans the whole terrace, including both edges.
+   const next=active()&&guard.find(([id])=>!S.done[id]);
+   if(next&&y>=next[1]&&MAPS.hollow.m[y]?.[x]==='P'){
+    NPCS().find(n=>n.look===next[0]).talk();return true
+   }
+  }
+  if(ruins()&&x===15&&y===21){landAt('hollow',15,4,'s');return true}
+  if(ruins()&&MAPS.willow.m[y]?.[x]==='H'){say(['The doorway is buried under the roof.']);return true}
+  return false
+ }
+ return {guard,active,ruins,sync,dockOpen,hint,intercept,ring,win,arrival}
+})();
+// World-space overlays, drawn into the existing pitched camera.
+function veilGround(){
+ if(BrokenLight.ruins()){
+  R('#29153896',0,0,960,704);
+  for(let j=0;j<13;j++){
+   let x=464,y=270,a=j*2.4;
+   for(let i=0;i<155;i++){
+    x+=Math.round(4*Math.sin(a)+noise(i,j,0)*6-3);y+=Math.round(4*Math.cos(a)+noise(i,j,3)*6-3);
+    R('#25172d',x-3,y-3,8,7);R('#b34954',x,y,3,3);
+   }
+  }
+  for(let y=268;y<704;y+=2){
+   let x=Math.round(496+Math.sin(y/9)*4+Math.sin(y/5)*3);
+   R('#190f2b',x-6,y,12,3);R('#de3950',x-2,y,5,2);R('#ffc58b',x,y,2,2);
+   if(y%32===0)glow(x,y,28,'#ff413e')
+  }
+ }else if(S.map==='hollow')hallFloor()
+}
+function hallStone(x,y,w,h,seed){
+ const c=['#514464','#473d60','#584969','#483d59'][seed%4];
+ R('#211a34',x,y,w,h);R(c,x+1,y+1,w-2,h-3);
+ R('#9f8caa85',x+2,y+1,w-4,2);R('#c3b1cd45',x+1,y+3,1,h-6);
+ R('#251c3e77',x+2,y+h-5,w-3,3);
+ for(let i=0;i<4;i++)R('#cba4c524',x+3+(i*7+seed*11)%(w-7),y+4+(i*15+seed)%(h-8),3,1)
+}
+function hallArch(cx,bottom,door){
+ const w=door?32:22;
+ for(let d=-w;d<=w;d++){
+  const h=54+Math.floor(Math.sqrt(w*w-d*d)*1.35);
+  R('#140e24',cx+d,bottom-h,1,h);
+  if(Math.abs(d)<w-4)R(door?'#57415c':'#321b46',cx+d,bottom-h+7,1,h-7);
+  if(Math.abs(d)<w-7)R(door?'#150f23':'#853454',cx+d,bottom-h+11,1,h-11)
+ }
+ for(let i=0;i<11;i++){
+  let a=i*Math.PI/10;
+  hallStone(cx+Math.round(Math.cos(a)*w)-5,bottom-60-Math.round(Math.sin(a)*w*1.35),11,14,i)
+ }
+ for(const s of [-1,1])for(let i=0;i<4;i++)hallStone(cx+s*w-5,bottom-14*(i+1),11,14,i);
+ if(door){
+  for(let j=0;j<4;j++){R('#31243f',cx-25-j,bottom-19+j*6,50+2*j,6);R('#998198',cx-25-j,bottom-19+j*6,50+2*j,2)}
+  for(let j=0;j<7;j++)R('#ffe2a4',cx-j,bottom-39+j,1+2*j,1)
+ }else{
+  for(let i=-1;i<=1;i++)R('#271939',cx+i*9-1,bottom-57,3,57);
+  for(let i=1;i<=3;i++)R('#271939',cx-15,bottom-16*i,31,3);
+  glow(cx,bottom-37,42,'#ea3c69')
+ }
+}
+function hallPillar(x,y){
+ pool(x,y,28,8,'#120e2399');
+ for(const [w,h,d] of [[18,10,0],[14,7,10],[11,55,17],[14,8,72],[18,9,80]]){
+  hallStone(x-w,y-h-d,w*2,h,w);
+  if(h>20)for(let i=-1;i<=1;i++){R('#312743',x-2+i*6,y-d-h+3,3,h-6);R('#847599',x+1+i*6,y-d-h+3,1,h-6)}
+  if(w===14)R('#c38e67',x-w+1,y-d-h+2,w*2-2,2)
+ }
+}
+function hallFloor(){
+ const H=MAPS.hollow.m.length*32;
+ R('#0f0b20',0,0,960,H);
+ for(let y=3;y<39;y++)for(let x=11;x<=19;x++){
+  const u=x*32,v=y*32;
+  hallStone(u,v,32,32,Math.floor(noise(x,y,12)*100));
+  if(x===11||x===19)R('#180f2c88',u,v,32,32);
+  if(x===15){
+   R('#39162f',u-8,v,48,32);R('#771838',u-6,v,44,32);R('#922343',u+1,v,30,32);
+   for(const d of [-4,34])R('#e4a669',u+d,v,2,32);
+   for(let j=0;j<12;j++)for(const d of [-1,1])R('#b44a58',u+16+d*Math.abs(j-6),v+10+j,2,2)
+  }
+ }
+ for(let y=0;y<6;y++)for(let x=0;x<13;x++)hallStone(306+x*32+(y%2)*16,y*16,32,16,x+y);
+ for(let d of [-1,1]){
+  hallArch(496+d*97,90,false);hallPillar(496+d*58,99);
+  for(let y=0;y<39;y++){
+   const u=d<0?287:641;
+   hallStone(u,y*32,32,32,y);hallStone(u+32,y*32,32,32,y+1);
+   R('#16132a99',u+(d<0?0:32),y*32,32,32);
+   R('#d697664f',u+(d<0?61:1),y*32,2,32)
+  }
+ }
+ hallArch(496,93,true);
+ for(let x=11;x<=19;x++)hallStone(x*32,1248,32,15,x);
+ for(const [id,map,tx,row] of trailTrainers){
+  if(map!=='hollow')continue;
+  const x=tx*32+16,y=row*32+16;
+  if(!S.done[id]){pool(x,y,44,29,'#e0366a99');disc('#eab477',x,y,16,13);disc('#541d42',x,y,14,11)}
+ }
+ outdoorSpring(16*32+16,3*32+16)
+}
+function veilBanner(x,y){
+ R('#1c1028',x-4,y-65,8,66);R('#b68660',x-2,y-68,2,67);
+ R('#362035',x-18,y-62,36,5);R('#e6b065',x-18,y-62,36,2);
+ for(let i=-13;i<=13;i++){
+  const h=37+Math.abs(i);
+  R(Math.abs(i)>11?'#cd925c':i<0?'#992249':'#711337',x+i,y-57,1,h)
+ }
+ disc('#fff1b0',x,y-39,9,9);disc('#300f30',x,y-42,8,8);
+ R('#faca89',x-1,y-33,3,10);glow(x,y-36,26,'#f52b45')
+}
+function ruinHouse(x,y){
+ pool(x+48,y+50,66,24,'#140d29');
+ for(let i=0;i<8;i++){
+  const n=[7,4,3,2,2,4,5,8][i];
+  for(let j=0;j<n;j++){
+   const u=x+i*12,v=y+51-j*9;
+   R('#1f152d',u,v,13,10);R(j%2?'#584052':'#634c60',u+1,v,11,7);R('#ad7371',u+1,v,10,2)
+  }
+ }
+ for(let i=0;i<3;i++){
+  g.save();g.translate(x+10+i*30,y+52);g.rotate([.58,-.75,-.32][i]);
+  R('#1a1228',-5,-68,12,69);R('#865050',-2,-65,5,62);R('#c56b4b',-2,-64,1,61);g.restore()
+ }
+ for(let i=0;i<65;i++){
+  const a=x+Math.floor(noise(x,y,i)*94),b=y+Math.floor(noise(y,x,i)*30)+30;
+  R('#150f25',a,b,9,6);R(i%2?'#553344':'#704257',a,b,8,4);R(i%4?'#ae6661':'#ffc374',a,b,6,1)
+ }
+ for(const d of [16,64]){
+  glow(x+d,y+32,46,'#ff4730');
+  drawSprite(hallSprites.ember,emberPalette,x+d-2,y+19,3)
+ }
+}
+function veilAir(){
+ if(!BrokenLight.ruins()&&S.map!=='hollow')return;
+ const t=worldTime/1000;
+ R(S.map==='hollow'?'#15103621':'#31113736',0,0,480,352);
+ for(let i=0;i<85;i++){
+  const x=(i*137+15*Math.sin(t+i))%480,y=352-((i*53+t*(10+i%20))%365);
+  R(i%3?'#ff8759bc':'#ffe29cef',x|0,y|0,2,i%3?1:3)
+ }
+}
+const hallSprites={
+ lamp:['aaaaaaa','abbbbba','abbbbba','aaaaaaa','.ccdcc.','.ccdcc.','.ccdcc.','.ccdcc.','.ccdcc.','.ccdcc.','.ccdcc.','.ccdcc.','.ccdcc.'],
+ ember:['..b....','..b..b.','b.ab.b.','bbab.bb','babaabb','babbaab','baaaaab','.baaab.']
+};
+function drawSprite(rows,palette,x,y,scale=2){
+ rows.forEach((row,j)=>{
+  for(let i=0;i<row.length;i++){
+   const color=palette[row[i]];
+   if(color)R(color,x+i*scale,y+j*scale,scale,scale)
+  }
+ })
+}
+const lampPalette={a:'#1e1027',b:'#bc5260',c:'#27112c',d:'#967078'};
+const emberPalette={a:'#ffb849',b:'#db4333'};
+// Baked into the floor so the glow stays behind actors and follows camera pitch.
+function passageGlow(x,y,side=0){
+ g.save();g.translate(x,y);g.scale(side||1,1);
+ const spill=(dx,dy,w,h,alpha)=>{
+  g.save();g.translate(dx,dy);g.scale(w,h);
+  const halo=g.createRadialGradient(0,0,0,0,0,1);
+  halo.addColorStop(0,'#fffad6'+alpha);halo.addColorStop(.38,'#ffda85a0');
+  halo.addColorStop(1,'#ffab4e00');g.fillStyle=halo;g.fillRect(-1,-1,2,2);g.restore()
+ };
+ g.globalAlpha=.69;
+ spill(0,0,side?72:41,side?31:42,'fb');
+ g.globalAlpha=.54;spill(0,-8,side?30:20,26,'ff');
+ if(side){
+  g.globalAlpha=1;
+  for(const h of [-10,10]){
+   const beam=g.createLinearGradient(-49,0,14,0);
+   beam.addColorStop(0,'#ffcd6400');beam.addColorStop(1,'#fff5bdcc');
+   g.fillStyle=beam;g.fillRect(-49,h,63,1.5)
+  }
+  for(const [u,v,r] of [[-12,0,4],[4,-6,2],[-30,6,1]]){
+   R('#fff5c9',u,v-r,1,2*r+1);R('#fff5c9',u-r,v,2*r+1,1);R('#fffde9',u-1,v-1,3,3)
+  }
+ }
+ g.restore()
+}
+function lightPassages(){
+ const m=MAPS[S.map];
+ for(const [side,link] of [[-1,m.left],[1,m.right]]){
+  if(!link)continue;
+  const neighbor=MAPS[link[0]];
+  if(m.crystal||neighbor?.crystal||(S.map==='spire'&&link[0]==='ascent')){
+   // Offset toward the walkable approach. The pitched camera crops the outer edge.
+   passageGlow(side<0?29:m.m[0].length*32-29,11*32+16,side)
+  }
+ }
+ if(S.map==='hollow')passageGlow(496,78);
+}
+
+ const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=112,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=113,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1086,7 +1399,8 @@ try{
  locked=true;S.introPage=0;
  warning('Autosave unavailable. Your save could not be read. Check browser storage before playing.');
 }
-function restoreGym(state){
+BrokenLight.sync();
+ function restoreGym(state){
  // Legacy saves could stand inside raised planters, crates and barrels.
  const tiles=MAPS[state.map]?.m;
  if(tiles&&('567'.includes(tiles[state.y]?.[state.x]||'?')||
@@ -1152,7 +1466,7 @@ function switchMode(){
    devStart();locked=true;warning('Developer save unavailable. Changes will stay in this session.')
   }
  }
- shownArea=null;stopHold();devMarkers=true;devCatch=devPeace=false;setInfinite(false);syncClip();
+ BrokenLight.sync();cameraCache.clear();shownArea=null;stopHold();devMarkers=true;devCatch=devPeace=false;setInfinite(false);syncClip();
 
  status();draw();
  if(S.introPage!=null)intro();else if(testing&&S.pendingWild)startWild(S.pendingWild);else if(testing)devHub()
@@ -1355,7 +1669,7 @@ function status(){
  };
  const goal=clipOrigin?'No Clip · Walk through obstacles and gates. Doors still work from below. Saves keep your starting location.':(neighbors[S.map]?'Visit '+neighbors[S.map][0]+'. Leave through the rug below.':guide[S.map])||(MAPS[S.map].kind==='clinic'?'Mage Portal on the left · Healing ahead · Shop on the right. Face one and press Space.':S.map==='library'?'Field notes: Water and Leaf moves are strong against Rock.':S.map==='tobin'?'Talk to Old Tobin. Walk down across the rug to leave.':S.map==='lab'?'Face Professor Wren and press Space. Exit through the rug below.':!S.team.length?'Enter the purple-roofed lab on the left to meet Professor Wren.':!S.done.leader?'Win the Sunstone Shard at Cragford Gym, east of here.':!S.done.end?'Return the shard to Wren’s purple-roofed lab in Willowmere.':'The lantern shines. Keep exploring!');
  panel.hidden=true;field.hidden=false;
- document.getElementById('goal').textContent=goal;
+ document.getElementById('goal').textContent=BrokenLight.hint()||goal;
  menuKey.innerHTML='<kbd>ENTER</kbd> Menu';
  menuKey.onclick=enterFieldMenu;
 }
@@ -1904,12 +2218,14 @@ function openBag(ctx){
   ...medicine.map(i=>({...i,q:S[i.key]})),
   ...orbTypes.map(orb=>({...orb,q:S[orb.key]})),
   {n:'Tide Lens',q:S.done.maris&&!S.done.harborLit?1:0,d:'Fits the beacon on Dawnharbor’s south quay.'},
-  {n:'Moon Chime',q:S.done.veyra&&!S.done.bell?1:0,d:'Hang it from the bell in Vesperfall.'},
+  {n:'Dawnstone',q:S.done.dawnstone?1:0,d:'Face the original lantern in Willowmere and press Action.'},
+  {n:'Moon Chime',q:S.done.veyra&&!S.done.bell&&!BrokenLight.active()?1:0,d:'Hang it from the bell in Vesperfall.'},
   {n:'Sunstone Shard',q:S.done.leader&&!S.done.end?1:0,d:'The spare heart of the Willowmere lantern. Take it to Professor Wren.'}].filter(i=>i.q);
  choose((items.length?'Your bag':'Empty bag')+' · '+wallet(),[...items.map(i=>[`${i.n} ×${i.q}`,()=>showItem(i,ctx),0,i]),[ctx?'Back':'Close bag',ctx?ctx.back:()=>{}]]);
 }
 function showItem(i,ctx){choose(`${i.n}: ${i.d}`,[['Use',()=>useItem(i,ctx)],['Back',()=>{openBag(ctx);markOption(menuButtons().find(b=>b.textContent.startsWith(i.n+' ×')),keyboardMode)}]])}
 function useItem(i,ctx){
+ if(i.n==='Dawnstone')return say([i.d],()=>openBag(ctx));
  if(i.bonus){
   if(ctx?.orb)return ctx.orb(i);
   return say(['Orbs only work in wild encounters.'],()=>showItem(i,ctx))
@@ -1937,7 +2253,7 @@ function newGame(keepSound=false,keeper=null){
  const start={...fresh(),keeper:keeper||'boy',introPage:0};
  if(testing){devStart();Object.assign(start,S);delete start.introPage;devMarkers=true;devCatch=devPeace=false}
  save(true,start);
- viewing=null;S=start;fight=null;pop=null;walking=null;holdKey=null;shownArea=null;steps=0;
+ viewing=null;S=start;BrokenLight.sync();cameraCache.clear();fight=null;pop=null;walking=null;holdKey=null;shownArea=null;steps=0;
  clipOrigin=null;syncClip();setInfinite(false);
  if(!keepSound){muted=true;document.getElementById('snd').textContent='Sound: off'}
  soundLevel();
@@ -1961,7 +2277,7 @@ function landAt(map,x,y,face){
  Object.assign(S,{map,x,y,face});steps++;status();draw()
 }
 function harborKeeper(){
- const line=canSail()?'The beacon’s burning bright. Captain Sol is waiting at the end of the pier.':
+ const line=BrokenLight.active()?'The beacon is out. Captain Sol is sailing by the stars.':canSail()?'The beacon’s burning bright. Captain Sol is waiting at the end of the pier.':
   !S.done.shade?'The crossing is closed. Find Guard Jasper in Sunvault, west of town.':
   !S.done.maris?'Maris holds the Tide Lens. Win it from her at the gym under the blue roof, northeast of here, and I’ll lift the chain.':
   'Maris sent word. You’re clear to pass! Fit the Tide Lens into the beacon on the left side of the quay.';
@@ -1977,18 +2293,16 @@ function harborStep(x,y,action=false){
   if(!action&&(!S.done.veyra||S.done.bell))return true;
   if(!S.done.veyra)say(['The bell has no clapper. A black thread runs from its mouth to the gym.']);
   else if(S.done.bell)say(['The bell carries all the way to Saltveil.']);
-  else choose('The bronze fitting matches the Moon Chime.',[['Hang the Moon Chime',()=>{
-   S.done.bell=1;restoreChime();save();say(['One clear note rolls over the water. The black thread unravels.','Warm light spills from the windows of Vesperfall. Across the islands, every buoy answers.'])
-  }],['Back',()=>{}]]);
+  else BrokenLight.ring();
   return true
  }
- if(k!=='sunquay'&&k!=='moonquay')return false;
+ if(k!=='sunquay'&&k!=='moonquay'&&k!=='vesperquay')return false;
  const home=k==='sunquay';
- if(y<=0){landAt(home?'haven':'strand',15,18,'n');return true}
+ if(y<=0){landAt(home?'haven':k==='vesperquay'?'vesper':'strand',15,18,'n');return true}
  if(home&&x===14&&y===10){
   if(!action&&(!S.done.maris||!S.done.shade||canSail()))return true;
   if(!S.done.maris||!S.done.shade)say(['The beacon is cold. The keeper at Dawnharbor Gym holds its missing lens.']);
-  else if(canSail())say(['The beacon shines across the strait.']);
+  else if(canSail())say([BrokenLight.active()?'The lens is cold. The Silverwake can still sail.':'The beacon shines across the strait.']);
   else choose('The brass cradle is just the size of Maris’s lens.',[['Place the Tide Lens',()=>{
    S.done.harborLit=1;const gifts=supplyPotions();restoreChime();save();say(['A ribbon of gold crosses the bay. The lamps of Dawnharbor kindle one by one.'+(gifts.length?' You received '+gifts.join(' and ')+'. Clinics now stock Tide Potions.':''),'Captain Sol: There’s our channel! Meet me at the end of the pier.'])
   }],['Back',()=>{}]]);
@@ -2071,7 +2385,7 @@ function paintVoyage(){
  const ease=n=>Math.min(1,Math.max(0,n))**2;
  const shift=arrival?420*ease((4230-ms)/1430):-420*ease((ms-1370)/1430);
  const x=Math.round(240+shift),y=210+(motionPref?.matches?0:Math.round(2*Math.sin(t*4)));
- document.getElementById('area').textContent=island?'Saltveil Pier':'Dawnharbor Quay';
+ document.getElementById('area').textContent=island?(S.map==='vesperquay'?'Vesperfall Pier':'Saltveil Pier'):'Dawnharbor Quay';
  R(island?'#173954':'#254566',0,0,480,352);
  for(let j=0;j<37;j++)for(let i=-1;i<14;i++){
   const a=i*39+(j%2)*21+Math.round(4*Math.sin(t*2+j)),b=j*10;
@@ -2141,8 +2455,8 @@ function harborLodge(){
  g.restore()
 }
 function pierMarks(){
- const k=S.map,north=k==='sunquay'||k==='moonquay';
- if(!north&&k!=='haven'&&k!=='strand')return;
+ const k=S.map,north=k==='sunquay'||k==='moonquay'||k==='vesperquay';
+ if(!north&&k!=='haven'&&k!=='strand'&&!(k==='vesper'&&BrokenLight.dockOpen()))return;
  const open=k!=='haven'||!!S.done.maris,ink='#21152b',gold='#efb468';
  const t=motionPref?.matches?0:worldTime/1000;
  if(k==='haven')harborLodge();
@@ -2177,15 +2491,15 @@ function pierMarks(){
 }
 function seaDetails(){
  const k=S.map;
- if(k==='sunquay'||k==='moonquay'){
+ if(k==='sunquay'||k==='moonquay'||k==='vesperquay'){
   liner(496,472,worldTime/1000,false);
   R('#302638',483,401,26,46);
   for(let i=0;i<7;i++)R('#e3af79',485,403+i*6,22,5);
   if(k==='sunquay'){
    R('#241735',451,311,26,36);R('#a18b77',455,314,18,31);
    for(let j of [307,316,340])R('#ffd089',449,j,30,4);
-   disc('#291a38',464,306,13,14);disc(canSail()?'#fffab7':'#7a456f',464,306,9,10);
-   if(canSail())glow(464,306,44,'#ffc659')
+   disc('#291a38',464,306,13,14);disc(cleansed('sunquay')?'#fffab7':'#7a456f',464,306,9,10);
+   if(cleansed('sunquay'))glow(464,306,44,'#ffc659')
   }
  }
  if(k==='vesper'){
@@ -2198,6 +2512,7 @@ function seaDetails(){
 
 function northOpen(){return !!(S.done.leader&&S.done.end)}
 function cleansed(k=S.map){
+ if(BrokenLight.active())return false;
  const m=MAPS[k];
  if(m.practice)return !!S.done[k];
  const place=m.town||k;
@@ -2217,6 +2532,7 @@ function northPass(x,y,free){
  if(!out&&!back)return false;
  if(out&&!free&&!northOpen()){say(['The north gate is sealed. '+northHint()]);return true}
  S.map=out?'briar':'willow';S.x=out?5:14;S.y=out?20:1;if(out&&!free)supplyOrbs(true);
+ if(!out&&!free)BrokenLight.arrival();
  steps++;status();draw();return true
 }
 function jasper(){
@@ -2476,9 +2792,9 @@ const NPCS=()=>[
  {map:'havenCare',x:7,y:4,c:'#ff8fab',talk:nurse},
  {map:'spireCare',x:7,y:4,look:'veilCare',talk:nurse},
  {map:'veilCare',x:7,y:4,look:'veilCare',talk:nurse},
- {map:'vesperBooks',x:7,y:5,look:'vesperBooks',talk:()=>say([S.done.bell?'Bellmaker: The gulls have learned the first three notes. The fourth is beyond them.':'Bellmaker: A shadow stole the voice of our bell. Veyra took its chime to the gym to keep it safe.'])},
+ {map:'vesperBooks',x:7,y:5,look:'vesperBooks',talk:()=>say([BrokenLight.active()?'Bellmaker: I can still feel the note in my bones.':S.done.bell?'Bellmaker: The gulls have learned the first three notes. The fourth is beyond them.':'Bellmaker: A shadow stole the voice of our bell. Veyra took its chime to the gym to keep it safe.'])},
  {map:'chancel',x:S.done.cantor?12:10,y:S.done.cantor?5:6,look:'cantor',talk:()=>S.done.cantor?say(['Cantor Lev: I tune wind chimes on the roof every morning.']):trainer('cantor','Cantor Lev: Listen for the low note.',[mon('Mosscub',37),mon('Zapmoth',38)])},
- {map:'chancel',x:7,y:2,look:'veyra',talk:()=>S.done.veyra?say([S.done.bell?'Veyra: My windows rattle when the bell rings. I missed that sound.':'Veyra: Hang the Moon Chime on the bell south of the gym.']):trainer('veyra','Veyra: The silence has roots in every island. Show me you can carry the chime.',[mon('Reedwing',38),mon('Shalehog',39),mon('Glowfly',40),mon('Cragmaw',41)])},
+ {map:'chancel',x:7,y:2,look:'veyra',talk:()=>S.done.veyra?say([BrokenLight.active()?'Veyra: Captain Sol is waiting at the pier south of the bell.':S.done.bell?'Veyra: My windows rattle when the bell rings. I missed that sound.':'Veyra: Hang the Moon Chime on the bell south of the gym.']):trainer('veyra','Veyra: The silence has roots in every island. Show me you can carry the chime.',[mon('Reedwing',38),mon('Shalehog',39),mon('Glowfly',40),mon('Cragmaw',41)])},
  {map:'tide',x:7,y:2,look:'maris',talk:()=>S.done.maris&&!canSail()?say(['Maris: Place the Tide Lens in the beacon on the south quay.']):S.done.maris?say(['Maris: Every evening I count the sails coming home. My daughter insists I count the gulls too.']):!S.done.shade?say(['Maris: The beacon needs warm amber. Find Jasper in Sunvault.']):trainer('maris','Maris: The sea took our light. Let’s call it back together!',[mon('Reedwing',22),mon('Dewfrog',23),mon('Ripplet',24)])},
  {map:'skipper',x:7,y:5,c:'#4cc9a0',talk:()=>S.done.harborGift?say(['Captain Sol: A gull stole my hat yesterday. This morning it brought me a sock.']):say([S.done.maris&&!canSail()?'Captain Sol: The beacon still needs its lens. Follow the central pier south.':canSail()?'Captain Sol: You brought the harbor lights back! Take these.':S.done.shade?'Captain Sol: The amber glows, but the beacon is still black. Maris keeps watch at the northeast gym.':'Captain Sol: The lamps are failing. Take these and speak with Guard Jasper in Sunvault.','You got 4 Orbs and 3 Potions.'],()=>{S.done.harborGift=1;S.orbs+=4;S.potions+=3})},
  {map:'archive',x:7,y:5,c:'#b36ae2',talk:()=>S.done.mira?say(['Archivist Mira: I found a pressed violet in a tide chart. It’s older than the pier.']):say([S.done.maris&&!canSail()?'Archivist Mira: The beacon still needs its lens. Follow the central pier south.':canSail()?'Archivist Mira: I can read the tide tables by beacon light again.':S.done.shade?'Archivist Mira: The amber is warm. Why is the beacon still dark?':'Archivist Mira: Our harbor lights are cut from Sunvault amber. Something is draining it.'],()=>{S.done.mira=1})},
@@ -2761,7 +3077,8 @@ function battle(team,id,pendingWild){
    if(id==='jasper')lines.push('Guard Jasper: There’s a Shade in the amber. Speak to me again when you’re ready to face it.');
    if(id==='maris'&&!S.done.harborLit)lines.push('Maris hands you the Tide Lens.','Maris: Follow the pier south and fit it into the beacon. The Silverwake can sail once the channel is lit.')
    if(id==='veyra'&&!S.done.bell)lines.push('Veyra gives you the Moon Chime.','Veyra: Hang it on the bell south of the gym. Let the islands hear it again.')
-   if(id==='shade'){restoreChime();lines.push('The Shade dissolves. The forest and cave glow again, but the harbor beacon stays dark.','Guard Jasper: The amber is warm again. Thank you, Keeper.')}
+   BrokenLight.win(id,lines);
+ if(id==='shade'){restoreChime();lines.push('The Shade dissolves. The forest and cave glow again, but the harbor beacon stays dark.','Guard Jasper: The amber is warm again. Thank you, Keeper.')}
   }
   if(lines.length)end(lines);else{fight=null;save()}
  };
@@ -3048,10 +3365,11 @@ function fieldAction(){
  if(walking){walking.interact=true;return}
  const [dx,dy]={n:[0,-1],s:[0,1],e:[1,0],w:[-1,0]}[S.face];
  const M=MAPS[S.map],x=S.x+dx,y=S.y+dy,t=M.m[y]?.[x];
+ if(BrokenLight.intercept(x,y,true))return;
  if(S.map==='haven'&&S.x===15&&((x===14&&(y===17||y===18))||(x===15&&y===19&&!S.done.maris)))return harborKeeper();
  if(t!=='X'&&edgeBlocked(M.m,S.x,S.y,dx,dy))return takeFind(S.x,S.y);
  if((S.map==='vesper'&&x===15&&y===14)||(S.map==='sunquay'&&x===14&&y===10)||
-    ((S.map==='sunquay'||S.map==='moonquay')&&y===13&&S.y===12))return harborStep(x,y,true);
+    ((S.map==='sunquay'||S.map==='moonquay'||S.map==='vesperquay')&&y===13&&S.y===12))return harborStep(x,y,true);
  if(S.map==='tide'&&x===7&&y===5&&lamps()!==7)return say([tideFailed()?'The lock has gone cold. Step outside to reset it.':'The bars hum. Three chains run to the floor.']);
  const npc=NPCS().find(n=>n.map===S.map&&n.x===x&&n.y===y);
  if(npc)return npc.talk();
@@ -3064,6 +3382,7 @@ function tryStep(dx,dy){
  S.face=dy<0?'n':dy>0?'s':dx<0?'w':'e';draw();
  const M=MAPS[S.map],x=S.x+dx,y=S.y+dy;
  if(!clipOrigin){
+ if(BrokenLight.intercept(x,y,false))return;
   if(S.map==='fen'&&x===29&&y===11){
    landAt('ascent',4,25,'e');supplyOrbs(false);return
   }
@@ -3086,7 +3405,8 @@ function tryStep(dx,dy){
   if(!to)return;
 
   if(!S.team.length)return say(['It’s unsafe out there without a partner. See Professor Wren.']);
-  S.map=to[0];if(S.map==='haven')S.done.harborReached=1;S.x=to[1];S.y=11;steps++;status();supplyOrbs(true);return draw();
+  S.map=to[0];if(S.map==='haven')S.done.harborReached=1;S.x=to[1];S.y=11;steps++;status();supplyOrbs(true);
+ BrokenLight.arrival();return draw();
  }
  const npc=NPCS().find(n=>n.map===S.map&&n.x===x&&n.y===y);
  if(npc)return;
@@ -3475,7 +3795,8 @@ const wardrobe={
  jasper:'8a533c 28223c 772c35 8f9eb9 helm armor spear',
  opal:'ffe0b4 bc5b86 56305b f3cc9d pony beret'
 };
-function person(tx,ty,id,face='s'){
+for(const [id] of BrokenLight.guard)wardrobe[id]='554052 191326 38172f 292038 hood robe cape veil';
+ function person(tx,ty,id,face='s'){
  const hero=id==='keeper', stride=hero&&voyage&&(voyage.elapsed<1190||voyage.elapsed>4400)?(Math.floor(voyage.elapsed/155)%2?1:-1):hero&&walking&&walking.p<.76?(steps%2?1:-1):0;
  const breath=hero&&!walking?breathPose():0;
  const angle=turn[hero&&!voyage?S.face:face]??0;
@@ -3586,6 +3907,11 @@ function castSprite(id,angle,stride,breath,girl=false){
  if(has('beret')){b(trim,-2,-13,0,11,4,9);b(brass,5,-12,8,2,2,1);taper(snow,6,-12,6,11,-17,4,2,1)}
  if(has('lamp')||has('helm')){b(trim,0,-11,0,10,6,9);b(trim,0,-9,2,11,1.5,10);b(edge,0,-12,9,3,3,2);b('#ffdf67',0,-12,10,2,2,2)}
  if(has('helm')){b('#af2f47',0,-16,-2,2,3,7);for(let s of sides)b(trim,s*7,-5,6,2,6,3)}
+ if(has('veil')){
+  b('#140f25',0,-4,9,8,6,2);
+  for(const side of sides)b('#ffcd82',side*3,-5,11,2,1,1);
+  b('#cc2545',0,0,8,9,2,3);b('#f7c275',0,3,9,2,2,1)
+ }
  if(has('hood')){b(trim,0,-9,-2,11,8.5,10);for(let s of sides)b(trim,s*8,-5,3,3.2,7,4);b(trim,0,-11,6,9,3,5)}
  if(has('crystal'))taper(mint,0,-11,10,0,-18,8,2.8,2);
  if(has('admiral')){b(coat,0,-12,2,12,5,9);for(let s of sides)taper(coat,s*7,-11,4,s*13,-16,3,4,3);b(brass,0,-12,10,2,3,1)}
@@ -4563,7 +4889,7 @@ function terrain(layer){
   }else if(t==='W'){
    R('#234b72',x,y,32,32);
    for(let k=0;k<16;k++)R(k%2?'#79e5cf30':'#182d6030',x+n(k),y+n(k+25),4+n(k+7)%7,1);
-   layer.motion.push(ripples(x,y,false,(!isles.includes(S.map)||S.map==='fen')&&n(7)<7));
+   layer.motion.push(ripples(x,y,false,(!isles.includes(S.map)||S.map==='fen')&&S.map!=='hollow'&&n(7)<7));
    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]])if(at(i+dx,j+dy)!=='W'&&(!MAPS[S.map].isle||!['strand','fen','spire','reach','vesper'].includes(S.map)||at(i+dx,j+dy)&&!'uvM'.includes(at(i+dx,j+dy)))){
     shoreline(x,y,dx,dy)
    }
@@ -5066,6 +5392,7 @@ function startAudio(){
  }catch(e){ac=null;muted=true}
 }
 function score(){
+ if(!fight&&S.map==='hollow')return ['cave',false];
  const m=MAPS[S.map],place=m.town||S.map;
  if(fight)return [fight.shade?'shade':'battle',false];
  if(m.kind==='chancel')return ['gym',cleansed()];
@@ -5231,11 +5558,11 @@ function devFights(){
 }
 function devStory(){
  const scene=(flags,map,x,y,action)=>()=>{
-  devReady();delete S.beacons;delete S.tideSteps;S.done=Object.fromEntries(flags.map(k=>[k,1]));devWarp(map,x,y);action?.()
+  devReady();delete S.beacons;delete S.tideSteps;S.done=Object.fromEntries(flags.map(k=>[k,1]));BrokenLight.sync();cameraCache.clear();devWarp(map,x,y);action?.()
  };
  const lit=['leader','end'];
  devMenu('Replace story progress',[
-  ['Family opening',()=>devMenu('Reset developer party and story?', [['Restart opening',()=>{clipOrigin=null;S=fresh();S.introPage=0;intro()}]],devStory)],
+  ['Family opening',()=>devMenu('Reset developer party and story?', [['Restart opening',()=>{clipOrigin=null;S=fresh();BrokenLight.sync();cameraCache.clear();S.introPage=0;intro()}]],devStory)],
   ['Pick a starter',()=>devMenu('Replace developer party and story?', [['Start selection',scene([],'lab',7,6,()=>{S.team=[];wren()})]],devStory)],
   ['Before the gym',scene([],'gym',7,3)],
   ['Return the shard',scene(['leader'],'lab',7,6,wren)],
@@ -5243,6 +5570,8 @@ function devStory(){
   ['Face the Shade',scene([...lit,'jasper'],'vault',24,10,jasper)],
   ['Light the quay',scene([...lit,'jasper','shade','maris'],'sunquay',15,10)],
   ['Board Silverwake',scene([...lit,'jasper','shade','maris','harborLit'],'sunquay',15,12)],
+  ['Ring the Moon Chime',scene([...lit,'jasper','shade','maris','harborLit','cantor','veyra'],'vesper',15,15)],
+  ['The Veiled Hall',scene([...lit,'jasper','shade','maris','harborLit','cantor','veyra','lightBroken','sawRuins'],'hollow',15,4)],
   ['World cleansed',scene([...lit,'jasper','shade','maris','harborLit','veyra','bell'],'vesper',15,12)]
  ],devHub)
 }
@@ -6375,7 +6704,8 @@ function cameraLayer(){
  try{
   for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){
    const t=rows[j][i],x=i*32,y=j*32;
-   if(t==='T'){pool(x+25,y+29,32,16,'#0b102c99');pool(x+17,y+30,14,6,'#070b22b0')}
+   if(S.map==='hollow')continue;
+ if(t==='T'){pool(x+25,y+29,32,16,'#0b102c99');pool(x+17,y+30,14,6,'#070b22b0')}
    if(t==='X')pool(x+19,y+31,25,10,'#11122c88');
    if(t==='L')pool(x+16,y+16,44,35,'#ffb85770');
    if(t==='G'&&!hiddenTerrain(S.map)&&rows[j-1]?.[i]!=='G')R('#99c97966',x,y,32,2);
@@ -6390,14 +6720,19 @@ function cameraLayer(){
    pool(tx*32+26,ty*32+29,82,21,'#100d2eae');
    pool(tx*32+16,ty*32+34,27,19,'#ffc15d7f');
   }
+ veilGround();lightPassages();
  }finally{g=screen}
  const props=layer.objects,cave=!!M.crystal,cliffs=cave||S.map==='ridge';
  // Keep the player visible along the three trainer crossings on row 11.
  const crossing=cave?(S.map==='vault'?2:28):null;
  for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){
   const x=i*32,y=j*32,t=rows[j][i],seed=i+j*30;
-  if(t==='L'){
-   cameraProp(props,x+16,y+26,-36,-63,72,75,()=>brassLamp(x+16,y+26));
+  if(S.map==='hollow'&&t==='X'){
+   if((i===10||i===20)&&j%4===1)cameraProp(props,x+16,y+28,-32,-96,64,108,()=>hallPillar(x+16,y+28));
+   continue
+  }
+ if(t==='L'){
+   cameraProp(props,x+16,y+26,-36,-71,72,83,()=>S.map==='hollow'?veilBanner(x+16,y+26):BrokenLight.ruins()?drawSprite(hallSprites.lamp,lampPalette,x+9,y+1):brassLamp(x+16,y+26));
   }else if(t==='f'){
    for(let u=0;u<3;u++)layer.blooms.push({x:x+6+u*9,y:y+18+u%2*6,color:u===1?'#fff6c8':'#fc8494'});
   }else if('1234'.includes(t)){
@@ -6454,7 +6789,8 @@ function cameraLayer(){
   if(town!==S.map)continue;
   cameraProp(props,tx*32,(ty+1)*32,-55,-135,142,147,()=>{
    const x=tx*32-32,y=ty*32-32;
-   cameraBakeRoof=true;try{house(home)}finally{cameraBakeRoof=false}
+   if(BrokenLight.ruins())return ruinHouse(x,y);
+ cameraBakeRoof=true;try{house(home)}finally{cameraBakeRoof=false}
    // Recessed eaves and warm glass over the original carved facades.
    for(let i=0;i<9;i++)R('#251431'+(100-i*10).toString(16).padStart(2,'0'),x+2,y+28+i,92,1);
    for(const dx of [19,77])pool(x+dx,y+44,24,22,'#ffbb535e');
@@ -6555,9 +6891,10 @@ function paintLoweredWorld(px,py,rows,paintOnly){
  const v=g.createRadialGradient(240,170,130,240,170,345);
  v.addColorStop(0,'#0d0a1d00');v.addColorStop(1,'#100c2b85');
  g.fillStyle=v;g.fillRect(0,0,480,352);
+ veilAir();
  for(const n of castList){
   const dx=S.x-n.x,dy=S.y-n.y;
-  const face=Math.abs(dx)+Math.abs(dy)<=2?(Math.abs(dx)>Math.abs(dy)?dx<0?'w':'e':dy<0?'n':'s'):n.map==='route'?'w':'s';
+  const face=Math.abs(dx)+Math.abs(dy)<=2?(Math.abs(dx)>Math.abs(dy)?dx<0?'w':'e':dy<0?'n':'s'):n.map==='hollow'?(n.x<15?'e':'w'):n.map==='route'?'w':'s';
   castAt(n.x,n.y-footLift,n.look||n.map,face);
  }
  g.restore();
@@ -7051,7 +7388,7 @@ function gymFront(){
   g.fillStyle='#ffe39f';g.beginPath();g.moveTo(272,54);g.lineTo(280,66);g.lineTo(272,78);g.lineTo(264,66);g.fill();g.restore();
 }
 function townBeacon(){
- const lit=!!S.done.end;
+ const lit=!!S.done.end&&!BrokenLight.ruins();
  g.save();g.translate(464,284);
  disc('#130e2880',4,0,20,6);
  for(let i=0;i<3;i++){
@@ -7073,6 +7410,7 @@ function townBeacon(){
  if(lit)pool(0,-41,44,44,'#ffb535c0');g.restore()
 }
 function paintMap(layer){
+ if(S.map==='hollow'&&cameraBake)return;
  if(MAPS[S.map].crystal)caveArt(MAPS[S.map],layer);else
  if(MAPS[S.map].town&&S.map!=='chancel'&&S.map!=='tide')roomArt(MAPS[S.map]);
  else terrain(layer);

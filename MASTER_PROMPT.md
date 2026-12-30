@@ -6,6 +6,16 @@ This is the design brief for continuing development. Read [the roadmap](ROADMAP.
 
 Cache audio buffers with their source data and disconnect playback nodes after use. Preserve encounter roll order, timed movement and save format.
 
+## Code cleanliness
+
+Apply these rules to every Glimmerwild change and coding response.
+
+1. **Use data tables.** Store entity stats, levels, cutscenes, dialogue and behaviors in compact arrays, objects or lookup tables. Avoid long conditional chains and repetitive switch statements.
+2. **Keep pixel art compact.** Encode sprites as string grids with short color palettes. Render them through one reusable `drawSprite()` helper. Avoid sequences of individual `fillRect()` calls for sprites.
+3. **Give each function one job.** Aim for fewer than 30 lines and keep functions under 40. Separate game state and logic updates from canvas rendering and audio triggers.
+4. **Remove dead code.** Reuse existing utilities. Remove unused variables, obsolete comments containing old code, redundant helpers and unnecessary abstractions.
+5. **Make targeted edits.** Preserve untouched code. When showing code changes, include only the changed functions or sections and explain exactly where they go. Rewrite the full source only when requested.
+
 ## World and story
 
 Start new games in Your House in Willowmere with Mum, Dad and Kit. Kit’s window lamp guided Dad home when the great lantern went dark. Preserve the family reunion after choosing a starter and the expanded town layout. Professor Wren offers one exclusive level-5 partner in her lab. Choose Embercub, Puddlet or Sproutling. Give the player five Orbs, three Potions, one Phoenix Stone and room for six creatures.
@@ -24,7 +34,11 @@ Reflect each victory in the lighting, music, dialogue and quest hints. Ordinary 
 
 Harbormaster Ivo explains the next objective on Action. Show a locked chain and red lanterns until Maris is defeated in Gym 2. Then lift the chain automatically and light the way to the beacon with teal lanterns. Leave the return route open. Let players board the Silverwake only after the beacon is lit. Show the Keeper boarding and riding on deck. Sail offscreen, cut to Saltveil Pier, then dock and disembark.
 
-Offer a return trip and a still boarding scene for reduced motion. Walk north to Saltveil Strand and east to Vesperfall. Defeat Cantor Lev and Leader Veyra, then hang the Moon Chime on the bell south of the gym to lift the islands’ darkness. Save lens placement, arrival and restoration.
+Offer a return trip and a still boarding scene for reduced motion. Walk north to Saltveil Strand and east to Vesperfall. Defeat Cantor Lev and Leader Veyra. Save lens placement, arrival, guard victories and restoration.
+
+After Gym 3, ring the Moon Chime in Vesperfall. The light breaks. Use the original dark lighting everywhere except ruined Willowmere. Preserve earlier victories, open gates and ferry access. Open Vesperfall Pier south of the bell at that moment and keep it open after restoration. Use the original Silverwake crossing to Dawnharbor. Walk home through Prism Cave and Amberbough. Keep the longer Saltveil route available.
+
+Open the hidden southern passage in ruined Willowmere. Place the healing spring one square up and right of the Veiled Hall entrance. Eight uniformed Veil guards alternate left and right. Require each victory before crossing its row. Give the Dawnstone after the eighth victory. Walk back and set it in Willowmere’s original lantern to restore the world. Seal the passage and move any hall recovery point to the lantern.
 
 **Mage Portal**
 
@@ -32,7 +46,7 @@ Place an animated violet portal in the left corner of every clinic. Face it and 
 
 **World map**
 
-Use 30 × 22 tiles for the 17 standard outdoor and cave maps, including the two docks. The 18th map, Sunset Ascent, uses a side view with 45 columns and 34 rows. Retain the 480 × 352 logical canvas. Use the lowered, scrolling perspective outdoors and preserve the wider field of view. Keep all building interiors including all three gyms and practice halls at 15 × 11. Connect Saltveil Strand, Lantern Fen, Sunset Ascent, Gloamspire, Blackglass Reach and Vesperfall in that order. Show buildings, trainer sprites and healing springs on future world maps without labeling individual landmarks.
+Use 30 × 22 tiles for the 18 standard outdoor and cave maps, including three docks. The Veiled Hall uses 30 × 40 tiles. Sunset Ascent uses a side view with 45 columns and 34 rows. Retain the 480 × 352 logical canvas. Use the lowered, scrolling perspective outdoors and preserve the wider field of view. Keep all building interiors including all three gyms and practice halls at 15 × 11. Connect Saltveil Strand, Lantern Fen, Sunset Ascent, Gloamspire, Blackglass Reach and Vesperfall in that order. Show buildings, trainer sprites and healing springs on future world maps without labeling individual landmarks.
 
 Use wooden bridges on Saltveil Strand and in Lantern Fen, basalt crossings in Blackglass Reach, and canals in Vesperfall. Restrict volcanoes, lava and the editor’s lava brush to Blackglass Reach. Block lava in normal play. A single required grass tile in Lantern Fen is enough. Keep other encounter patches optional except on Sunset Ascent.
 
@@ -62,12 +76,14 @@ Full walls block the entire tile. Keep the editor controls, tile dimensions, lay
 | Gloamspire | No gym. Clinic with shop, Clifftop Reading Room, Ria’s House and Fenwick’s House | None |
 | RT 9 · Blackglass Reach | Lv 34–36 · Diver Nere | Cragmaw, Cindernewt, Cliffhawk, Scorling, Sootram, Voltwig, Tidecoil, Vesperyn (conditional) |
 | Vesperfall | Third gym, clinic, Bell Foundry, Net Loft and Glass House | None |
+| Vesperfall Pier | Direct return to Dawnharbor | None |
+| The Veiled Hall | Eight required Veil battles and a spring | None |
 
 Keep towns, houses, docks and gyms free of wild encounters. Give each new route one or two original families. Include familiar creatures in later habitats when they fit. Maintain five to eight distinct wild families per wilderness area, counting conditional encounters when unlocked. Use fixed wild and trainer levels regardless of player level, story flags or revisits. Increase levels along the route. The Sunvault Shade uses levels 20, 21 and 22. Cap all teams at six. Players can use six at any level. Trainers and leaders normally use one to five. For six, every member must be at or below half the local midpoint, rounded down.
 
 Use local reference levels 4 in Willowmere, 7 in Cragford, 8 in the gym and 21 in Dawnharbor, 33 in Gloamspire and 39 in Vesperfall. Lev uses levels 37 and 38. Veyra uses levels 38, 39, 40 and 41. Validate the rule in the editor, on import and in battle. Enable encounters after starter selection. Keep safe paths through the forest and caves, a healing spring at Mirror Lake and two-way travel. When the last conscious creature faints, fade to black.
 
-In Amberbough Forest, Mirror Lake and Lantern Fen, heal and save on a completed step onto the spring. Leave movement active and confirm healing briefly. Do not trigger on an adjacent action or canceled step. While the screen is black, restore the entire party and return to the last clinic approach or spring tile used. Fade back in before accepting input. Use a brief blackout without fades for reduced motion. Never trigger this transition on a partial faint. Only using the healer sets this location. Visits, Potions and party recovery leave it unchanged. Fall back to Your House for new or older saves with no recorded healing spot.
+Keep Skater Iris at (15, 16) in Mirror Lake before and after her battle. Give cave passages a soft gold glow. In Amberbough Forest, Mirror Lake, Lantern Fen and the Veiled Hall, heal and save on a completed step onto the spring. Leave movement active and confirm healing briefly. Do not trigger on an adjacent action or canceled step. While the screen is black, restore the entire party and return to the last clinic approach or spring tile used. Fade back in before accepting input. Use a brief blackout without fades for reduced motion. Never trigger this transition on a partial faint. Only using the healer sets this location. Visits, Potions and party recovery leave it unchanged. Fall back to Your House for new or older saves with no recorded healing spot.
 
 Roll only on completed encounter tiles. Use 1/9 outdoors including Shale Ridge and Sunset Ascent, and 1/18 in Prism Cave. Skip the check 40% of the time on entry from safe terrain. If free water travel is added, use 1/45 there. Keep docks and boat transfers safe.
 

@@ -1,8 +1,8 @@
 # Roadmap and verification
 
-## Current audit · v1.12
+## Current audit · v1.13
 
-All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid and the new town before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
+All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid, Gloamspire, Iris’s new position, the Veiled Hall and conditional dock and town changes before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
 | Open item | Evidence in v98 | Completion check |
 | --- | --- | --- |
@@ -13,6 +13,8 @@ All five clinics support bulk purchases and share the Mage Portal and the same p
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
 
 ## Verification history
+
+- v1.13 ran simulated keyboard, touch and standard controller startup, new-game reset and save checks. Tested both ferry routes through the lantern ending, the eight guard rows including outer edges, all four springs, mid-quest reload, blackout recovery and Iris before and after defeat. Compared nine Silverwake animation frames. Combat progression tests used accelerated knockouts and skipped EXP timing. Full difficulty, physical controls and standalone editor parity remain unverified.
 
 - v1.12 tested all three springs for adjacent action, reversal, completed and repeat visits, fainted party members, reload and exact blackout return. Rechecked all five mandatory crossings, fresh launch and simulated controllers. Eight of nine scripted all-trainer campaign runs reached the final bell. One lost at Scout Pim. The external editor template still needs the walk-on behavior.
 

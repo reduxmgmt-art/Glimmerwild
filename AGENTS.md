@@ -2,6 +2,10 @@
 
 Start with the latest numbered entry in [CHANGELOG.md](CHANGELOG.md). Compare it with `buildVersion` in [index.html](index.html) and the current GitHub main branch. Read [ROADMAP.md](ROADMAP.md) and the relevant sections of [MASTER_PROMPT.md](MASTER_PROMPT.md), [DESIGN_RULES.md](DESIGN_RULES.md) and [ARCHITECTURE.md](ARCHITECTURE.md) before editing.
 
+## Coding instructions
+
+Apply the five [code cleanliness rules](MASTER_PROMPT.md#code-cleanliness) to every coding response and change. Use data tables and palette grids with `drawSprite()`. Keep functions focused and under 40 lines. Separate logic, drawing and sound. Remove dead code and show only the changed sections with placement instructions when sharing code.
+
 ## Decide what to change
 
 - The owner's latest request sets scope. The master prompt records the intended game. Verify shipped behavior in the playable source. Document discrepancies in the roadmap before treating a feature as delivered.

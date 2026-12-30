@@ -2,6 +2,14 @@
 
 These decisions explain the player experience. [MASTER_PROMPT.md](MASTER_PROMPT.md) contains the complete design targets. [ROADMAP.md](ROADMAP.md) separates open requirements from shipped behavior.
 
+## The Broken Light
+
+After Gym 3, ring the Moon Chime in Vesperfall. The light breaks. Use the original dark lighting everywhere except ruined Willowmere. Preserve earlier victories, open gates and ferry access. Open Vesperfall Pier south of the bell at that moment and keep it open after restoration. Use the original Silverwake crossing to Dawnharbor. Walk home through Prism Cave and Amberbough. Keep the longer Saltveil route available.
+
+Open the hidden southern passage in ruined Willowmere. Place the healing spring one square up and right of the Veiled Hall entrance. Eight uniformed Veil guards alternate left and right. Require each victory before crossing its row. Give the Dawnstone after the eighth victory. Walk back and set it in Willowmere’s original lantern to restore the world. Seal the passage and move any hall recovery point to the lantern.
+
+Keep the routes’ current levels and EXP rules. A Veil guard challenges the player automatically across the aisle. Other trainers retain their usual interaction.
+
 ## Wilderness
 
 Give each new route one or two new creature families and bring back familiar species where appropriate. Keep five to eight available wild families in each wilderness pool, including unlocked legendary creatures. Offer extra trainer battles beside paths. On narrow ledges, move defeated trainers clear of ladders, exits and treasure.

@@ -1,5 +1,9 @@
 # Releases
 
+## v1.13
+
+The Broken Light begins at the Vesperfall bell after Gym 3. Sail from the new pier to Dawnharbor, return to Willowmere and face eight Veil guards in the hidden hall. A walk-over spring sits northeast of the entrance. Place the Dawnstone in the original lantern to restore the world. Cave exits glow softly and Skater Iris stands one tile farther left in Mirror Lake. This release uses a fresh save slot.
+
 ## v1.12
 
 Walk onto a glowing cross in Amberbough Forest, Mirror Lake or Lantern Fen to heal your entire party and set your blackout return point. A short confirmation appears while you keep moving. Clinics still use the action button.

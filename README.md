@@ -35,6 +35,12 @@ Face a trainer and press Space, Cross or A to battle. On Sunset Ascent, defeat t
 
 In Lantern Fen, walk onto the glowing spring to heal. Walk onto the eastern boat to reach Route 8. Walk left and right along ledges, use up and down on ladders and face chests to open them with the action button. The summit cave leads to Gloamspire. Walk west out of town to return.
 
+## The Broken Light
+
+After Gym 3, ring the bell and head south to Vesperfall Pier. The Silverwake sails to Dawnharbor. Walk west through Prism Cave and south through Amberbough Forest. Follow the red crack in Willowmere. Step on the glowing cross just northeast of the hall entrance to heal. Defeat the eight guards and bring the Dawnstone home.
+
+For development, read [the instructions](AGENTS.md) and [code cleanliness rules](MASTER_PROMPT.md#code-cleanliness).
+
 ## Publishing
 
 Build 100 is v1.0. Increment the minor number from 0 through 99, then increment the major number and reset the minor to 0. The order includes v1.9, v1.10 and later v1.99, v2.0. Use the integer build ID (100 × major + minor) for storage and the dotted label for releases, links and checkpoint branches.

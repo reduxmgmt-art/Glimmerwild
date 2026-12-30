@@ -2,6 +2,12 @@
 
 The deployed game is a single [index.html](index.html). Open it directly or serve the repository root. The inline CSS, JavaScript, Canvas drawing code and Web Audio run without a build step. Search for the symbols below inside the file. Line numbers change often.
 
+## Chapter state and rendering
+
+Follow the [code cleanliness rules](MASTER_PROMPT.md#code-cleanliness). Use `drawSprite` with string rows and a palette for pixel sprites.
+
+`BrokenLight` holds the eight rosters and integrates them with `trailTrainers`. Its `sync` restores the correct Willowmere and Vesperfall grids on load, reset and mode changes. The quest uses `S.done.lightBroken`, individual trainer flags, `dawnstone` and finally `bell`. Only lantern restoration unlocks Vesperyn. `vesperquay` uses the existing return voyage. `hallFloor`, `veilGround` and `lightPassages` draw into the cached map.
+
 ## Title and startup
 
 `paintTitle` draws the opening landscape with its own seeded generator. `titleMenu` and `titlePage` reuse the campaign button panel, `fieldOptions` and `confirmNewGame`. At selection time, `confirmNewGame` checks the active storage key and skips the warning for an empty slot. The title keeps the campaign inert and suppresses lifecycle saves. `enterCampaign` locks repeated input, fades through dark, restores the panel to its dock and starts the saved scene or the opening dialogue. Normal rendering, controls and saving resume with play.
