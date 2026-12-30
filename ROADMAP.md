@@ -1,19 +1,19 @@
 # Roadmap and verification
 
-## Current audit · v1.14
+## Current audit · v1.15
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid, Gloamspire, Iris’s new position, the Veiled Hall and conditional dock and town changes before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
-| Open item | Evidence in v98 | Completion check |
+| Open item | Evidence | Completion check |
 | --- | --- | --- |
-| Team thumbnails and levels | `openTeam` builds numbered name rows and battle HP. | Render a front sprite and level for every occupied row. Verify empty, reordered, active and fainted slots. |
-| Field Guide | `pauseMenu` has no guide command. | Add 81 stable form numbers, six entries per page and hidden names and art until seen. Verify that escaping or reloading retains sightings without revealing future opponents. |
+| Field Guide | `pauseMenu` has no guide command. | Add 94 stable form numbers, six entries per page and hidden names and art until seen. Verify that escaping or reloading retains sightings without revealing future opponents. |
 | Temporary battle effects | The damage path in `battle` handles critical hits without the five temporary stat effects. | Test Burn, Shock, Soak, Snare and Fracture on both sides. Check chance, immunity to stacking, switch and faint cleanup, turn order, damage, AI and labels. |
-| Neutral attack balance | `EFF` lacks matching-element resistance. `rollDamage` currently ranges from 0.95 to just under 1.05. | Keep Pounce at 15. Test same-element matchups and dual types. Confirm whether the requested 10% variation means total spread or ±10% before changing the roll. |
+| Damage variance | `rollDamage` ranges from 0.95 to just under 1.05. | Confirm whether the requested 10% variation means total spread or ±10% before changing the roll. |
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
 
 ## Verification history
 
+- v1.15 verified tier totals, growth through level 100, move schedules, habitats and matching-type resistance with `node tests/roster.cjs`. Rendered all 94 portrait crops. Simulated Team reordering, empty slots, battle controls, saves and controller startup. Physical devices and browser layout remain unverified. The separate editor still needs the five changed encounter pools.
 - v1.14 compared 19 map layers against v1.13. The 14 maps with ground flowers went from 1,119 to 1,007 blooms in total. Each removed the nearest whole number to 10%. Verified tile grids, prop counts and surviving flower positions and colors. Compared Willowmere renders and simulated startup, new game, previous slot preservation and resume with keyboard, touch and both controller layouts.
 
 - v1.13 ran simulated keyboard, touch and standard controller startup, new-game reset and save checks. Tested both ferry routes through the lantern ending, the eight guard rows including outer edges, all four springs, mid-quest reload, blackout recovery and Iris before and after defeat. Compared nine Silverwake animation frames. Combat progression tests used accelerated knockouts and skipped EXP timing. Full difficulty, physical controls and standalone editor parity remain unverified.

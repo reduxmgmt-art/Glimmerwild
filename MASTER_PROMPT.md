@@ -58,15 +58,15 @@ Full walls block the entire tile. Keep the editor controls, tile dimensions, lay
 
 | Area | Theme / purpose | Exact wild encounter pool |
 |---|---|---|
-| RT 3 · Stillwater Meadow | Pond and meadow, wild levels 2–3 | Dewfrog, Ripplet, Reedwing, Lilypup, Glowfly |
+| RT 3 · Stillwater Meadow | Pond and meadow, wild levels 2–3 | Dewfrog, Ripplet, Reedwing, Lilypup, Glowfly, Hushop |
 | Willowmere | Family home, lantern, Professor Wren and nurse | None |
 | RT 1 · Mosspath | Deep forest, wild levels 4–5, Scout Pim | Burrmole, Mosscub, Capling, Zapmoth, Gustling, Mossnut |
 | Cragford | Highland town, nurse, Old Tobin and gym entrance | None |
-| RT 2 · Shale Ridge | Rocky highlands, wild levels 6–8 | Pebblit, Shalehog, Cindernewt, Oredillo, Cliffhawk, Wickbat |
+| RT 2 · Shale Ridge | Rocky highlands, wild levels 6–8 | Pebblit, Shalehog, Cindernewt, Oredillo, Cliffhawk, Wickbat, Brocket |
 | RT 4 · Amberbough Forest | Autumn canopy, levels 9–11, eastern healing spring | Mosscub, Capling, Lilypup, Reedwing, Burrmole, Mossnut, Wispowl |
 | RT 5 · Prism Cave · Mouth | Jade crystals, levels 12–14 | Pebblit, Shalehog, Oredillo, Glowfly, Cindernewt, Wickbat, Rivetick |
-| RT 5 · Prism Cave · Mirror Lake | Blue crystals and healing spring, levels 15–17 | Ripplet, Dewfrog, Reedwing, Glowfly, Oredillo, Brinell, Quillfin |
-| RT 5 · Prism Cave · Sunvault | Amber crystals, levels 18–20 | Cragmaw, Cindernewt, Cliffhawk, Shalehog, Pebblit, Sootram |
+| RT 5 · Prism Cave · Mirror Lake | Blue crystals and healing spring, levels 15–17 | Ripplet, Dewfrog, Reedwing, Glowfly, Oredillo, Brinell, Quillfin, Bellkit |
+| RT 5 · Prism Cave · Sunvault | Amber crystals, levels 18–20 | Cragmaw, Cindernewt, Cliffhawk, Shalehog, Pebblit, Sootram, Crownlet |
 | Dawnharbor | Harbor town with six interiors including Dawnharbor Gym | None |
 | Dawnharbor Quay | Beacon and Silverwake boarding | None |
 | Saltveil Pier | Return crossing and northern exit | None |
@@ -74,7 +74,7 @@ Full walls block the entire tile. Keep the editor controls, tile dimensions, lay
 | RT 7 · Lantern Fen | Lv 28–30 · Healing spring and Lantern Tender Ori | Mosscub, Zapmoth, Capling, Glowfly, Burrmole, Wispowl, Fenfawn, Dewfrog |
 | RT 8 · Sunset Ascent | Lv 31–33 · Climber Sil | Cliffhawk, Pebblit, Oredillo, Gustling, Shalehog, Rivetick, Voltwig, Kiteray |
 | Gloamspire | No gym. Clinic with shop, Clifftop Reading Room, Ria’s House and Fenwick’s House | None |
-| RT 9 · Blackglass Reach | Lv 34–36 · Diver Nere | Cragmaw, Cindernewt, Cliffhawk, Scorling, Sootram, Voltwig, Tidecoil, Vesperyn (conditional) |
+| RT 9 · Blackglass Reach | Lv 34–36 · Diver Nere | Cragmaw, Cindernewt, Cliffhawk, Scorling, Sootram, Voltwig, Quillcub, Vesperyn (conditional) |
 | Vesperfall | Third gym, clinic, Bell Foundry, Net Loft and Glass House | None |
 | Vesperfall Pier | Direct return to Dawnharbor | None |
 | The Veiled Hall | Eight required Veil battles and a spring | None |
@@ -147,21 +147,23 @@ Choose Classic Fade, Lantern Iris or Diamond Fade independently at each battle o
 
 Use Lantern Gate for both opening creatures, wild encounters, trainer and boss teams, voluntary switches and replacements after a knockout. Show both types on separate rings for dual types. Allow 800 ms for a standard arrival and 1150 ms for Legendary creatures with a gold halo. Run simultaneous entrances together. Respect reduced motion and preserve turn costs.
 
-Preserve all 33 families, their roles, evolution levels, type pairings and individual move schedules. Give each creature HP, Attack, Defense, Special Attack, Special Defense and Speed. Pair physical moves with Attack and Defense, special moves with Special Attack and Special Defense. Multiply both defensive type matchups. At level 100, include HP in the six-stat total before IV and EV bonuses. Use 739 for Common, 795 for Uncommon, 832 for Rare, 850 for Starter, 924 for Pseudo-legendary and 998 for Legendary.
+Only when adding creatures, review the entire roster against the existing tier budgets, rarity weights, level curves and 5–8 species per wilderness area. Adjust stats and nonlegendary habitats as needed during development. Preserve Vesperyn in Blackglass Reach with its Dawnstone restoration requirement and one-capture limit. Keep the resulting tables fixed during play and unrelated updates. Run `node tests/roster.cjs` before release.
+
+Preserve all 38 families, their roles, evolution levels, type pairings and individual move schedules. Give each creature HP, Attack, Defense, Special Attack, Special Defense and Speed. Pair physical moves with Attack and Defense, special moves with Special Attack and Special Defense. Multiply both defensive type matchups. At level 100, include HP in the six-stat total before IV and EV bonuses. Use 739 for Common, 795 for Uncommon, 832 for Rare, 850 for Starter, 924 for Pseudo-legendary and 998 for Legendary.
 
 Keep the v78 distribution across six stats and preserve family specialties. Increase all six base stats every level through level 30, then at least five every level through 100. Stagger slower gains so no stat falls. Preserve the health fraction and fainted state when migrating older saves. Keep damage in proportion to the lower HP curve. Show the tier on Team → About and keep the budget hidden during play.
 
 Saltip evolves at level 28, Fenfawn at 31, Kiteray at 34 and Scorling at 37. Each can be caught on its home island route before evolution.
 
-Preserve the new Mossnut, Wickbat, Rivetick, Brinell, Quillfin, Sootram, Wispowl, Voltwig, Tidecoil and Vesperyn families. Weight wild encounters by tier. Vesperyn appears in Blackglass Reach after the Moon Chime restores the bell and can be kept once per save. Assign six fixed IVs from 0–31 and six zero EVs. Add floor((IV + floor(EV / 4)) × level / 100) to each stat. Show only the six final stats in Team → Stats, with current/max HP.
+Preserve the new Mossnut, Wickbat, Rivetick, Brinell, Quillfin, Sootram, Wispowl, Voltwig, Tidecoil and Vesperyn families. Weight wild encounters by tier. Vesperyn appears in Blackglass Reach after the Dawnstone restores Willowmere’s lantern and can be kept once per save. Assign six fixed IVs from 0–31 and six zero EVs. Add floor((IV + floor(EV / 4)) × level / 100) to each stat. Show only the six final stats in Team → Stats, with current/max HP.
 
-Keep IVs, EVs, bonus breakdowns and training details hidden throughout the game. Retain training through evolution, switching and saves. Give old parties stable IVs and zero EVs while preserving their health fraction and fainted states. Show a small front-facing pixel sprite, name and current level in every occupied Team slot during exploration, reordering and battle. Preserve battle HP, Send out and fainted status.
+Keep IVs, EVs, bonus breakdowns and training details hidden throughout the game. Retain training through evolution, switching and saves. Give old parties stable IVs and zero EVs while preserving their health fraction and fainted states. Show the current form’s face, name and level in every occupied Team row without slot numbers. Keep empty rows free of portraits and levels. Retain reordering, battle HP, Active, Fainted and Send out.
 
-Leave empty slots free of sprites and levels. Enter → Field Guide shows the regional index with 81 numbered forms from 33 families. Keep families together in evolution order. Start with the Grass, Fire and Water starter lines, follow route order, and retain Voltwig, Tidecoil and #073 Vesperyn in their original positions. Append Saltip and Breakclaw at #074–075, Fenfawn and Lumenhart at #076–077, Kiteray and Galefin at #078–079, and Scorling and Kilnsting at #080–081. Preserve assigned numbers on later additions. Show six entries per page with a seen counter.
+Enter → Field Guide shows the regional index with 94 numbered forms from 38 families. Keep families together in evolution order. Start with the Grass, Fire and Water starter lines, follow route order, and retain Voltwig, Tidecoil and #073 Vesperyn in their original positions. Append Saltip and Breakclaw at #074–075, Fenfawn and Lumenhart at #076–077, Kiteray and Galefin at #078–079, and Scorling and Kilnsting at #080–081. Reserve #082–084 for Hushop → Velhare (12) → Jackalune (29), #085–087 for Brocket → Brockler (15) → Bastibrock (32), #088–090 for Bellkit → Carachime (19) → Cantalyx (35), #091–092 for Crownlet → Hartwarden (49) and #093–094 for Quillcub → Gryphalon (52). Preserve assigned numbers on later additions. Show six entries per page with a seen counter.
 
 Hide both name and sprite behind ??? until that specific form appears. Show seen sprites, names and types on inspection. Record starter previews, party members, evolutions, captures and individual opponents when they appear. Never reveal an entire trainer roster beforehand. Retain sightings through escape, defeat and mid-battle reload without committing partial battle progress. For older saves recover current party forms only.
 
-Start with a signature attack and Pounce. Keep Pounce at power 15 and make neutral attacks viable against matching elements. See the roadmap for pending damage tuning. Learn 16 moves per family over time, with four active slots. Fill empty slots automatically. Confirm any permanent replacement or refusal and preserve the choice across evolution and reload. Cap level at 100. On each knockout, give the active victor 1 EV for a base opponent, 2 for a first evolution or 3 for a second evolution, even at level 100. Cap each stat at 252 and each creature at 510.
+Start with a signature attack and Pounce. Apply 0.6× damage when the attack type matches a defensive type, including Normal. Multiply both matches for dual types. Pounce stays at power 15 and deals 1× against elemental types. Learn 16 moves per family over time, with four active slots. Fill empty slots automatically. Confirm any permanent replacement or refusal and preserve the choice across evolution and reload. Cap level at 100. On each knockout, give the active victor 1 EV for a base opponent, 2 for a first evolution or 3 for a second evolution, even at level 100. Cap each stat at 252 and each creature at 510.
 
 Use the defeated family’s stat from trainingPools. Apply gains immediately without a training notification. Keep captured IVs. Capturing or fleeing gives no EVs. For each knockout, split a single EXP pool of 5 × defeated level evenly among eligible creatures sent out against that opponent. A lone eligible participant gets the entire pool. Teammates that never faced that opponent earn zero. Give leftover points one at a time to the eligible finisher first, then in order of first entry.
 

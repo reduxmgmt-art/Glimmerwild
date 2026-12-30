@@ -14,6 +14,10 @@ Apply the five [code cleanliness rules](MASTER_PROMPT.md#code-cleanliness) to ev
 - When asked for a test first, use a separate preview with isolated saves. Leave the live game untouched until the owner requests integration.
 - Keep access limited to the owner and authorized tools operating on their behalf. Do not invite contributors, grant write access, publish credentials or include private workspace links.
 
+## Roster changes
+
+Only when adding creatures, review the entire roster against the existing tier budgets, rarity weights, level curves and 5–8 species per wilderness area. Adjust stats and nonlegendary habitats as needed during development. Preserve Vesperyn in Blackglass Reach with its Dawnstone restoration requirement and one-capture limit. Keep the resulting tables fixed during play and unrelated updates. Run `node tests/roster.cjs` before release.
+
 ## Release numbering
 
 Build 100 is v1.0. Increment the minor number from 0 through 99, then increment the major number and reset the minor to 0. The order includes v1.9, v1.10 and later v1.99, v2.0. Use the integer build ID (100 × major + minor) for storage and the dotted label for releases, links and checkpoint branches.

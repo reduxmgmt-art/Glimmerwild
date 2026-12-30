@@ -148,7 +148,12 @@ html.expanded{overflow:hidden;background:#141221}
 .party-dots .fainted{background:#795369;border-color:#b68995}
 .party-dots .fainted::after{content:'';position:absolute;top:45%;left:-10%;width:120%;height:1px;background:#ffbec5;transform:rotate(-45deg)}
 @media(max-height:540px),(max-width:410px){.hud .party-dots{margin:3px 0 0;gap:4px}}
-#panel .party-name{text-align:left;white-space:pre}
+#panel .party-name{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 7px;line-height:1.2}
+#panel .party-name canvas{flex:none;width:42px;height:42px;border:1px solid #9a7547;border-radius:50%;background:radial-gradient(#635066,#201930);box-shadow:none;image-rendering:pixelated}
+#panel .party-name small{display:block;font-size:.84em;font-weight:600}
+#panel button.party-name.key-choice::before{display:none}
+#panel .party-name>*{pointer-events:none}
+@media(max-width:400px){#panel .party-name{gap:5px;font-size:13px;padding:3px}#panel .party-name canvas{width:34px;height:34px}}
 #panel .party-name.in-battle{white-space:pre-line;line-height:1.25}
 #panel .party-action{flex:0 0 32%;padding:5px 3px}
 #panel .party-name[draggable=true]{cursor:grab}
@@ -905,10 +910,59 @@ Zapmoth:['zap',18,'#ffd93d','Spark',1],Dewfrog:['water',19,'#2bb3a3','Bubble bur
 Ripplet:['water',18,'#8ecdf7','Ripple',4],Reedwing:['wind',17,'#d9c58b','Wing gust',2],Lilypup:['leaf',20,'#f4a6c8','Petal toss',5],Glowfly:['zap',17,'#e9ff70','Glow zap',3],
 Mosscub:['leaf',23,'#4f7d3a','Moss swipe',3],Capling:['leaf',21,'#d1495b','Spore puff',2],
 Shalehog:['rock',24,'#66717e','Shale spikes',2],Cindernewt:['fire',19,'#c8452c','Cinder spit',4],Oredillo:['rock',23,'#c9873a','Ore roll',3],Cliffhawk:['wind',20,'#8b6f9e','Dive gust',1],Gustling:['wind',18,'#c9d6ff','Gale'],Pebblit:['rock',22,'#a89078','Rock toss'],Cragmaw:['rock',30,'#7d6b8f','Boulder bite']};
-const EFF={fire:{leaf:1.6,water:.6,rock:.6},water:{fire:1.6,rock:1.6,leaf:.6},leaf:{water:1.6,rock:1.6,fire:.6},zap:{water:1.6,wind:1.6,rock:.6},rock:{fire:1.6,wind:1.6},wind:{leaf:1.6,rock:.6}};
+const EFF={fire:{leaf:1.6,water:.6,rock:.6},water:{fire:1.6,rock:1.6,leaf:.6},leaf:{water:1.6,rock:1.6,fire:.6},zap:{water:1.6,wind:1.6,rock:.6},rock:{fire:1.6,wind:1.6},wind:{leaf:1.6,rock:.6},normal:{}};
+for(const [type,matchups] of Object.entries(EFF))matchups[type]=.6;
 const families={
  "Saltip":[[[28,"Breakclaw"]],62,"Breaker vise"],"Fenfawn":[[[31,"Lumenhart"]],61,"Solstice grove"],"Kiteray":[[[34,"Galefin"]],63,"Cyclone sail"],"Scorling":[[[37,"Kilnsting"]],64,"Caldera sting"],
  "Mossnut":[[[15,"Snagroot"]],63,"Oldwood snare"],"Wickbat":[[[17,"Belflare"]],64,"Belfry blaze"],"Rivetick":[[[23,"Coilclaw"]],65,"Foundry arc"],"Brinell":[[[22,"Tolltide"]],66,"Ringing flood"],"Quillfin":[[[29,"Saberay"]],67,"Razor tide"],"Sootram":[[[30,"Kilnhorn"]],63,"Kiln breaker"],"Wispowl":[[[31,"Veilarch"]],64,"Midnight choir"],"Voltwig":[[[35,"Voltwyrm"],[55,"Thundrake"]],65,"Sky rupture"],"Tidecoil":[[[36,"Deepcrest"],[56,"Abyssalyn"]],66,"Deepwater tomb"],"Vesperyn":[[],67,"Vesper hymn"],"Embercub": [[[14, "Flarelynx"], [32, "Solmane"]], 62, "Sunheart"], "Puddlet": [[[16, "Brookfin"], [34, "Tiderune"]], 64, "Ocean choir"], "Sproutling": [[[15, "Budhart"], [33, "Canopine"]], 63, "Crown canopy"], "Zapmoth": [[[18, "Voltsilk"], [32, "Stormveil"]], 60, "Thunder loom"], "Dewfrog": [[[12, "Mistoad"], [30, "Bogbaron"]], 58, "Monsoon call"], "Burrmole": [[[16, "Thornborer"], [34, "Rootquake"]], 65, "Fault garden"], "Ripplet": [[[17, "Rillfin"]], 56, "Spiral sea"], "Reedwing": [[[14, "Marshglide"], [31, "Windheron"]], 61, "Delta squall"], "Lilypup": [[[15, "Bloomhound"], [33, "Lotushowl"]], 60, "Lotus tide"], "Glowfly": [[[13, "Gleamwing"]], 55, "Midnight beacon"], "Mosscub": [[[17, "Fernbear"], [35, "Groveclaw"]], 66, "Ancient timber"], "Capling": [[[14, "Sporecap"], [30, "Mycelord"]], 59, "Spore eclipse"], "Shalehog": [[[18, "Slateboar"], [36, "Cragbristle"]], 67, "Shale breaker"], "Cindernewt": [[[16, "Coalcrest"], [34, "Pyroskink"]], 64, "Furnace jet"], "Oredillo": [[[20, "Alloyroll"]], 58, "Meteor wheel"], "Cliffhawk": [[[19, "Peakraptor"]], 62, "Summit dive"], "Gustling": [[[12, "Whirlwisp"], [28, "Tempestrel"]], 57, "Wind vortex"], "Pebblit": [[[15, "Cobblor"], [32, "Monolith"]], 60, "Continental rift"], "Cragmaw": [[[20, "Ravageode"]], 68, "Caldera jaws"]}, pools={"fire": "Coal kick|Ash plume|Flame rush|Furnace breath|Blaze fang|Heat mirage|Bonfire stomp|Inferno arc|Scorch charge|Starfire|Pyre crash", "water": "Fin slap|Mist jet|River rush|Bubble cannon|Rapids slam|Rain lance|Breaker kick|Whirlpool|Torrent crash|Deep current|Tsunami roll", "leaf": "Vine jab|Seed spray|Briar charge|Petal gale|Thorn bite|Pollen burst|Bark bash|Verdant ray|Root crusher|Wild bloom|Bramble quake", "zap": "Static jab|Arc flash|Spark rush|Volt beam|Shock bite|Plasma pulse|Thunder kick|Chain arc|Bolt crash|Sky discharge|Storm pounce", "rock": "Gravel jab|Dust blast|Rubble roll|Crystal ray|Flint bite|Geode pulse|Basalt bash|Sand spiral|Quarry crash|Diamond flare|Tectonic slam", "wind": "Wing slap|Air jet|Gust rush|Sky lance|Slicing wing|Crosswind|Gale kick|Twister|Typhoon dive|Jet stream|Hurricane crash", "normal": "Quick jab|Echo call|Body rush|Sonic cry|Wild bite|Resonance|Heavy stomp|Shock wave|Power slam|Battle roar|Wild charge"};
+// Each family uses one record for progression, battle data and the rotating model.
+const normals={
+ Hushop:{
+  tier:'Common',role:'Quick striker',ev:5,stats:[177,119,94,94,102,153],base:[14,9,8,10,17],hp:75,
+  forms:[[12,'Velhare'],[29,'Jackalune']],rates:[255,120,45],finish:[54,'Moonbound kick'],
+  levels:[1,1,6,10,13,16,20,23,27,31,35,39,44,49,52],
+  moves:[['Heel tap','Physical',17,'Snaps a heel forward.'],['Dust dash','Physical',22,'Skims the ground and clips the foe.'],['Drum roll','Special',26,'Beats a ringing rhythm with both feet.']],
+  lore:'One ear listens for danger. The other follows the bells of Willowmere.',
+  colors:'edc39a 633d50 ed7768 73ffdb',coats:['d89570','ebe1c0'],shape:[[73,103,139],0,-4,9,13]
+ },
+ Brocket:{
+  tier:'Uncommon',role:'Burrow defender',ev:2,stats:[205,141,159,86,113,91],base:[16,18,8,11,9],hp:84,
+  forms:[[15,'Brockler'],[32,'Bastibrock']],rates:[190,90,45],finish:[56,'Rampart rush'],
+  levels:[1,1,7,11,14,18,21,25,29,33,37,41,46,50,53],
+  moves:[['Paw shove','Physical',18,'Plants its feet and shoves with both paws.'],['Claw rake','Physical',23,'Swipes with broad digging claws.'],['Den rumble','Special',27,'Sends a low rumble through the ground.']],
+  lore:'This striped digger piles flat stones outside its den in order of size.',
+  colors:'908392 30263d f3ca81 92f4fa',coats:['796072','59495d'],shape:[[84,117,156],0,1,13,15]
+ },
+ Bellkit:{
+  tier:'Rare',role:'Echo caster',ev:3,stats:[190,104,103,161,135,139],base:[10,11,18,15,15],hp:79,
+  forms:[[19,'Carachime'],[35,'Cantalyx']],rates:[85,40,20],finish:[58,'Cathedral peal'],
+  levels:[1,1,8,12,16,19,23,27,30,34,38,42,47,51,55],
+  moves:[['Tuning cry','Special',18,'Finds a note that makes stone hum.'],['Velvet swipe','Physical',23,'Strikes silently with a padded paw.'],['Echo trill','Special',27,'Layers its call over the echo.']],
+  lore:'Its little brass bells sound a moment before it moves. A return call means a tunnel is safe.',
+  colors:'a799ce 31294a ffc75d 91ffde',coats:['8660ad','453775'],shape:[[82,111,146],0,-6,11,13]
+ },
+ Crownlet:{
+  tier:'Pseudo-legendary',role:'Antler guardian',ev:4,stats:[228,146,154,121,168,107],base:[14,15,12,18,10],hp:94,
+  forms:[[49,'Hartwarden']],rates:[35,12],finish:[59,'Sovereign charge'],
+  levels:[1,1,8,12,16,20,24,28,32,36,40,44,48,52,56],
+  moves:[['Brow bash','Physical',18,'Bumps the foe with its budding crown.'],['Hollow call','Special',23,'A low call rebounds off the walls.'],['Vault kick','Physical',27,'Wheels around and kicks with both hooves.']],
+  lore:'It leads lost miners to daylight. Its antlers grow a new fork for each rescue.',
+  colors:'c39768 432f46 ffd072 78fff1',coats:['426168'],shape:[[96,173],0,-10,12,13]
+ },
+ Quillcub:{
+  tier:'Pseudo-legendary',role:'Crested striker',ev:1,stats:[212,168,119,152,122,151],base:[17,11,15,11,14],hp:87,
+  forms:[[52,'Gryphalon']],rates:[35,12],finish:[60,'Regal descent'],
+  levels:[1,1,7,12,16,20,24,28,32,36,40,44,48,53,57],
+  moves:[['Quill jab','Physical',19,'Jabs with a stiff collar feather.'],['Pride call','Special',23,'Lets out a piercing challenge.'],['Talon sweep','Physical',28,'Sweeps both foreclaws across the foe.']],
+  lore:'It collects the quills of its elders. The first gold feather marks the day it can guard a pass alone.',
+  colors:'d69d72 483150 e85c51 ffd878',coats:['cf6946'],shape:[[105,172],0,-6,11,14]
+ }
+};
+for(const [s,f] of Object.entries(normals)){
+ const [start]=f.moves;
+ SP[s]=['normal',f.hp>=85?22:19,'#'+f.colors.slice(0,6),start[0],2];
+ families[s]=[f.forms,...f.finish];
+}
 function stage(c){
  const levels=families[c.s][0];let n=0;
  for(let i=0;i<levels.length;i++)if(levels[i][0]<=c.lv)n++;
@@ -1235,7 +1289,7 @@ function lightPassages(){
 
  const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=114,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=115,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1281,6 +1335,15 @@ const trainingPools=[
  ["Fenfawn","Brinell","Wispowl",'Puddlet','Capling','Lilypup'],
  ["Kiteray","Wickbat",'Zapmoth','Gustling','Ripplet','Reedwing']
 ];
+for(const [s,f] of Object.entries(normals)){
+ const [opening,...early]=f.moves;
+ const attacks=early.map(([name,category,power,text])=>[name,'normal',category,power,text]);
+ PROFILES[s]=[f.role,f.base,opening[1],opening[2],...attacks];
+ rarity[s]=f.tier;
+ finalStats[s]=f.stats;
+ hpWeights[s]=f.hp;
+ trainingPools[f.ev].push(s)
+}
 const evTotal=c=>c.evs.reduce((a,b)=>a+b,0);
 const potential=(c,i)=>Math.floor(((c.ivs?.[i]??0)+Math.floor((c.evs?.[i]??0)/4))*Math.min(c.lv,100)/100);
 function initTraits(c,slot){
@@ -1714,6 +1777,11 @@ const previousSchedule={
 const schedules={
  "Saltip":[1,1,7,11,15,19,22,26,30,33,37,42,46,51,56],"Fenfawn":[1,1,6,10,14,17,21,25,29,32,36,41,45,50,55],"Kiteray":[1,1,8,12,16,20,23,27,30,33,38,42,47,52,57],"Scorling":[1,1,7,11,15,18,22,26,31,35,39,43,48,53,58],
  "Mossnut":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Wickbat":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Rivetick":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Brinell":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Quillfin":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Sootram":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Wispowl":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Voltwig":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Tidecoil":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Vesperyn":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Embercub": [1, 1, 7, 12, 18, 21, 24, 28, 33, 38, 41, 47, 51, 54, 59], "Puddlet": [1, 1, 8, 13, 17, 23, 27, 30, 33, 37, 41, 45, 49, 54, 59], "Sproutling": [1, 1, 9, 14, 20, 24, 27, 30, 34, 38, 42, 45, 50, 53, 58], "Zapmoth": [1, 1, 7, 12, 20, 23, 28, 32, 36, 39, 43, 46, 49, 52, 55], "Dewfrog": [1, 1, 9, 13, 17, 22, 26, 29, 32, 36, 40, 43, 48, 51, 54], "Burrmole": [1, 1, 7, 13, 18, 21, 25, 29, 34, 38, 42, 46, 49, 55, 60], "Ripplet": [1, 1, 8, 14, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50], "Reedwing": [1, 1, 7, 12, 17, 22, 25, 29, 32, 36, 39, 44, 48, 51, 55], "Lilypup": [1, 1, 9, 13, 20, 25, 29, 34, 37, 40, 43, 47, 50, 54, 57], "Glowfly": [1, 1, 7, 14, 20, 23, 26, 29, 32, 35, 38, 42, 45, 48, 51], "Mosscub": [1, 1, 9, 13, 20, 24, 28, 33, 38, 41, 44, 48, 53, 56, 60], "Capling": [1, 1, 8, 14, 19, 23, 26, 31, 35, 38, 41, 44, 48, 52, 55], "Shalehog": [1, 1, 8, 12, 18, 24, 27, 32, 37, 43, 47, 52, 56, 59, 63], "Cindernewt": [1, 1, 7, 13, 18, 24, 28, 32, 37, 40, 44, 48, 51, 56, 60], "Oredillo": [1, 1, 7, 13, 18, 22, 25, 28, 32, 36, 39, 45, 48, 51, 54], "Cliffhawk": [1, 1, 7, 12, 20, 23, 27, 30, 36, 40, 43, 46, 50, 56, 59], "Gustling": [1, 1, 7, 13, 20, 23, 26, 29, 32, 35, 38, 41, 44, 48, 53], "Pebblit": [1, 1, 8, 12, 17, 21, 24, 27, 30, 33, 36, 39, 41, 44, 47], "Cragmaw": [1, 1, 9, 13, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 49]};
+for(const [s,f] of Object.entries(normals)){
+ ABOUT[s]=f.lore;
+ MOVES[s]=f.moves[0][3];
+ schedules[s]=previousSchedule[s]=f.levels
+}
 const accuracyFor=power=>power>=70?75:power>=61?85:power>=58?90:power>=55?95:100;
 const connects=(m,roll)=>roll*100<m.accuracy;
 const learnset=s=>{
@@ -1998,19 +2066,35 @@ function paintMagePortal(){
  g.restore()
 }
 let cancelSwap=null;
+function teamPortrait(c){
+ const face=document.createElement('canvas'),sprite=model(c,0,true);
+ face.width=face.height=64;
+ face.setAttribute('aria-hidden','true');
+ face.getContext('2d').drawImage(sprite,sprite.width/2-40,sprite.eyeLine-46,80,80,0,0,64,64);
+ return face
+}
+function teamLabel(button,c){
+ if(!c){button.setAttribute('aria-label','Empty team slot');return}
+ const name=document.createElement('span'),details=document.createElement('small');
+ name.textContent=display(c);
+ details.textContent='Lv '+c.lv+(fight?' · '+c.hp+'/'+maxHp(c)+' HP':'');
+ name.append(details);
+ button.textContent='';
+ button.append(teamPortrait(c),name)
+}
+function swapTeam(slots,i,j,back){
+ if(fight||!slots[i]||i===j)return openTeam(back);
+ [slots[i],slots[j]]=[slots[j],slots[i]];
+ applySlots(slots);openTeam(back);
+ markOption(menuButtons().filter(b=>b.classList.contains('party-name'))[S.team.indexOf(slots[j])],keyboardMode)
+}
 function openTeam(back,from=-1){
  const slots=partySlots(),rows=[],nameIndex=[],handles=[];
  const armed=from>=0&&!!slots[from]&&!fight;
- function swap(i,j){
-  if(fight||!slots[i]||i===j)return openTeam(back);
-  [slots[i],slots[j]]=[slots[j],slots[i]];
-  applySlots(slots);openTeam(back);
-  markOption(menuButtons().filter(b=>b.classList.contains('party-name'))[S.team.indexOf(slots[j])],keyboardMode)
- }
+ const swap=(i,j)=>swapTeam(slots,i,j,back);
  slots.forEach((c,i)=>{
   nameIndex.push(rows.length);
-  const hp=fight&&c?'\n'+c.hp+'/'+maxHp(c)+' HP':'';
-  rows.push([(i+1)+'   '+(c?display(c):'—')+hp,armed?()=>swap(from,i):c?()=>teamCard(c,0,back):null,2]);
+  rows.push([c?display(c):'—',armed?()=>swap(from,i):c?()=>teamCard(c,0,back):null,2]);
   if(c&&fight){
    const ready=c!==fight.me&&c.hp>0;
    rows.push([ready?'Send out':c.hp>0?'Active':'Fainted',ready?()=>fight.sendOut(c):null,1])
@@ -2025,11 +2109,11 @@ function openTeam(back,from=-1){
  let dragging=-1;
  nameIndex.forEach((j,i)=>{
   const b=buttons[j];if(!b)return;
-  b.classList.add('party-name');
+  b.classList.add('party-name');teamLabel(b,slots[i]);
   if(fight&&slots[i]){
    b.classList.add('in-battle');
    const action=buttons[j+1];action.classList.add('party-action');
-   action.setAttribute('aria-label',action.textContent+' · '+display(slots[i])+' · slot '+(i+1))
+   action.setAttribute('aria-label',action.textContent+' · '+display(slots[i])+' Lv '+slots[i].lv)
   }
   if(armed&&i===from)b.classList.add('picked-slot');
   if(fight||armed)return;
@@ -2045,7 +2129,7 @@ function openTeam(back,from=-1){
  });
  handles.forEach(([j,i])=>{
   const b=buttons[j];if(!b)return;
-  b.classList.add('swap-slot');b.setAttribute('aria-label','Move '+display(slots[i])+' from slot '+(i+1));b.title='Move to another slot'
+  b.classList.add('swap-slot');b.setAttribute('aria-label','Move '+display(slots[i])+' Lv '+slots[i].lv);b.title='Move to another slot'
  });
  if(armed){cancelSwap=()=>openTeam(back);markOption(buttons[nameIndex[from]],keyboardMode)}
 }
@@ -2880,6 +2964,7 @@ const captureRates={
  Capling:[190,90,45],Shalehog:[120,75,45],Cindernewt:[120,75,45],
  Oredillo:[90,45],Cliffhawk:[75,45],Pebblit:[255,120,45],Cragmaw:[45,25]
 };
+for(const [s,f] of Object.entries(normals))captureRates[s]=f.rates;
 function shakeThreshold(c,bonus=1){
  const hp=maxHp(c),base=captureRates[c.s][stage(c)];
  if(c.hp<=0)return 0;
@@ -3983,6 +4068,95 @@ const evolvedCoats={
  Oredillo:['805069'],Shalehog:['525c74','383e56'],Sootram:['743144'],Wispowl:['555795'],
  Tidecoil:['2d7295','463f83'],Voltwig:['4552a2','322d71']
 };
+for(const [s,f] of Object.entries(normals)){
+ builds[s]=f.shape;
+ heraldry[s]=f.colors;
+ evolvedCoats[s]=f.coats
+}
+// Model parts share the standard eight-angle lighting, eyes and material system.
+function normalBody(p){
+ const {b,pair,coat,deep,bone,leg,r,top,z,bulk}=p;
+ b(coat,0,9,-5,bulk,12+r,15+r*2);
+ b(coat,0,top+8,z-4,10,11,9);
+ b(bone,0,12,7,9,9,5);
+ pair(s=>{
+  leg(s*(bulk-5),-12,11,24+r*2,5);
+  leg(s*(bulk-6),6,10,24+r*2,4,deep)
+ })
+}
+function hareShape(p){
+ const {b,pair,coat,deep,bone,accent,lance,plume,r,z,top}=p;
+ b(bone,0,3,-21,8+r*2);
+ pair(s=>{
+  const x=s*[12,21,30][r],y=top-[24,30,34][r];
+  lance(deep,s*6,top-5,z,x,y,z-10,5,-4,3);
+  lance(coat,s*6,top-6,z+2,x,y+3,z-7,4,-4,2);
+  lance(accent,s*7,top-7,z+5,x,y+5,z-5,2,-4,1);
+  b(coat,s*(10+2*r),13,-7,7+r,10,11);
+  b(bone,s*10,22+r*2,-1,6,4,11);
+  if(r)plume(s*6,6,5,s*28,10,-23,5,accent);
+  if(r===2)for(let j=0;j<3;j++)plume(s*11,9,-6,s*(31+j*3),-12+j*9,-19,4,j===1?bone:accent)
+ });
+ if(r)b(accent,0,5,4,16,4,12)
+}
+function badgerShape(p){
+ const {b,pair,coat,deep,accent,bone,lance,r,z,top}=p;
+ b(deep,0,5,-9,17+3*r,13+r*3,14);
+ lance(bone,0,top-10,z,0,top-3,z+11,3,0,2);
+ pair(s=>{
+  b(deep,s*12,top-8,z-3,6,6,4);b(accent,s*12,top-8,z,3,3,2);
+  b(coat,s*(13+3*r),12,7,6+r*2,9,9);
+  for(let j=0;j<3;j++)lance(bone,s*(11+3*r+j*3),16,12,s*(12+j*3+3*r),22,20,2);
+  for(let j=0;j<r+1;j++){
+   const u=s*(14+r*3),v=3-j*6;
+   b(deep,u,v,-4-j*4,8+r*2,6,12);b(accent,u,v-2,-3-j*4,8+r*2,3,12)
+  }
+  if(r===2)lance(bone,s*17,-6,-9,s*30,-22,-14,5)
+ })
+}
+function lynxShape(p){
+ const {b,pair,coat,deep,accent,bone,lance,plume,r,z,top}=p;
+ pair(s=>{
+  lance(deep,s*9,top-6,z,s*(15+3*r),top-20-r*4,z-3,6);
+  lance(accent,s*9,top-6,z+4,s*14,top-17,z,3);
+  for(let j=0;j<r+1;j++)plume(s*7,top+6,z,s*(20+5*r),top+j*7,z-4,4,j===1?bone:coat);
+  if(r===2)b(accent,s*23,12,4,4)
+ });
+ for(const s of r===0?[1]:r===1?[-1,1]:[-1,0,1]){
+  lance(coat,0,6,-15,s*(21+r*6),-12-r*7,-21,4,6,3);
+  b(accent,s*(21+r*6),-12-r*7,-21,5)
+ }
+ b(deep,0,5,5,13,4,10);b(accent,0,10,15,5,5,4);b(deep,0,12,19,1,2,1)
+}
+function hartShape(p){
+ const {b,pair,deep,accent,bone,eye,lance,plume,r,z,top}=p;
+ pair(s=>{
+  plume(s*8,top-3,z,s*25,top-8,z-7,5,bone);
+  lance(deep,s*7,top-6,z,s*(14+17*r),-27-r*6,z-9,3,3,2);
+  for(let j=0;j<1+r*3;j++){
+   const u=12+6*j;
+   lance(accent,s*u,-21-j*3,z-j*2,s*(u+3),-32-r*10-j,z-9,2.4,0,1);
+   if(r)b(eye,s*(u+3),-42-j,z-9,1.7)
+  }
+  if(r)for(let j=0;j<5;j++)plume(s*7,-3,4,s*(20+j),-10+7*j,-10,6,j===3?accent:bone)
+ });
+ if(r)lance(bone,0,1,11,0,21,17,7)
+}
+function gryphonShape(p){
+ const {b,pair,deep,accent,bone,lance,plume,r,z,top}=p;
+ pair(s=>{
+  for(let j=0;j<4+r*4;j++){
+   const x=s*(22+r*21-j*1.2),y=-10-r*23+j*6;
+   plume(s*8,4,0,x,y,-12-j*2,6,j%3===0?accent:deep);
+   plume(s*9,3,1,x*.8,y*.7,-8-j*2,4,j%2?bone:accent)
+  }
+  for(let j=0;j<3;j++)plume(s*4,top-6,z,s*(8+j*5),top-20-r*10+j*4,z-10,4,j===1?accent:bone);
+  for(let j=0;j<3;j++)b(bone,s*(7+j*3),24,14,2,2,5)
+ });
+ lance(deep,0,9,-14,9,-3,-33,3,9,2);
+ b(accent,9,-3,-33,5,7,5)
+}
+const normalShapes={Hushop:hareShape,Brocket:badgerShape,Bellkit:lynxShape,Crownlet:hartShape,Quillcub:gryphonShape};
 function model(c,angle,battle=false){
  const name=c.s,r=stage(c),key=name+':'+r+(battle?':battle':'');
  if(portraits.has(key+'/'+angle))return portraits.get(key+'/'+angle);
@@ -4006,8 +4180,8 @@ function model(c,angle,battle=false){
  function jewel(x,y,z,size,color=eye){
   b(brass,x,y,z,size+1,size*1.3+1,1.4);b(color,x,y,z+1,size,size*1.3,1.4);b('#fff9dc',x-.6,y-1,z+2,.8)
  }
- const avian=['Cliffhawk','Reedwing'].includes(name),insect=['Glowfly','Zapmoth'].includes(name);
- const beast=['Embercub','Lilypup','Sproutling','Mosscub','Shalehog','Oredillo','Cragmaw'].includes(name);
+ const avian=['Cliffhawk','Reedwing','Quillcub'].includes(name),insect=['Glowfly','Zapmoth'].includes(name);
+ const beast=!!normalShapes[name]||['Embercub','Lilypup','Sproutling','Mosscub','Shalehog','Oredillo','Cragmaw'].includes(name);
  const rock=SP[name][0]==='rock',aquatic=['Puddlet','Ripplet','Cindernewt'].includes(name);
  const frog=name==='Dewfrog',mole=name==='Burrmole',cap=name==='Capling',ghost=name==='Gustling';
  const [,,top,z,w]=builds[name];
@@ -4066,7 +4240,10 @@ function model(c,angle,battle=false){
   }
  }
  const PI48=Math.PI;
- if(name==='Saltip'){
+ if(normalShapes[name]){
+  const p={b,pair,lance,plume,leg,coat,deep,bone,accent,eye,r,z,top,bulk:w+r*2};
+  normalBody(p);normalShapes[name](p)
+ }else if(name==='Saltip'){
   // Tide-pool crab with a coral crown and split stone pincers.
   b(deep,0,8,-4,16+4*r,9,14);b(coat,0,5,-5,15+4*r,10,13);
   pair(s=>{
@@ -4684,6 +4861,7 @@ function model(c,angle,battle=false){
    const far=T*s>0,dir=angle===1?-1:1;
    const x=s*w*.47,y=top-(frog?6:0),f=front+(far?-.25:1);
    const cx=Math.round(sprite.width/2+2*(C*x+T*f)),cy=Math.round(sprite.height/2+2*(Math.cos(.14)*y+Math.sin(.14)*(C*f-T*x)));
+   if(angle===0)sprite.eyeLine=cy;
    const iris=parseInt(eye.slice(1),16);
    const shade='rgb('+[16,8,0].map(q=>Math.round(((iris>>q)&255)*.7))+')';
    const palette={K:'#100c23',W:'#fffff8',I:eye,S:shade,L:'#fff6cc',R:'#c7b7d1'};
@@ -5587,7 +5765,7 @@ function devTools(i=0){
 }
 
 let steps=0;
-const newHabitats={"route":["Mossnut"],"briar":["Mossnut","Wispowl"],"ridge":["Wickbat"],"grotto":["Wickbat","Rivetick"],"ascent":["Rivetick","Voltwig","Kiteray"],"lake":["Brinell","Quillfin"],"strand":["Brinell","Quillfin","Tidecoil"],"vault":["Sootram"],"reach":["Sootram","Voltwig","Tidecoil","Vesperyn"],"fen":["Wispowl","Fenfawn","Dewfrog"]};
+const newHabitats={"meadow":["Hushop"],"route":["Mossnut"],"briar":["Mossnut","Wispowl"],"ridge":["Wickbat","Brocket"],"grotto":["Wickbat","Rivetick"],"ascent":["Rivetick","Voltwig","Kiteray"],"lake":["Brinell","Quillfin","Bellkit"],"strand":["Brinell","Quillfin","Tidecoil"],"vault":["Sootram","Crownlet"],"reach":["Sootram","Voltwig","Quillcub","Vesperyn"],"fen":["Wispowl","Fenfawn","Dewfrog"]};
 const encounterWeights={Common:20,Uncommon:14,Rare:8,Starter:0,'Pseudo-legendary':2,Legendary:1};
 const habitatCache=new Map();
 function encounterPool(map){
@@ -6038,7 +6216,7 @@ function paintBattleFade(k,p){
  g.globalAlpha=1
 }
 // Send-outs own the panel until the last gate settles. No combat rolls here.
-const gateColors={fire:'#ff7045',water:'#48bcff',leaf:'#77f577',zap:'#ffeb38',rock:'#efa66a',wind:'#c9a1ff'};
+const gateColors={fire:'#ff7045',water:'#48bcff',leaf:'#77f577',zap:'#ffeb38',rock:'#efa66a',wind:'#c9a1ff',normal:'#ffd6a1'};
 function lanternGate(side,message,next){
  const owner=fight,finish=()=>message?say([message],next):next();
  if(motionPref?.matches)return finish();

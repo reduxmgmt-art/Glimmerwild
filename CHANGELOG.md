@@ -1,5 +1,9 @@
 # Releases
 
+## v1.15
+
+Team rows show the current face and level without slot numbers, including during battle. All seven types resist matching attacks at 0.6×. Five Normal families add 13 forms across four rarity tiers. The roster has 38 families and 94 forms. Find Hushop in Stillwater Meadow, Brocket on Shale Ridge, Bellkit at Mirror Lake, Crownlet in Sunvault and Quillcub in Blackglass Reach. Tidecoil remains at Saltveil Strand.
+
 ## v1.14
 
 Each map has about 10% fewer ground flowers. The remaining flowers keep their size and placement. Raised planters, camera scale, paths and encounter grass are unchanged.

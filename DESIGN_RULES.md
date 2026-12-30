@@ -58,6 +58,8 @@ Keep base forms recognizable. Make growth visible in the outline, proportions an
 ## Combat and saves
 
 - Compare Attack with Defense for physical moves and Special Attack with Special Defense for special moves. Multiply both defending type factors. Speed resolves turn order and the player wins ties.
-- Keep Pounce at power 15. The goal is a viable neutral option against matching elements. See the roadmap for tuning still to verify.
+- Apply 0.6× damage when the attack type matches a defensive type, including Normal. Multiply both matches for dual types. Pounce stays at power 15 and deals 1× against elemental types.
+- Show the current form’s face, name and level in every occupied Team row without slot numbers. Keep empty rows free of portraits and levels. Retain reordering, battle HP, Active, Fainted and Send out.
+- Only when adding creatures, review the entire roster against the existing tier budgets, rarity weights, level curves and 5–8 species per wilderness area. Adjust stats and nonlegendary habitats as needed during development. Preserve Vesperyn in Blackglass Reach with its Dawnstone restoration requirement and one-capture limit. Keep the resulting tables fixed during play and unrelated updates. Run `node tests/roster.cjs` before release.
 - Award a single pool of five times the defeated opponent’s level. Only eligible participants against that opponent share it. An eligible solo fighter gets all of it. The finisher gets the first remainder point. Skip level 100 and anyone who fainted in the battle, including revived members. No EXP for fleeing or capturing.
 - New builds normally start fresh. As a one-time exception, v1.9 copies an existing v1.8 campaign on the same browser and origin into an empty v1.9 slot and assigns its encounter seed. Resume it on later visits. Never erase earlier build keys to simulate a new game. Keep test and campaign progress separate. Browser saves belong to the browser and origin.
