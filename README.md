@@ -2,7 +2,7 @@
 
 An offline fantasy creature RPG. Open `index.html` in a browser to play. All game code, pixel art and sound are included.
 
-The roster has 38 families and 94 forms. Find Hushop in Stillwater Meadow, Brocket on Shale Ridge, Bellkit at Mirror Lake, Crownlet in Sunvault and Quillcub in Blackglass Reach. Tidecoil remains at Saltveil Strand.
+The roster has 38 families and 90 forms. Find Hushop in Stillwater Meadow, Brocket on Shale Ridge, Bellkit at Mirror Lake, Hartwarden in Sunvault and Gryphalon in Blackglass Reach. Tidecoil remains at Saltveil Strand.
 
 Choose New Game to select Boy or Girl. Browse with left and right and confirm with Space, Cross or A. Continue resumes this build’s campaign with the same Keeper. Starting a new campaign is the only way to change your selection. Settings controls sound and full screen. Use arrows and Enter or Space on the title screen.
 

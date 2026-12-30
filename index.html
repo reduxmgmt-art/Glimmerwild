@@ -927,35 +927,35 @@ const normals={
  },
  Brocket:{
   tier:'Uncommon',role:'Burrow defender',ev:2,stats:[205,141,159,86,113,91],base:[16,18,8,11,9],hp:84,
-  forms:[[15,'Brockler'],[32,'Bastibrock']],rates:[190,90,45],finish:[56,'Rampart rush'],
+  forms:[[28,'Brockler']],rates:[190,90],finish:[56,'Rampart rush'],
   levels:[1,1,7,11,14,18,21,25,29,33,37,41,46,50,53],
   moves:[['Paw shove','Physical',18,'Plants its feet and shoves with both paws.'],['Claw rake','Physical',23,'Swipes with broad digging claws.'],['Den rumble','Special',27,'Sends a low rumble through the ground.']],
   lore:'This striped digger piles flat stones outside its den in order of size.',
-  colors:'908392 30263d f3ca81 92f4fa',coats:['796072','59495d'],shape:[[84,117,156],0,1,13,15]
+  colors:'908392 30263d f3ca81 92f4fa',coats:['796072'],shape:[[84,117],0,1,13,15]
  },
  Bellkit:{
   tier:'Rare',role:'Echo caster',ev:3,stats:[190,104,103,161,135,139],base:[10,11,18,15,15],hp:79,
-  forms:[[19,'Carachime'],[35,'Cantalyx']],rates:[85,40,20],finish:[58,'Cathedral peal'],
+  forms:[[32,'Carachime']],rates:[85,40],finish:[58,'Cathedral peal'],
   levels:[1,1,8,12,16,19,23,27,30,34,38,42,47,51,55],
   moves:[['Tuning cry','Special',18,'Finds a note that makes stone hum.'],['Velvet swipe','Physical',23,'Strikes silently with a padded paw.'],['Echo trill','Special',27,'Layers its call over the echo.']],
   lore:'Its little brass bells sound a moment before it moves. A return call means a tunnel is safe.',
-  colors:'a799ce 31294a ffc75d 91ffde',coats:['8660ad','453775'],shape:[[82,111,146],0,-6,11,13]
+  colors:'a799ce 31294a ffc75d 91ffde',coats:['8660ad'],shape:[[82,111],0,-6,11,13]
  },
- Crownlet:{
+ Hartwarden:{
   tier:'Pseudo-legendary',role:'Antler guardian',ev:4,stats:[228,146,154,121,168,107],base:[14,15,12,18,10],hp:94,
-  forms:[[49,'Hartwarden']],rates:[35,12],finish:[59,'Sovereign charge'],
+  forms:[],rates:[12],finish:[59,'Sovereign charge'],
   levels:[1,1,8,12,16,20,24,28,32,36,40,44,48,52,56],
-  moves:[['Brow bash','Physical',18,'Bumps the foe with its budding crown.'],['Hollow call','Special',23,'A low call rebounds off the walls.'],['Vault kick','Physical',27,'Wheels around and kicks with both hooves.']],
+  moves:[['Brow bash','Physical',18,'Bumps the foe with its antlers.'],['Hollow call','Special',23,'A low call rebounds off the walls.'],['Vault kick','Physical',27,'Wheels around and kicks with both hooves.']],
   lore:'It leads lost miners to daylight. Its antlers grow a new fork for each rescue.',
-  colors:'c39768 432f46 ffd072 78fff1',coats:['426168'],shape:[[96,173],0,-10,12,13]
+  colors:'426168 432f46 ffd072 78fff1',coats:[],shape:[[185],0,-10,12,13]
  },
- Quillcub:{
+ Gryphalon:{
   tier:'Pseudo-legendary',role:'Crested striker',ev:1,stats:[212,168,119,152,122,151],base:[17,11,15,11,14],hp:87,
-  forms:[[52,'Gryphalon']],rates:[35,12],finish:[60,'Regal descent'],
+  forms:[],rates:[12],finish:[60,'Regal descent'],
   levels:[1,1,7,12,16,20,24,28,32,36,40,44,48,53,57],
   moves:[['Quill jab','Physical',19,'Jabs with a stiff collar feather.'],['Pride call','Special',23,'Lets out a piercing challenge.'],['Talon sweep','Physical',28,'Sweeps both foreclaws across the foe.']],
   lore:'It collects the quills of its elders. The first gold feather marks the day it can guard a pass alone.',
-  colors:'d69d72 483150 e85c51 ffd878',coats:['cf6946'],shape:[[105,172],0,-6,11,14]
+  colors:'cf6946 483150 e85c51 ffd878',coats:[],shape:[[184],0,-6,11,14]
  }
 };
 for(const [s,f] of Object.entries(normals)){
@@ -1289,7 +1289,7 @@ function lightPassages(){
 
  const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=115,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=116,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -4111,7 +4111,6 @@ function badgerShape(p){
    const u=s*(14+r*3),v=3-j*6;
    b(deep,u,v,-4-j*4,8+r*2,6,12);b(accent,u,v-2,-3-j*4,8+r*2,3,12)
   }
-  if(r===2)lance(bone,s*17,-6,-9,s*30,-22,-14,5)
  })
 }
 function lynxShape(p){
@@ -4120,47 +4119,47 @@ function lynxShape(p){
   lance(deep,s*9,top-6,z,s*(15+3*r),top-20-r*4,z-3,6);
   lance(accent,s*9,top-6,z+4,s*14,top-17,z,3);
   for(let j=0;j<r+1;j++)plume(s*7,top+6,z,s*(20+5*r),top+j*7,z-4,4,j===1?bone:coat);
-  if(r===2)b(accent,s*23,12,4,4)
  });
- for(const s of r===0?[1]:r===1?[-1,1]:[-1,0,1]){
+ for(const s of r?[-1,1]:[1]){
   lance(coat,0,6,-15,s*(21+r*6),-12-r*7,-21,4,6,3);
   b(accent,s*(21+r*6),-12-r*7,-21,5)
  }
  b(deep,0,5,5,13,4,10);b(accent,0,10,15,5,5,4);b(deep,0,12,19,1,2,1)
 }
 function hartShape(p){
- const {b,pair,deep,accent,bone,eye,lance,plume,r,z,top}=p;
+ const {b,pair,deep,accent,bone,eye,lance,plume,z,top}=p;
  pair(s=>{
   plume(s*8,top-3,z,s*25,top-8,z-7,5,bone);
-  lance(deep,s*7,top-6,z,s*(14+17*r),-27-r*6,z-9,3,3,2);
-  for(let j=0;j<1+r*3;j++){
+  lance(deep,s*7,top-6,z,s*31,-33,z-9,3,3,2);
+  for(let j=0;j<4;j++){
    const u=12+6*j;
-   lance(accent,s*u,-21-j*3,z-j*2,s*(u+3),-32-r*10-j,z-9,2.4,0,1);
-   if(r)b(eye,s*(u+3),-42-j,z-9,1.7)
+   lance(accent,s*u,-21-j*3,z-j*2,s*(u+3),-42-j,z-9,2.4,0,1);
+   b(eye,s*(u+3),-42-j,z-9,1.7)
   }
-  if(r)for(let j=0;j<5;j++)plume(s*7,-3,4,s*(20+j),-10+7*j,-10,6,j===3?accent:bone)
+  for(let j=0;j<5;j++)plume(s*7,-3,4,s*(20+j),-10+7*j,-10,6,j===3?accent:bone)
  });
- if(r)lance(bone,0,1,11,0,21,17,7)
+ lance(bone,0,1,11,0,21,17,7)
 }
 function gryphonShape(p){
- const {b,pair,deep,accent,bone,lance,plume,r,z,top}=p;
+ const {b,pair,deep,accent,bone,lance,plume,z,top}=p;
  pair(s=>{
-  for(let j=0;j<4+r*4;j++){
-   const x=s*(22+r*21-j*1.2),y=-10-r*23+j*6;
+  for(let j=0;j<8;j++){
+   const x=s*(43-j*1.2),y=-33+j*6;
    plume(s*8,4,0,x,y,-12-j*2,6,j%3===0?accent:deep);
    plume(s*9,3,1,x*.8,y*.7,-8-j*2,4,j%2?bone:accent)
   }
-  for(let j=0;j<3;j++)plume(s*4,top-6,z,s*(8+j*5),top-20-r*10+j*4,z-10,4,j===1?accent:bone);
+  for(let j=0;j<3;j++)plume(s*4,top-6,z,s*(8+j*5),top-30+j*4,z-10,4,j===1?accent:bone);
   for(let j=0;j<3;j++)b(bone,s*(7+j*3),24,14,2,2,5)
  });
  lance(deep,0,9,-14,9,-3,-33,3,9,2);
  b(accent,9,-3,-33,5,7,5)
 }
-const normalShapes={Hushop:hareShape,Brocket:badgerShape,Bellkit:lynxShape,Crownlet:hartShape,Quillcub:gryphonShape};
+const normalShapes={Hushop:hareShape,Brocket:badgerShape,Bellkit:lynxShape,Hartwarden:hartShape,Gryphalon:gryphonShape};
 function model(c,angle,battle=false){
- const name=c.s,r=stage(c),key=name+':'+r+(battle?':battle':'');
+ const name=c.s,form=stage(c),key=name+':'+form+(battle?':battle':'');
+ const r=normals[name]?.forms.length===0?1:form;
  if(portraits.has(key+'/'+angle))return portraits.get(key+'/'+angle);
- const [coat,deep,accent,eye]=heraldry[name].split(' ').map((h,i)=>'#'+(i===0&&r?evolvedCoats[name][r-1]:h));
+ const [coat,deep,accent,eye]=heraldry[name].split(' ').map((h,i)=>'#'+(i===0&&form?evolvedCoats[name][form-1]:h));
  const black='#19162d',bone='#ffe6b2',brass='#cf8c49',silver='#c3cbe4',parts=[];
  let feature=0;
  const b=(color,x,y,z,w,h=w,d=w)=>{
@@ -4180,7 +4179,7 @@ function model(c,angle,battle=false){
  function jewel(x,y,z,size,color=eye){
   b(brass,x,y,z,size+1,size*1.3+1,1.4);b(color,x,y,z+1,size,size*1.3,1.4);b('#fff9dc',x-.6,y-1,z+2,.8)
  }
- const avian=['Cliffhawk','Reedwing','Quillcub'].includes(name),insect=['Glowfly','Zapmoth'].includes(name);
+ const avian=['Cliffhawk','Reedwing','Gryphalon'].includes(name),insect=['Glowfly','Zapmoth'].includes(name);
  const beast=!!normalShapes[name]||['Embercub','Lilypup','Sproutling','Mosscub','Shalehog','Oredillo','Cragmaw'].includes(name);
  const rock=SP[name][0]==='rock',aquatic=['Puddlet','Ripplet','Cindernewt'].includes(name);
  const frog=name==='Dewfrog',mole=name==='Burrmole',cap=name==='Capling',ghost=name==='Gustling';
@@ -5765,7 +5764,7 @@ function devTools(i=0){
 }
 
 let steps=0;
-const newHabitats={"meadow":["Hushop"],"route":["Mossnut"],"briar":["Mossnut","Wispowl"],"ridge":["Wickbat","Brocket"],"grotto":["Wickbat","Rivetick"],"ascent":["Rivetick","Voltwig","Kiteray"],"lake":["Brinell","Quillfin","Bellkit"],"strand":["Brinell","Quillfin","Tidecoil"],"vault":["Sootram","Crownlet"],"reach":["Sootram","Voltwig","Quillcub","Vesperyn"],"fen":["Wispowl","Fenfawn","Dewfrog"]};
+const newHabitats={"meadow":["Hushop"],"route":["Mossnut"],"briar":["Mossnut","Wispowl"],"ridge":["Wickbat","Brocket"],"grotto":["Wickbat","Rivetick"],"ascent":["Rivetick","Voltwig","Kiteray"],"lake":["Brinell","Quillfin","Bellkit"],"strand":["Brinell","Quillfin","Tidecoil"],"vault":["Sootram","Hartwarden"],"reach":["Sootram","Voltwig","Gryphalon","Vesperyn"],"fen":["Wispowl","Fenfawn","Dewfrog"]};
 const encounterWeights={Common:20,Uncommon:14,Rare:8,Starter:0,'Pseudo-legendary':2,Legendary:1};
 const habitatCache=new Map();
 function encounterPool(map){

@@ -66,7 +66,7 @@ Full walls block the entire tile. Keep the editor controls, tile dimensions, lay
 | RT 4 · Amberbough Forest | Autumn canopy, levels 9–11, eastern healing spring | Mosscub, Capling, Lilypup, Reedwing, Burrmole, Mossnut, Wispowl |
 | RT 5 · Prism Cave · Mouth | Jade crystals, levels 12–14 | Pebblit, Shalehog, Oredillo, Glowfly, Cindernewt, Wickbat, Rivetick |
 | RT 5 · Prism Cave · Mirror Lake | Blue crystals and healing spring, levels 15–17 | Ripplet, Dewfrog, Reedwing, Glowfly, Oredillo, Brinell, Quillfin, Bellkit |
-| RT 5 · Prism Cave · Sunvault | Amber crystals, levels 18–20 | Cragmaw, Cindernewt, Cliffhawk, Shalehog, Pebblit, Sootram, Crownlet |
+| RT 5 · Prism Cave · Sunvault | Amber crystals, levels 18–20 | Cragmaw, Cindernewt, Cliffhawk, Shalehog, Pebblit, Sootram, Hartwarden |
 | Dawnharbor | Harbor town with six interiors including Dawnharbor Gym | None |
 | Dawnharbor Quay | Beacon and Silverwake boarding | None |
 | Saltveil Pier | Return crossing and northern exit | None |
@@ -74,7 +74,7 @@ Full walls block the entire tile. Keep the editor controls, tile dimensions, lay
 | RT 7 · Lantern Fen | Lv 28–30 · Healing spring and Lantern Tender Ori | Mosscub, Zapmoth, Capling, Glowfly, Burrmole, Wispowl, Fenfawn, Dewfrog |
 | RT 8 · Sunset Ascent | Lv 31–33 · Climber Sil | Cliffhawk, Pebblit, Oredillo, Gustling, Shalehog, Rivetick, Voltwig, Kiteray |
 | Gloamspire | No gym. Clinic with shop, Clifftop Reading Room, Ria’s House and Fenwick’s House | None |
-| RT 9 · Blackglass Reach | Lv 34–36 · Diver Nere | Cragmaw, Cindernewt, Cliffhawk, Scorling, Sootram, Voltwig, Quillcub, Vesperyn (conditional) |
+| RT 9 · Blackglass Reach | Lv 34–36 · Diver Nere | Cragmaw, Cindernewt, Cliffhawk, Scorling, Sootram, Voltwig, Gryphalon, Vesperyn (conditional) |
 | Vesperfall | Third gym, clinic, Bell Foundry, Net Loft and Glass House | None |
 | Vesperfall Pier | Direct return to Dawnharbor | None |
 | The Veiled Hall | Eight required Veil battles and a spring | None |
@@ -159,7 +159,7 @@ Preserve the new Mossnut, Wickbat, Rivetick, Brinell, Quillfin, Sootram, Wispowl
 
 Keep IVs, EVs, bonus breakdowns and training details hidden throughout the game. Retain training through evolution, switching and saves. Give old parties stable IVs and zero EVs while preserving their health fraction and fainted states. Show the current form’s face, name and level in every occupied Team row without slot numbers. Keep empty rows free of portraits and levels. Retain reordering, battle HP, Active, Fainted and Send out.
 
-Enter → Field Guide shows the regional index with 94 numbered forms from 38 families. Keep families together in evolution order. Start with the Grass, Fire and Water starter lines, follow route order, and retain Voltwig, Tidecoil and #073 Vesperyn in their original positions. Append Saltip and Breakclaw at #074–075, Fenfawn and Lumenhart at #076–077, Kiteray and Galefin at #078–079, and Scorling and Kilnsting at #080–081. Reserve #082–084 for Hushop → Velhare (12) → Jackalune (29), #085–087 for Brocket → Brockler (15) → Bastibrock (32), #088–090 for Bellkit → Carachime (19) → Cantalyx (35), #091–092 for Crownlet → Hartwarden (49) and #093–094 for Quillcub → Gryphalon (52). Preserve assigned numbers on later additions. Show six entries per page with a seen counter.
+Enter → Field Guide shows the regional index with 90 numbered forms from 38 families. Keep families together in evolution order. Start with the Grass, Fire and Water starter lines, follow route order, and retain Voltwig, Tidecoil and #073 Vesperyn in their original positions. Append Saltip and Breakclaw at #074–075, Fenfawn and Lumenhart at #076–077, Kiteray and Galefin at #078–079, and Scorling and Kilnsting at #080–081. Reserve #082–084 for Hushop → Velhare (12) → Jackalune (29), #085–086 for Brocket → Brockler (28), #088–089 for Bellkit → Carachime (32), #092 for Hartwarden and #094 for Gryphalon. These last two never evolve. Retire #087, #090, #091 and #093 without showing empty entries. Preserve assigned numbers on later additions. Show six entries per page with a seen counter.
 
 Hide both name and sprite behind ??? until that specific form appears. Show seen sprites, names and types on inspection. Record starter previews, party members, evolutions, captures and individual opponents when they appear. Never reveal an entire trainer roster beforehand. Retain sightings through escape, defeat and mid-battle reload without committing partial battle progress. For older saves recover current party forms only.
 

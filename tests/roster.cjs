@@ -39,6 +39,11 @@ function checkFamily(s){
  assert.equal(prev.reduce((a,b)=>a+b),game.bstByTier[game.rarity[s]],s)
 }
 for(const s of species)checkFamily(s);
+const normalLines={Hushop:'12,Velhare,29,Jackalune',Brocket:'28,Brockler',Bellkit:'32,Carachime',Hartwarden:'',Gryphalon:''};
+for(const [s,line] of Object.entries(normalLines)){
+ assert.equal(game.SP[s][0],'normal');
+ assert.equal(game.families[s][0].flat().join(','),line,s)
+}
 for(const t of Object.keys(game.EFF))assert.equal(game.EFF[t][t],.6,t);
 assert.equal(game.effect('normal','Embercub'),1);
 assert.equal(game.effect('fire','Scorling'),.36);
