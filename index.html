@@ -1235,7 +1235,7 @@ function lightPassages(){
 
  const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=113,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=114,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -6797,6 +6797,8 @@ function cameraLayer(){
    pool(x+49,y+62,19,10,'#ffaf434c');
   },1);
  }
+ // Thin ground flowers once per map, keeping the same positions on every visit.
+ layer.blooms=layer.blooms.filter((_,index)=>index%10!==4);
  if(cameraCache.size>=5)cameraCache.delete(cameraCache.keys().next().value);
  cameraCache.set(key,layer);return layer;
 }

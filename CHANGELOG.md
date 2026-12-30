@@ -1,5 +1,9 @@
 # Releases
 
+## v1.14
+
+Each map has about 10% fewer ground flowers. The remaining flowers keep their size and placement. Raised planters, camera scale, paths and encounter grass are unchanged.
+
 ## v1.13
 
 The Broken Light begins at the Vesperfall bell after Gym 3. Sail from the new pier to Dawnharbor, return to Willowmere and face eight Veil guards in the hidden hall. A walk-over spring sits northeast of the entrance. Place the Dawnstone in the original lantern to restore the world. Cave exits glow softly and Skater Iris stands one tile farther left in Mirror Lake. This release uses a fresh save slot.
