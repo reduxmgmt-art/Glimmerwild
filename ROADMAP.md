@@ -6,6 +6,7 @@ All five clinics support bulk purchases and share the Mage Portal and the same p
 
 | Open item | Evidence | Completion check |
 | --- | --- | --- |
+| IV appraisal | The v1.17 interface hides IVs. | Implement [#9](https://github.com/reduxmgmt-art/Glimmerwild/issues/9) using the [appraisal table](DESIGN_RULES.md#iv-appraisal). Check all grade boundaries, perfect stat names, evolution, storage and reload. |
 | Field Guide | `pauseMenu` has no guide command. | Add 90 stable form numbers, six entries per page and hidden names and art until seen. Verify that escaping or reloading retains sightings without revealing future opponents. |
 | Temporary battle effects | The damage path in `battle` handles critical hits without the five temporary stat effects. | Test Burn, Shock, Soak, Snare and Fracture on both sides. Check chance, immunity to stacking, switch and faint cleanup, turn order, damage, AI and labels. |
 | Damage variance | `rollDamage` ranges from 0.95 to just under 1.05. | Confirm whether the requested 10% variation means total spread or ±10% before changing the roll. |
