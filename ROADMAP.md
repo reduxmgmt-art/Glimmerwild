@@ -13,7 +13,17 @@ All five clinics support bulk purchases and share the Mage Portal and the same p
 
 ## Combat roadmap · Epic #7
 
-Next up for approval is 2B. Prioritize dedicated Electric creatures and a small Normal expansion. Review habitat fit, Sigil access and natural move strength. Then revisit individual roles in 2C. Check the gym chest tile in the separate editor before exporting gyms.
+Step 2A shipped in v1.20. Chests grant a reusable power 16, accuracy 100 move and a one-time bonus in addition to the leader payout.
+
+| Leader | Move | Type and class | Eligible types | Glimmer |
+| --- | --- | --- | --- | ---: |
+| Brenna | Steam Burst | Water, special | Fire or Water | 100 |
+| Maris | Mist Gust | Wind, special | Water or Wind | 200 |
+| Veyra | Seedstone | Rock, physical | Grass or Rock | 300 |
+
+Next up for approval is [2B #13](https://github.com/reduxmgmt-art/Glimmerwild/issues/13). Prioritize dedicated Electric creatures and a small Normal expansion. Review habitat fit, Sigil access and natural move strength. Then revisit individual roles in 2C. Check the gym chest tile in the separate editor before exporting gyms.
+
+Run `node tests/roster.cjs` and `python tests/atlas.py` from the repository root. For the Sigil test, serve the root with `python -m http.server 8741 --bind 127.0.0.1` and use the URL below in a second terminal. The browser tests use Python Playwright and Chromium. The Sigil test stages leader flags. A campaign playtest should confirm the walk from each victory to its chest and assess the extra purchasing power.
 
 ## Verification history
 

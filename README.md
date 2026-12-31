@@ -10,6 +10,12 @@ Move with WASD or the arrow keys. Space interacts, Enter opens the menu and F to
 
 Connect a PlayStation or Xbox controller and press a button in the focused game. Use the left stick or D-pad to move, Cross or A to interact, Circle or B to go back, and Options or Menu to pause. Requires a browser that reports a standard gamepad mapping.
 
+## Gym chests and Move Sigils
+
+After defeating a gym leader, face the chest to the leader’s right and press Space, Cross or A. Each chest awards extra Glimmer and a reusable Move Sigil once. Open **Bag** outside battle, select the Sigil and choose a compatible teammate. At four moves, review the replacement carefully. You can teach a Sigil again, but forgetting a natural move is permanent.
+
+Battle buttons show the attack’s type. Open move details to check its physical or special category, power and accuracy.
+
 ## Buying supplies
 
 Face the right cabinet in a clinic and select an item. Use left and right, tap the arrows or drag the slider to change the quantity. Confirm Buy with Space, Enter, Cross or A. Back cancels the order. Each purchase is limited to 99 items and your available Glimmer.
@@ -68,4 +74,4 @@ Start with [AGENTS.md](AGENTS.md) for the development and release process. The l
 
 ## Developer reference
 
-[Browse the Creature Atlas](https://reduxmgmt-art.github.io/Glimmerwild/atlas.html) · **Full roster spoilers**. Search by family, form, number, move, habitat or rarity. Filter by type, follow evolution links and slide through levels to compare stats. Adjust each IV from 0 to 31 or use the presets. Reset to 0 shows base stats. The simulator ignores training and never reads a save. Copy a form URL to share it. The player’s discovery-based Field Guide is tracked separately in [#1](https://github.com/reduxmgmt-art/Glimmerwild/issues/1).
+[Browse the Creature Atlas](https://reduxmgmt-art.github.io/Glimmerwild/atlas.html) · **Full roster spoilers**. Search by family, form, number, move, habitat or rarity. Search also includes compatible Move Sigils, listed separately from the 16 level moves. Filter by type, follow evolution links and slide through levels to compare stats. Adjust each IV from 0 to 31 or use the presets. Reset to 0 shows base stats. The simulator ignores training and never reads a save. Copy a form URL to share it. The player’s discovery-based Field Guide is tracked separately in [#1](https://github.com/reduxmgmt-art/Glimmerwild/issues/1).
