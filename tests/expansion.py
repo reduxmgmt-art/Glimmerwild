@@ -9,7 +9,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(sys.argv[1])
     run = page.evaluate
-    run("localStorage.setItem('glimmer-v121','prior');enterCampaign(false)")
+    run("localStorage.setItem('glimmer-v122','prior');enterCampaign(false)")
     page.wait_for_function('!onTitle&&!starting')
     run("""()=>{
       newGame(true,'boy');delete S.introPage;close();
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     }""")
     page.reload()
     assert run("S.team.map(display).join()") == 'Voltail,Polarhorn,Stormane,Orbloom,Cantowl,Mallowump'
-    assert run("localStorage.getItem('glimmer-v121')==='prior'")
+    assert run("localStorage.getItem('glimmer-v122')==='prior'")
     run('enterCampaign(false)')
     page.wait_for_function('!onTitle&&!starting')
     run("battle([mon('Mallowump',40)])")
@@ -38,7 +38,7 @@ with sync_playwright() as p:
         for(const lv of [1,60])for(const a of [0,4]){
           if(!model({...c,lv},a,true).inkBox.w)throw Error(c.s)
         }
-        if(sigils.some(m=>canLearnSigil(c.s,m)))throw Error(c.s)
+        if(!sigils.some(m=>canLearnSigil(c.s,m)))throw Error(c.s)
         for(const m of learnset(c.s)){
           const fx=prepareAttack(c,fight.foe,m);
           for(const t of [.6,1.1]){fx.ms=fx.travel*t;paintAttack(fx)}

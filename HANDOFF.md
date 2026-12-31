@@ -4,9 +4,9 @@ Read [AGENTS.md](AGENTS.md) first. Check [current issues and assignments](https:
 
 ## Last session
 
-- **Build** — v1.22 (122), save key `glimmer-v122`. Step 2B.1 brings the roster to 44 families and 100 forms. See CHANGELOG.md for recovery commits.
+- **Build** — v1.23 (123), save key `glimmer-v123`. Step 2B.1 brings the roster to 44 families and 100 forms. See CHANGELOG.md for recovery commits.
 - **Checks** — See ROADMAP.md. Confirm encounter pacing after Brenna and through Maris in a campaign. The separate editor still needs comparison.
-- **Next** — [#13](https://github.com/reduxmgmt-art/Glimmerwild/issues/13) under #7. 2B.2 adds Wind to Hushop and Gryphalon and Rock to Brocket and Hartwarden. Bellkit remains all Normal. Plan optional trainer or area-clear Sigil chests. No new Sigil access yet. Stop before 2C. Chart experiments remain in Step 5.
+- **Next** — [#13](https://github.com/reduxmgmt-art/Glimmerwild/issues/13) under #7. 2B.2 adds Wind to Hushop and Gryphalon and Rock to Brocket and Hartwarden. Bellkit remains all Normal. 2B.3 adds four exploration Sigils. Next review encounter and combat balance, then campaign playtesting. Stop before 2C. Chart experiments remain in Step 5.
 - **Open decisions** — [#3](https://github.com/reduxmgmt-art/Glimmerwild/issues/3) needs the owner's intended damage range before adjusting rolls. [#4](https://github.com/reduxmgmt-art/Glimmerwild/issues/4) requires the separate editor for comparison.
 
 ## Active work

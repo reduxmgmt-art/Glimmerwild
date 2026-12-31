@@ -123,7 +123,7 @@ function show(f){
  ${names.map((n,i)=>`<label>${n}<input type="range" min="0" max="31" aria-label="${game.ivLabels[i]} IV"><output></output></label>`).join('')}
  <small>IVs carry across forms until reset or refresh. Saves stay untouched.</small></div>
  <h3>Compatible Move Sigils</h3>
- <p>${compatible(s).map(m=>`${m.name} · ${m.type} · ${m.category} · Power ${m.power}`).join('<br>')||'None'}</p>
+ <p>${compatible(s).map(m=>`${m.name} · ${m.type} · ${m.category} · Power ${m.power}${m.place?` · ${m.place} · Defeat ${m.guard}`:""}`).join('<br>')||'None'}</p>
  <h3>Family moves · by level</h3>
  <table><thead><tr><th>Lv</th><th>Move</th><th>Type</th><th>Class</th><th>Power</th></tr></thead>
  <tbody>${game.learnset(s).map(m=>`<tr><td>${m.level}</td><td>${m.name}</td><td>${m.type}</td><td>${m.category}</td><td>${m.power}</td></tr>`).join('')}</tbody></table>`

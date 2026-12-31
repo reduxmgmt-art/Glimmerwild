@@ -14,10 +14,11 @@ const game=require('node:vm').runInNewContext([
  section('const potential=', 'function initTraits('),
  section('function healthAt','const spd='),
  section('const TYPE2={','const available='),
+ section('const gymSigils=', 'const ownsSigil='),
  section('const captureRates={','function shakeThreshold'),
  section('const newHabitats=', 'const markerPool='),
  section('const appraisalGrades=', 'const cardTitles='),
- '({stats,potential,baseDamage,rollDamage,appraisal,wildAt,wildIVs,perfectFloor,SP,families,rarity,finalStats,stage,display,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
+ '({sigils,canLearnSigil,stats,potential,baseDamage,rollDamage,appraisal,wildAt,wildIVs,perfectFloor,SP,families,rarity,finalStats,stage,display,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
 ].join('\n'),{S});
 const species=Object.keys(game.SP),forms=new Set(),wild=new Set();
 const ranges={Common:[680,760],Uncommon:[730,810],Rare:[790,870],Starter:[830,880],"Pseudo-legendary":[900,960],Legendary:[970,1050]};
@@ -157,3 +158,28 @@ for(const [s,expected] of Object.entries(coverage)){
   assert(damage(s,m)<best(wind?'Gustling':'Pebblit',m.type),m.name)
  }
 }
+
+const compatible=m=>species.filter(s=>game.canLearnSigil(s,m));
+assert.equal(new Set(game.sigils.map(m=>m.key)).size,7);
+assert.deepEqual(Array.from(game.sigils,m=>compatible(m).length),[16,18,18,10,10,9,3]);
+assert.equal(new Set(game.sigils.flatMap(compatible)).size,44);
+for(const s of species)for(const m of game.sigils){
+ assert(!game.learnset(s).some(a=>a.name===m.name),s+' '+m.name)
+}
+// Same-level Ripplet, 16 IVs and no training. Compare before random rolls.
+function electricTrial(name,lv,s){
+ const move=game.sigils.find(m=>m.name===name);
+ assert(game.canLearnSigil(s,move));
+ const damage=m=>game.baseDamage(subject(s,16,lv),subject('Ripplet',16,lv),m);
+ const natural=game.learnset(s).filter(m=>m.type==='zap'&&m.level<=lv);
+ const best=Math.max(...natural.map(damage)),hit=damage(move);
+ console.log(name,s,lv,hit.toFixed(1),'vs natural',best.toFixed(1));
+ return hit/best
+}
+for(const s of ['Zapmoth','Glowfly'])assert(electricTrial('Static Pulse',11,s)>1);
+for(const s of ['Zippit','Orbloom'])assert(electricTrial('Static Pulse',11,s)<1);
+for(const s of ['Flickit','Voltwig']){
+ const ratio=electricTrial('Thunder Fang',21,s);
+ assert(ratio>1&&ratio<1.05)
+}
+assert(electricTrial('Thunder Fang',21,'Zippit')<1);

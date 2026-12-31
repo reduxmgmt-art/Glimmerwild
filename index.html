@@ -1345,7 +1345,7 @@ function lightPassages(){
 
  const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=122,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=123,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1873,26 +1873,49 @@ const available=c=>learnset(c.s).filter(m=>m.level<=c.lv);
 const typeSymbols={fire:'🔥',water:'💧',leaf:'🌿',wind:'🌪️',rock:'🪨',zap:'⚡',normal:'★'};
 const moveLabel=m=>typeSymbols[m.type]+' '+m.name;
 const gymSigils={
- gym:{leader:'leader',bonus:100,name:'Steam Burst',type:'water',category:'Special',accept:['fire','water'],description:'Flash-heats moisture into a jet of scalding steam.'},
- tide:{leader:'maris',bonus:200,name:'Mist Gust',type:'wind',category:'Special',accept:['water','wind'],description:'Drives a bank of sea mist forward in a sudden gust.'},
- chancel:{leader:'veyra',bonus:300,name:'Seedstone',type:'rock',category:'Physical',accept:['leaf','rock'],description:'Slings a stone from a coil of springy roots.'}
+ gym:{key:'steam',leader:'leader',bonus:100,name:'Steam Burst',type:'water',category:'Special',accept:['fire','water'],description:'Flash-heats moisture into a jet of scalding steam.'},
+ tide:{key:'mist',leader:'maris',bonus:200,name:'Mist Gust',type:'wind',category:'Special',accept:['water','wind'],description:'Drives a bank of sea mist forward in a sudden gust.'},
+ chancel:{key:'seed',leader:'veyra',bonus:300,name:'Seedstone',type:'rock',category:'Physical',accept:['leaf','rock'],description:'Slings a stone from a coil of springy roots.'}
 };
-const sigils=Object.values(gymSigils).map(m=>({...m,power:16,accuracy:100}));
-const canLearnSigil=(s,m)=>typesOf(s).some(t=>m.accept.includes(t));
-const ownsSigil=m=>S.done['sigil_'+m.leader];
+const fieldSigils={
+ ridge:{key:'slam',leader:'leader',x:27,y:13,guard:'Brenna',place:'Shale Ridge, east of Pella',
+  name:'Heavy Slam',type:'normal',category:'Physical',power:25,description:'Drops onto the foe with full body weight.',
+  families:['Hushop','Brocket','Hartwarden','Gryphalon','Mallowump','Shalehog','Oredillo','Cragmaw','Sootram','Magnip']},
+ briar:{key:'static',leader:'ash',x:27,y:13,guard:'Warden Ash',place:'Amberbough, south of the cave exit',
+  name:'Static Pulse',type:'zap',category:'Special',power:23,description:'Releases a short pulse of stored charge.',accept:['zap']},
+ lake:{key:'echo',leader:'reeve',x:26,y:10,guard:'Diver Reeve',place:'Mirror Lake, on the east bank',
+  name:'Echo Burst',type:'normal',category:'Special',power:30,description:'Layers echoes into a single pressure wave.',
+  families:['Bellkit','Chirrup','Orbloom','Hushop','Gustling','Wispowl','Wickbat','Reedwing','Brinell']},
+ vault:{key:'fang',leader:'shade',x:26,y:9,guard:'the Sunvault Shade',place:'Sunvault, north of the east path',
+  name:'Thunder Fang',type:'zap',category:'Physical',power:32,description:'Sends a jolt through a snapping bite.',
+  families:['Flickit','Zippit','Voltwig']}
+};
+const sigils=Object.values({...gymSigils,...fieldSigils}).map(m=>({power:16,accuracy:100,...m}));
+const canLearnSigil=(s,m)=>m.families?m.families.includes(s):typesOf(s).some(t=>m.accept.includes(t));
+const ownsSigil=m=>S.done['sigil_'+m.key];
 const chestTile={x:9,y:3};
 const gymChestAt=(x,y)=>x===chestTile.x&&y===chestTile.y&&gymSigils[S.map]&&!ownsSigil(gymSigils[S.map]);
+function sigilChestAt(x,y){
+ const m=fieldSigils[S.map];
+ return m?x===m.x&&y===m.y&&!ownsSigil(m):gymChestAt(x,y)
+}
 function claimSigil(){
- const m=gymSigils[S.map];
+ const m=gymSigils[S.map]||fieldSigils[S.map];
  if(!m||ownsSigil(m))return;
- if(!S.done[m.leader])return say(['Locked. Defeat this gym’s leader to open the chest.']);
- S.done['sigil_'+m.leader]=1;
- S.glimmer+=m.bonus;
+ if(!S.done[m.leader])return say(['Locked. Defeat '+(m.guard||'this gym’s leader')+' to open the chest.']);
+ const key='sigil_'+m.key,bonus=m.bonus||0;
+ S.done[key]=1;
+ S.glimmer+=bonus;
  if(!save()){
-  delete S.done['sigil_'+m.leader];S.glimmer-=m.bonus;
+  delete S.done[key];S.glimmer-=bonus;
   return say(['Could not save the reward. The chest is still here.'])
  }
- say([moveLabel(m)+' Sigil and '+m.bonus+' Glimmer! Open your Bag outside battle to teach this move as often as you like.'])
+ const extra=bonus?' and '+bonus+' Glimmer':'';
+ say([moveLabel(m)+' Sigil'+extra+'! Open your Bag outside battle to teach this move as often as you like.'])
+}
+function sigilHint(id,lines){
+ const reward=Object.values(fieldSigils).find(m=>m.leader===id);
+ if(reward&&!ownsSigil(reward))lines.push('A Sigil chest unlocked in '+reward.place+'. Face it and press Action.')
 }
 function sigilMenu(m,ctx){
  const back=()=>sigilMenu(m,ctx);
@@ -1902,7 +1925,7 @@ function sigilMenu(m,ctx){
   const reason=known?'Already knows':allowed?'Teach':'Incompatible';
   return [display(c)+' · '+reason,allowed&&!known?()=>offer(c,m,()=>{save();back()}):null]
  });
- choose(moveLabel(m)+' · Reusable Sigil\n'+m.description+'\nFor '+m.accept.map(t=>typeSymbols[t]+' '+cap(t)).join(' or '),[
+ choose(moveLabel(m)+' · Reusable Sigil\n'+m.description+'\n'+(m.families?'Check your team for compatible families.':'For '+m.accept.map(t=>typeSymbols[t]+' '+cap(t)).join(' or ')),[
   ['Move details',()=>moveInfo(S.team[0],m,back)],...rows,['Back',()=>openBag(ctx)]])
 }
 function learned(c){
@@ -1915,9 +1938,9 @@ function offer(c,m,next){
  const active=learned(c);
  if(active.length<4){c.slots.push(m.name);return say([display(c)+' learned '+m.name+'!'],next)}
  const ask=()=>choose(display(c)+' can learn '+m.name+'. Which move should it forget?',
- [...active.map((old,i)=>[old.name,()=>choose((old.accept?'Forget ':'Permanently forget ')+old.name+' and learn '+m.name+'?',[
+ [...active.map((old,i)=>[old.name,()=>choose((old.key?'Forget ':'Permanently forget ')+old.name+' and learn '+m.name+'?',[
  ['Go back',ask],['Forget '+old.name,()=>{c.slots[i]=m.name;say([display(c)+' learned '+m.name+'!'],next)}]])]),
- ['Keep current moves',m.accept?next:()=>choose('Pass on '+m.name+' permanently?',[['Go back',ask],['Skip '+m.name,next]])]]);
+ ['Keep current moves',m.key?next:()=>choose('Pass on '+m.name+' permanently?',[['Go back',ask],['Skip '+m.name,next]])]]);
  ask();
 }
 function growthPanel(c,old,next,totals=false){
@@ -3284,6 +3307,7 @@ function battle(team,id,pendingWild){
    if(id==='maris'&&!S.done.harborLit)lines.push('Maris hands you the Tide Lens.','Maris: Follow the pier south and fit it into the beacon. The Silverwake can sail once the channel is lit.')
    if(id==='veyra'&&!S.done.bell)lines.push('Veyra gives you the Moon Chime.','Veyra: Hang it on the bell south of the gym. Let the islands hear it again.')
    if(gymSigils[S.map]?.leader===id)lines.push('The chest to the right of the leader clicks open. Face it and press Action to collect your Move Sigil.');
+   sigilHint(id,lines);
    BrokenLight.win(id,lines);
  if(id==='shade'){restoreChime();lines.push('The Shade dissolves. The forest and cave glow again, but the harbor beacon stays dark.','Guard Jasper: The amber is warm again. Thank you, Keeper.')}
   }
@@ -3573,7 +3597,7 @@ function fieldAction(){
  const [dx,dy]={n:[0,-1],s:[0,1],e:[1,0],w:[-1,0]}[S.face];
  const M=MAPS[S.map],x=S.x+dx,y=S.y+dy,t=M.m[y]?.[x];
  if(BrokenLight.intercept(x,y,true))return;
- if(gymChestAt(x,y))return claimSigil();
+ if(sigilChestAt(x,y))return claimSigil();
  if(S.map==='haven'&&S.x===15&&((x===14&&(y===17||y===18))||(x===15&&y===19&&!S.done.maris)))return harborKeeper();
  if(t!=='X'&&edgeBlocked(M.m,S.x,S.y,dx,dy))return takeFind(S.x,S.y);
  if((S.map==='vesper'&&x===15&&y===14)||(S.map==='sunquay'&&x===14&&y===10)||
@@ -3590,7 +3614,7 @@ function tryStep(dx,dy){
  S.face=dy<0?'n':dy>0?'s':dx<0?'w':'e';draw();
  const M=MAPS[S.map],x=S.x+dx,y=S.y+dy;
  if(!clipOrigin){
- if(BrokenLight.intercept(x,y,false)||gymChestAt(x,y))return;
+ if(BrokenLight.intercept(x,y,false)||sigilChestAt(x,y))return;
   if(S.map==='fen'&&x===29&&y===11){
    landAt('ascent',4,25,'e');supplyOrbs(false);return
   }
@@ -6098,10 +6122,10 @@ const techniques={
  leap:'Pounce|Pond leap|Lily rush|Bolt leap|Pillow Press',
  slash:'Searing claw|Moss swipe|Slicing wing|Flash paw',
  jab:'Coal kick|Fin slap|Vine jab|Static jab|Wing slap|Gravel jab|Breaker kick|Thunder kick|Gale kick|Quill tap|Nut flick',
- rush:'Body rush|Tidal bulwark|Scorch charge|Root ram|Bolt crash|Plate charge|Ember dash|Forest shove|Timber crash|Stone shove|Torrent crash|Quarry crash|Root crusher|Bark bash|Basalt bash|Shale breaker|Pyre crash|Hurricane crash|Rapids slam|Polarity Crash|Thunderclap|Wool bump',
+ rush:'Body rush|Tidal bulwark|Scorch charge|Root ram|Bolt crash|Plate charge|Ember dash|Forest shove|Timber crash|Stone shove|Torrent crash|Quarry crash|Root crusher|Bark bash|Basalt bash|Shale breaker|Pyre crash|Hurricane crash|Rapids slam|Polarity Crash|Thunderclap|Wool bump|Heavy Slam',
  dive:'Dive gust|Reed dive|Typhoon dive|Sky plunge|Summit dive|Mountain crush',
  roll:'Ore roll|Copper curl|Boulder tumble|Ore avalanche|Meteor wheel|Tsunami roll|Tuft roll|Petal spin',
- jaws:'Blaze fang|Thorn bite|Flint bite|Boulder bite|Caldera jaws|Pole pinch|Clamp shock',
+ jaws:'Blaze fang|Thorn bite|Flint bite|Boulder bite|Caldera jaws|Pole pinch|Clamp shock|Thunder Fang',
  stomp:'Bonfire stomp|Bramble quake|Ridge quake|Tectonic slam|Granite slam|Continental rift|Faultline Collapse',
  whip:'Leaf whip|Bramble lash',
  roots:'Root snare|Wild bloom|Crown canopy|Fault garden|Ancient timber',
@@ -6112,10 +6136,10 @@ const techniques={
  bubble:'Bubble burst|Bubble cannon|Breeze bubble',
  wave:'Ripple|Rolling wave|Surging tide|Deep current',
  geyser:'Pond splash|Foam geyser|Monsoon call',
- pulse:'Wing pulse|Resonance|Ring current|Ocean choir|Peep|Grand Refrain|Core pulse|Sleepy hum|Iron field',
+ pulse:'Wing pulse|Resonance|Ring current|Ocean choir|Peep|Grand Refrain|Core pulse|Sleepy hum|Iron field|Echo Burst',
  vortex:'Twister|Sand spiral|Whirlpool|Inferno arc|Cyclone burst|Wind vortex|Spiral sea',
  gust:'Gale|Wing gust|Marsh gale|Dusk breeze|Delta squall|Jet stream|Mist Gust|Echo Gust|Resonant Gale|Slipstream Kick|Quill Squall',
- bolt:'Spark|Glow zap|Sky discharge|Static storm|Thunder loom|Beacon flash|Midnight beacon|Tail Circuit|Fur spark|Bark flash|Cub crackle',
+ bolt:'Spark|Glow zap|Sky discharge|Static storm|Thunder loom|Beacon flash|Midnight beacon|Tail Circuit|Fur spark|Bark flash|Cub crackle|Static Pulse',
  stream:'Splash shot|Mist jet|Furnace breath|Air jet|Magma spit|Furnace jet|Steam Burst',
  ray:'Sky lance|Volt beam|Verdant ray|Crystal ray|Diamond flare',
  orb:'Flare|Cinder spit|Solar flare|Sunheart|Starfire|Sunseed burst|Corona Bloom|Halo flare'
@@ -7258,11 +7282,17 @@ function paintLoweredWorld(px,py,rows,paintOnly){
  const footLift=microGrid(rows).hasEdges?13/32:0;
  // The moving feet follow the interpolated step, including reversals.
  const keeper={x:px*32,base:(py-footLift)*32+28,priority:3};
+ const chest=fieldSigils[S.map];
+ if(chest&&!ownsSigil(chest))objects.push({x:chest.x*32,base:(chest.y-footLift)*32+28,priority:2,chest});
  objects.push(keeper);
  objects.sort((a,b)=>a.base-b.base||a.priority-b.priority||a.x-b.x);
  for(const o of objects){
   const y=Y(o.base),k=farScale+falloff*y;
   const x=Math.round(floorX(o.x,y)),right=Math.round(floorX(o.x+32,y));
+  if(o.chest){
+   g.save();g.translate(Math.round(floorX(o.x+16,y)),y);g.scale(k,k);
+   pool(0,0,17,5,'#100c2b88');g.scale(.84,.9);drawChest(0,0,!!S.done[o.chest.leader]);g.restore();continue
+  }
   if(o===keeper){castAt(px,py-footLift,'keeper');continue}
   if(o.ends){raisedWall(o);continue}
   if(o.cliff){

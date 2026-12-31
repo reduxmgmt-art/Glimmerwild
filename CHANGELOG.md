@@ -1,5 +1,9 @@
 # Releases
 
+## v1.23
+
+Four optional chests teach reusable moves. Look east of Pella after Brenna, south of Warden Ash after his battle, on Mirror Lake’s east bank after Diver Reeve and north of the Sunvault exit path after the Shade. Each chest has its own collection flag. All 44 families can learn at least one Sigil. This build starts a separate save and preserves v1.22.
+
 ## v1.22
 
 Hushop learns Slipstream Kick at 13. Brocket learns Slate Flick at 14 and Cairn Crash at 37. Hartwarden learns Tunnel Break at 24 and Gryphalon learns Quill Squall at 36. These attacks replace existing slots. Bellkit and Mallowump keep all-Normal moves. All families retain 16 moves. This build starts a fresh save and preserves v1.21.

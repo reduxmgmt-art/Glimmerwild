@@ -32,6 +32,8 @@ def check(page, url):
       }
       document.body.classList.remove("reading")
     }""")
+    page.fill('#search', 'Thunder Fang')
+    assert page.locator('#grid a:visible').count() == 7
     page.fill('#search', 'Stormane')
     assert page.locator('#grid a:visible').count() == 1
     page.fill('#search', 'Vesperyn')
