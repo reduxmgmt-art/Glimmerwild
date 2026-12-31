@@ -4,9 +4,9 @@ Read [AGENTS.md](AGENTS.md) first. Check [live issues and assignments](https://g
 
 ## Where to resume
 
-**v1.28 (128)** is the playable baseline. Touch-first layouts suppress accidental selection (#16). Verify on physical phones when available. The save key is `glimmer-v128`. [Play](https://reduxmgmt-art.github.io/Glimmerwild/?v=128) · [Atlas](https://reduxmgmt-art.github.io/Glimmerwild/atlas.html?v=128) · [Recovery checkpoints](CHANGELOG.md#release-checkpoints)
+**v1.29 (129)** is the playable baseline. Touch-first layouts suppress accidental selection (#16). Verify on physical phones when available. The save key is `glimmer-v129`. [Play](https://reduxmgmt-art.github.io/Glimmerwild/?v=129) · [Atlas](https://reduxmgmt-art.github.io/Glimmerwild/atlas.html?v=129) · [Recovery checkpoints](CHANGELOG.md#release-checkpoints)
 
-**Next decision** · [Step 2C #14](https://github.com/reduxmgmt-art/Glimmerwild/issues/14) has an approved [identity principle and mix](DESIGN_RULES.md#creature-identity). The initial family audit is complete. Saltip’s approved [physical defense specialization](ROADMAP.md#step-2c-proposals) shipped in v1.26. Quillfin and Saberay gained their physical specialty in v1.27. v1.28 gives Gleamwing an earlier payoff and trainers more focused moves at unchanged levels. Next compare Pebblit and Oredillo with Shalehog and Cragmaw. Get approval for specific changes. Keep maps and habitats deferred, XP separate and chart experiments in Step 5. Pause before Step 3.
+**Next decision** · [Step 2C #14](https://github.com/reduxmgmt-art/Glimmerwild/issues/14) has an approved [identity principle and mix](DESIGN_RULES.md#creature-identity). The initial family audit is complete. Saltip’s approved [physical defense specialization](ROADMAP.md#step-2c-proposals) shipped in v1.26. Quillfin and Saberay gained their physical specialty in v1.27. v1.28 gives Gleamwing an earlier payoff and trainers more focused moves at unchanged levels. v1.29 adds the gem-based attacks from Cobblor onward and special defense for Oredillo. Next review the starter alternatives. The [Shocktail prototype](ROADMAP.md#expansion) is a separate local trial, outside the published roster. Get approval for specific changes. Keep maps and habitats deferred, XP separate and chart experiments in Step 5. Pause before Step 3.
 
 ## Delivered in Step 2B
 

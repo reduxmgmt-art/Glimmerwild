@@ -1,5 +1,9 @@
 # Releases
 
+## v1.29
+
+Pebblit keeps its original stats through level 14. At level 15, Cobblor’s forehead gem focuses sunlight and raises Special Attack. Prism Burst replaces Crystal Ray at level 27 and Monolith’s Continental Rift becomes special at level 60. Oredillo and Alloyroll trade physical Defense for Special Defense. Both families retain their stat totals. The new save slot preserves v1.28 data.
+
 ## v1.28
 
 Glowfly learns Beacon Flash as it evolves into Gleamwing at level 13. It gains Speed and Special Attack earlier and keeps its original level-100 stats. Trainers benefit from the same growth and favor effective, accurate moves more often. Route levels stay the same.

@@ -66,6 +66,8 @@ Use this approximate mix across evolution families. Count each line once by its 
 | Extreme specialist | 15% | Excels at one job and needs teammates to cover a pronounced weakness. |
 | Unique | 5% | Enables an unusual tactic that changes how the player builds a team. |
 
+Ground special attacks in a visible feature or a specific behavior. For example, Cobblor and Monolith can focus sunlight through their forehead gem. Pebblit gains that ability only on evolution.
+
 Prefer moderate specialization. Use extremes selectively when a distinct tactical choice justifies the tradeoff. Never force a change solely to hit a percentage.
 
 ## Creature evolution

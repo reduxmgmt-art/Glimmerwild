@@ -89,6 +89,17 @@ const choices=[null,'luma','maris'].map(effectiveChoices);
 assert(choices[0]<choices[1]&&choices[1]<choices[2]&&choices[2]<1000);
 console.log('Strong moves per 1000 decisions (wild, trainer, boss)',choices);
 
+// Pebblit retains its original opening stats. The gem appears at evolution.
+assert.deepEqual(Object.values(game.speciesStats({s:'Pebblit',lv:8})),[73,26,33,20,25,17]);
+assert.equal(game.speciesStats({s:'Pebblit',lv:14}).specialAttack,27);
+assert.equal(game.speciesStats({s:'Pebblit',lv:15}).specialAttack,35);
+assert.deepEqual(Array.from(game.finalStats.Pebblit),[209,112,119,112,102,78]);
+assert.deepEqual(Array.from(game.finalStats.Oredillo),[214,145,131,69,159,90]);
+const prism=game.learnset('Pebblit').find(m=>m.level===27);
+assert.deepEqual([prism.name,prism.type,prism.category,prism.power,prism.accuracy],
+ ['Prism burst','rock','Special',46,100]);
+assert.equal(game.learnset('Pebblit').at(-1).category,'Special');
+
 // Quillfin keeps special coverage alongside its physical Water attacks.
 assert.deepEqual(Array.from(game.finalStats.Quillfin),[195,155,130,90,85,115]);
 const quillMoves=game.learnset('Quillfin');
