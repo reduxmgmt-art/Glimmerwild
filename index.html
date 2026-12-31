@@ -918,7 +918,7 @@ const families={
  "Saltip":[[[28,"Breakclaw"]],62,"Breaker vise"],"Fenfawn":[[[31,"Lumenhart"]],61,"Solstice grove"],"Kiteray":[[[34,"Galefin"]],63,"Cyclone sail"],"Scorling":[[[37,"Kilnsting"]],64,"Caldera sting"],
  "Mossnut":[[[15,"Snagroot"]],63,"Oldwood snare"],"Wickbat":[[[17,"Belflare"]],64,"Belfry blaze"],"Rivetick":[[[23,"Coilclaw"]],65,"Foundry arc"],"Brinell":[[[22,"Tolltide"]],66,"Ringing flood"],"Quillfin":[[[29,"Saberay"]],67,"Razor tide"],"Sootram":[[[30,"Kilnhorn"]],63,"Kiln breaker"],"Wispowl":[[[31,"Veilarch"]],64,"Midnight choir"],"Voltwig":[[[35,"Voltwyrm"],[55,"Thundrake"]],65,"Sky rupture"],"Tidecoil":[[[36,"Deepcrest"],[56,"Abyssalyn"]],66,"Deepwater tomb"],"Vesperyn":[[],67,"Vesper hymn"],"Embercub": [[[14, "Flarelynx"], [32, "Solmane"]], 62, "Sunheart"], "Puddlet": [[[16, "Brookfin"], [34, "Tiderune"]], 64, "Ocean choir"], "Sproutling": [[[15, "Budhart"], [33, "Canopine"]], 63, "Crown canopy"], "Zapmoth": [[[18, "Voltsilk"], [32, "Stormveil"]], 60, "Thunder loom"], "Dewfrog": [[[12, "Mistoad"], [30, "Bogbaron"]], 58, "Monsoon call"], "Burrmole": [[[16, "Thornborer"], [34, "Rootquake"]], 65, "Fault garden"], "Ripplet": [[[17, "Rillfin"]], 56, "Spiral sea"], "Reedwing": [[[14, "Marshglide"], [31, "Windheron"]], 61, "Delta squall"], "Lilypup": [[[15, "Bloomhound"], [33, "Lotushowl"]], 60, "Lotus tide"], "Glowfly": [[[13, "Gleamwing"]], 55, "Midnight beacon"], "Mosscub": [[[17, "Fernbear"], [35, "Groveclaw"]], 66, "Ancient timber"], "Capling": [[[14, "Sporecap"], [30, "Mycelord"]], 59, "Spore eclipse"], "Shalehog": [[[18, "Slateboar"], [36, "Cragbristle"]], 67, "Shale breaker"], "Cindernewt": [[[16, "Coalcrest"], [34, "Pyroskink"]], 64, "Furnace jet"], "Oredillo": [[[20, "Alloyroll"]], 58, "Meteor wheel"], "Cliffhawk": [[[19, "Peakraptor"]], 62, "Summit dive"], "Gustling": [[[12, "Whirlwisp"], [28, "Tempestrel"]], 57, "Wind vortex"], "Pebblit": [[[15, "Cobblor"], [32, "Monolith"]], 60, "Continental rift"], "Cragmaw": [[[20, "Ravageode"]], 68, "Caldera jaws"]}, pools={"fire": "Coal kick|Ash plume|Flame rush|Furnace breath|Blaze fang|Heat mirage|Bonfire stomp|Inferno arc|Scorch charge|Starfire|Pyre crash", "water": "Fin slap|Mist jet|River rush|Bubble cannon|Rapids slam|Rain lance|Breaker kick|Whirlpool|Torrent crash|Deep current|Tsunami roll", "leaf": "Vine jab|Seed spray|Briar charge|Petal gale|Thorn bite|Pollen burst|Bark bash|Verdant ray|Root crusher|Wild bloom|Bramble quake", "zap": "Static jab|Arc flash|Spark rush|Volt beam|Shock bite|Plasma pulse|Thunder kick|Chain arc|Bolt crash|Sky discharge|Storm pounce", "rock": "Gravel jab|Dust blast|Rubble roll|Crystal ray|Flint bite|Geode pulse|Basalt bash|Sand spiral|Quarry crash|Diamond flare|Tectonic slam", "wind": "Wing slap|Air jet|Gust rush|Sky lance|Slicing wing|Crosswind|Gale kick|Twister|Typhoon dive|Jet stream|Hurricane crash", "normal": "Quick jab|Echo call|Body rush|Sonic cry|Wild bite|Resonance|Heavy stomp|Shock wave|Power slam|Battle roar|Wild charge"};
 // Each family uses one record for progression, battle data and the rotating model.
-const normals={
+const familyData={
  Hushop:{
   tier:'Common',role:'Quick striker',ev:5,stats:[177,119,94,94,102,141],base:[14,9,8,10,17],hp:75,
   forms:[[12,'Velhare'],[29,'Jackalune']],rates:[255,120,45],finish:[54,'Moonbound kick'],
@@ -958,11 +958,59 @@ const normals={
   moves:[['Quill jab','Physical',19,'Jabs with a stiff collar feather.'],['Pride call','Special',23,'Lets out a piercing challenge.'],['Talon sweep','Physical',28,'Sweeps both foreclaws across the foe.']],
   lore:'It collects the quills of its elders. The first gold feather marks the day it can guard a pass alone.',
   colors:'cf6946 483150 e85c51 ffd878',coats:[],shape:[[184],0,-6,11,14]
- }
+ },
+ Zippit:{
+  type:'zap',tier:'Common',role:'Swift caster',ev:5,stats:[174,95,91,141,102,145],base:[9,9,16,10,17],hp:73,
+  forms:[[18,'Voltail']],rates:[255,110],finish:[55,'Tail Circuit'],
+  levels:[1,1,5,9,13,17,20,24,27,31,35,39,43,48,52],
+  moves:[['Fur spark','Special',17,'Shakes sparks from its fur.'],['Nut flick','Physical',21,'Flicks a charged acorn.'],['Bark flash','Special',25,'Discharges static gathered from bark.']],
+  lore:'It rubs its tail on amber bark. Travelers follow the zigzag glow home after dusk.',
+  colors:'efa335 943e24 ffed68 62edec',coats:['cf6724'],shape:[[83,123],0,-6,10,13]
+ },
+ Magnip:{
+  type:'zap',tier:'Uncommon',role:'Armored striker',ev:2,stats:[198,148,162,94,109,76],base:[16,18,9,11,7],hp:83,
+  forms:[[28,'Polarhorn']],rates:[185,80],finish:[57,'Polarity Crash'],
+  levels:[1,1,6,10,14,18,22,26,29,33,37,41,45,49,53],
+  moves:[['Pole pinch','Physical',18,'Snaps its magnetic pincers shut.'],['Iron field','Special',22,'Sends a wave through iron dust.'],['Clamp shock','Physical',27,'Locks on and jolts the target.']],
+  lore:'Magnetic ore clings to its shell. A grown Polarhorn can hold stones aloft between its horns.',
+  colors:'428abb 1a214f ffd432 fff349',coats:['244b90'],shape:[[82,122],0,1,13,14]
+ },
+ Flickit:{
+  type:'zap',tier:'Rare',role:'Thunder striker',ev:1,stats:[200,173,116,103,103,147],base:[19,12,10,10,16],hp:83,
+  forms:[[34,'Stormane']],rates:[85,40],finish:[59,'Thunderclap'],
+  levels:[1,1,7,11,15,19,23,27,31,34,38,42,46,51,55],
+  moves:[['Flash paw','Physical',19,'Swipes with a glowing paw.'],['Cub crackle','Special',23,'Growls in a shower of sparks.'],['Bolt leap','Physical',27,'Bounds forward on charged paws.']],
+  lore:'Its paws light up before a storm. Stormane climb the highest cliffs to recharge their manes.',
+  colors:'514962 261f39 ffc32d ffe970',coats:['32314b'],shape:[[85,142],0,-7,11,14]
+ },
+ Orbloom:{
+  type:'zap',tier:'Uncommon',role:'Spark ward',ev:4,stats:[176,83,102,157,153,113],base:[8,10,16,16,11],hp:74,
+  forms:[],rates:[160],finish:[56,'Corona Bloom'],
+  levels:[1,1,6,10,14,18,21,25,29,33,37,41,45,49,53],
+  moves:[['Core pulse','Special',17,'Pulses from its bright center.'],['Petal spin','Physical',21,'Spins six conductors at once.'],['Halo flare','Special',26,'Flares in a ring of lightning.']],
+  lore:'It blooms where lightning strikes twice. Some Keepers believe the bolt itself woke up.',
+  colors:'76edff 43328c ffea67 9afff6',coats:[],shape:[[111],0,0,0,13]
+ },
+ Chirrup:{
+  tier:'Common',role:'Song caster',ev:3,stats:[173,86,94,148,118,125],base:[8,9,16,12,13],hp:72,
+  forms:[[16,'Cantowl']],rates:[255,120],finish:[54,'Grand Refrain'],
+  levels:[1,1,6,10,13,16,20,23,27,31,35,39,44,48,51],
+  moves:[['Peep','Special',17,'Sings a sharp high note.'],['Quill tap','Physical',21,'Taps with a stiff feather.'],['Echo Gust','Special',24,'Carries a note on a sudden gust.','wind']],
+  lore:'Its evening call travels for miles. Keepers once sent messages between villages in song.',
+  colors:'ffe0af 603859 ff926d 7dffd7',coats:['965381'],shape:[[76,111],0,-5,8,14]
+ },
+ Mallowump:{
+  tier:'Uncommon',role:'Woolly guardian',ev:0,stats:[231,127,132,88,137,67],base:[13,14,8,14,6],hp:96,
+  forms:[],rates:[175],finish:[56,'Pillow Press'],
+  levels:[1,1,7,11,14,18,22,26,30,33,37,41,45,49,53],
+  moves:[['Wool bump','Physical',17,'Bumps with a woolly shoulder.'],['Sleepy hum','Special',21,'Hums a deep rumbling note.'],['Tuft roll','Physical',26,'Rolls into a soft heavy ball.']],
+  lore:'Small creatures nap in its wool. A sleeping herd looks like a bank of morning fog.',
+  colors:'fff0dc 714435 fab78d 92edca',coats:[],shape:[[113],0,1,15,13]
+ },
 };
-for(const [s,f] of Object.entries(normals)){
+for(const [s,f] of Object.entries(familyData)){
  const [start]=f.moves;
- SP[s]=['normal',f.hp>=85?22:19,'#'+f.colors.slice(0,6),start[0],2];
+ SP[s]=[f.type||'normal',f.hp>=85?22:19,'#'+f.colors.slice(0,6),start[0],2];
  families[s]=[f.forms,...f.finish];
 }
 function stage(c){
@@ -1291,7 +1339,7 @@ function lightPassages(){
 
  const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=120,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=121,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1337,9 +1385,9 @@ const trainingPools=[
  ["Fenfawn","Brinell","Wispowl",'Puddlet','Capling','Lilypup'],
  ["Kiteray","Wickbat",'Zapmoth','Gustling','Ripplet','Reedwing']
 ];
-for(const [s,f] of Object.entries(normals)){
+for(const [s,f] of Object.entries(familyData)){
  const [opening,...early]=f.moves;
- const attacks=early.map(([name,category,power,text])=>[name,'normal',category,power,text]);
+ const attacks=early.map(([name,category,power,text,type])=>[name,type||SP[s][0],category,power,text]);
  PROFILES[s]=[f.role,f.base,opening[1],opening[2],...attacks];
  rarity[s]=f.tier;
  finalStats[s]=f.stats;
@@ -1784,7 +1832,7 @@ const previousSchedule={
 const schedules={
  "Saltip":[1,1,7,11,15,19,22,26,30,33,37,42,46,51,56],"Fenfawn":[1,1,6,10,14,17,21,25,29,32,36,41,45,50,55],"Kiteray":[1,1,8,12,16,20,23,27,30,33,38,42,47,52,57],"Scorling":[1,1,7,11,15,18,22,26,31,35,39,43,48,53,58],
  "Mossnut":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Wickbat":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Rivetick":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Brinell":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Quillfin":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Sootram":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Wispowl":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Voltwig":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Tidecoil":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Vesperyn":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Embercub": [1, 1, 7, 12, 18, 21, 24, 28, 33, 38, 41, 47, 51, 54, 59], "Puddlet": [1, 1, 8, 13, 17, 23, 27, 30, 33, 37, 41, 45, 49, 54, 59], "Sproutling": [1, 1, 9, 14, 20, 24, 27, 30, 34, 38, 42, 45, 50, 53, 58], "Zapmoth": [1, 1, 7, 12, 20, 23, 28, 32, 36, 39, 43, 46, 49, 52, 55], "Dewfrog": [1, 1, 9, 13, 17, 22, 26, 29, 32, 36, 40, 43, 48, 51, 54], "Burrmole": [1, 1, 7, 13, 18, 21, 25, 29, 34, 38, 42, 46, 49, 55, 60], "Ripplet": [1, 1, 8, 14, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50], "Reedwing": [1, 1, 7, 12, 17, 22, 25, 29, 32, 36, 39, 44, 48, 51, 55], "Lilypup": [1, 1, 9, 13, 20, 25, 29, 34, 37, 40, 43, 47, 50, 54, 57], "Glowfly": [1, 1, 7, 14, 20, 23, 26, 29, 32, 35, 38, 42, 45, 48, 51], "Mosscub": [1, 1, 9, 13, 20, 24, 28, 33, 38, 41, 44, 48, 53, 56, 60], "Capling": [1, 1, 8, 14, 19, 23, 26, 31, 35, 38, 41, 44, 48, 52, 55], "Shalehog": [1, 1, 8, 12, 18, 24, 27, 32, 37, 43, 47, 52, 56, 59, 63], "Cindernewt": [1, 1, 7, 13, 18, 24, 28, 32, 37, 40, 44, 48, 51, 56, 60], "Oredillo": [1, 1, 7, 13, 18, 22, 25, 28, 32, 36, 39, 45, 48, 51, 54], "Cliffhawk": [1, 1, 7, 12, 20, 23, 27, 30, 36, 40, 43, 46, 50, 56, 59], "Gustling": [1, 1, 7, 13, 20, 23, 26, 29, 32, 35, 38, 41, 44, 48, 53], "Pebblit": [1, 1, 8, 12, 17, 21, 24, 27, 30, 33, 36, 39, 41, 44, 47], "Cragmaw": [1, 1, 9, 13, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 49]};
-for(const [s,f] of Object.entries(normals)){
+for(const [s,f] of Object.entries(familyData)){
  ABOUT[s]=f.lore;
  MOVES[s]=f.moves[0][3];
  schedules[s]=previousSchedule[s]=f.levels
@@ -1798,6 +1846,7 @@ const learnset=s=>{
   {level:1,name:'Pounce',type:'normal',category:'Physical',power:15,description:'A plain leaping tackle that every creature knows.'},
   ...[[6,l6],[9,l9]].map(([level,[name,type,category,power,description]])=>({level,name,type,category,power,description})),
   ...[12,15,18,21,24,27,30,34,38,43,49].map((level,i)=>{
+   if(s==='Chirrup'&&i===7)return {level,name:'Resonant Gale',type:'wind',category:'Special',power:42,description:'Fans a high note into a swirling gale.'};
    const type=i===2||i===5?'normal':i%3===1&&TYPE2[s]?TYPE2[s]:SP[s][0];
    const name=pools[type].split('|')[i],category=i%2?'Special':'Physical';
    const description=['Strikes quickly at close range.','Unleashes a concentrated burst from a distance.','Builds momentum and charges the foe.','Projects a focused stream of energy.','Bites down with elemental force.','Sends out a resonating pulse.','Drives a heavy blow into the target.','Whips up a swirling wave of energy.','Crashes into the foe at full speed.','Releases a surge of stored power.','Throws its full weight behind a finishing blow.'][i];
@@ -3026,7 +3075,7 @@ const captureRates={
  Capling:[190,90,45],Shalehog:[120,75,45],Cindernewt:[120,75,45],
  Oredillo:[90,45],Cliffhawk:[75,45],Pebblit:[255,120,45],Cragmaw:[45,25]
 };
-for(const [s,f] of Object.entries(normals))captureRates[s]=f.rates;
+for(const [s,f] of Object.entries(familyData))captureRates[s]=f.rates;
 function shakeThreshold(c,bonus=1){
  const hp=maxHp(c),base=captureRates[c.s][stage(c)];
  if(c.hp<=0)return 0;
@@ -4132,7 +4181,7 @@ const evolvedCoats={
  Oredillo:['805069'],Shalehog:['525c74','383e56'],Sootram:['743144'],Wispowl:['555795'],
  Tidecoil:['2d7295','463f83'],Voltwig:['4552a2','322d71']
 };
-for(const [s,f] of Object.entries(normals)){
+for(const [s,f] of Object.entries(familyData)){
  builds[s]=f.shape;
  heraldry[s]=f.colors;
  evolvedCoats[s]=f.coats
@@ -4218,10 +4267,96 @@ function gryphonShape(p){
  lance(deep,0,9,-14,9,-3,-33,3,9,2);
  b(accent,9,-3,-33,5,7,5)
 }
-const normalShapes={Hushop:hareShape,Brocket:badgerShape,Bellkit:lynxShape,Hartwarden:hartShape,Gryphalon:gryphonShape};
+function squirrelShape(p){
+ const {b,pair,lance,coat,accent,bone,deep,r,z,top}=p;
+ normalBody(p);
+ pair(s=>{
+  lance(coat,s*8,top-5,z,s*(14+r*4),top-21-r*6,z-4,6);
+  lance(deep,s*8,top-5,z+4,s*14,top-18-r*4,z,3);
+  b(bone,s*9,top+4,z+7,5);
+ });
+ const a=24+r*11;
+ for(const col of [deep,coat,accent]){
+  const t=col===deep?0:col===coat?1:2,k=8+r-t*2;
+  lance(col,0,10,-15,a,-5,-24+t*3,k,3,k);
+  lance(col,a,-5,-24+t*3,17,-12,-26+t*3,k,0,k);
+  lance(col,17,-12,-26+t*3,a+7,-26-r*12,-28+t*3,k,0,1)
+ }
+}
+function magnetShape({b,pair,lance,coat,deep,accent,r,z,top}){
+ b(deep,0,7,-5,16+r*3,13,18);
+ pair(s=>{
+  b(coat,s*9,2,-7,9+r*3,12,17);
+  for(let i=0;i<3;i++){
+   const x=21+r*6-i*2;
+   lance(deep,s*12,9,5-i*10,s*x,19,11-i*11,4, -5,2);
+   b(accent,s*10,0,-20+i*6,2,10,2)
+  }
+  const x=s*(12+5*r),y=top-9-16*r;
+  lance(deep,s*8,top+6,z+4,x,y,z+10,5,0,4);
+  lance(coat,x,y,z+10,s*6,y-3,z+12,4,0,3);
+  b(accent,s*6,y-3,z+12,3.5)
+ })
+}
+function lionShape(p){
+ const {b,pair,lance,plume,coat,deep,accent,r,z,top,bulk}=p;
+ normalBody(p);
+ pair(s=>{
+  b(deep,s*11,top-9,z,6);
+  b(accent,s*11,top-9,z+3,4);
+  b(accent,s*(bulk-6),23+2*r,10,5,3,6);
+  if(r)for(let j=0;j<8;j++){
+   const a=j*.43,t=24+j%2*6;
+   plume(s*8,top,z-5,s*t*Math.sin(a),top-t*Math.cos(a),z-7,7,j%2?'#ff8422':accent)
+  }
+ });
+ lance(deep,0,10,-17,-20,-12,-28,3,12,2);
+ lance(accent,-20,-10,-28,-17,-24,-27,5)
+}
+function orbShape({b,coat,deep,accent}){
+ b(deep,0,0,-3,15);
+ for(let j=0;j<6;j++){
+  const a=j*Math.PI/3;
+  for(let i=0;i<=12;i++){
+   const x=Math.sin(a)*(18+i*1.4),y=Math.cos(a)*(18+i*1.4),w=1+5*Math.sin(i*Math.PI/12);
+   b(deep,x,y,0,w+1);b(i>8?coat:accent,x,y,2,w)
+  }
+ }
+}
+function songShape({b,pair,plume,leg,coat,deep,accent,bone,r,z,top}){
+ b(coat,0,9,-3,14,14,14);b(accent,0,11,6,11,10,7);
+ pair(s=>{
+  leg(s*6,-1,16,25,2,accent);
+  for(let j=0;j<3;j++)plume(s*11,5,1,s*(16+j*3),14-j*5,-15-r*9,5,j===1?accent:deep);
+  if(r)for(let j=0;j<6;j++)plume(s*5,4,2,s*(22-j*3),-11+j*6,7,5,j%2?bone:accent);
+  if(r)for(let j=0;j<12;j++){
+   const a=j*.17;
+   b(bone,s*12*Math.sin(a),top-18+9*Math.cos(a),z-2,4-j*.25)
+  }
+ });
+ if(!r){
+  b(deep,0,top-13,z,4);
+  b(deep,3,top-17,z,1,6,1);
+  b(deep,6,top-22,z,4,2,2)
+ }
+}
+function woolShape(p){
+ const {b,pair,coat,deep,bone,z,top}=p;
+ normalBody(p);
+ for(let j=0;j<10;j++){
+  const a=j*Math.PI/5;
+  b(j%2?coat:bone,Math.sin(a)*14,6,Math.cos(a)*14-7,11,14,12);
+  b(coat,Math.sin(a)*10,-4,Math.cos(a)*11-6,10)
+ }
+ pair(s=>b(deep,s*14,top+2,z,5,10,5));
+ for(let i=-1;i<=1;i++)b(coat,i*6,top-9,z+3,6)
+}
+const familyShapes={
+ Zippit:squirrelShape,Magnip:magnetShape,Flickit:lionShape,Orbloom:orbShape,Chirrup:songShape,Mallowump:woolShape,
+ Hushop:hareShape,Brocket:badgerShape,Bellkit:lynxShape,Hartwarden:hartShape,Gryphalon:gryphonShape};
 function model(c,angle,battle=false){
  const name=c.s,form=stage(c),key=name+':'+form+(battle?':battle':'');
- const r=normals[name]?.forms.length===0?1:form;
+ const r=familyData[name]?.forms.length===0?1:form;
  if(portraits.has(key+'/'+angle))return portraits.get(key+'/'+angle);
  const [coat,deep,accent,eye]=heraldry[name].split(' ').map((h,i)=>'#'+(i===0&&form?evolvedCoats[name][form-1]:h));
  const black='#19162d',bone='#ffe6b2',brass='#cf8c49',silver='#c3cbe4',parts=[];
@@ -4243,8 +4378,8 @@ function model(c,angle,battle=false){
  function jewel(x,y,z,size,color=eye){
   b(brass,x,y,z,size+1,size*1.3+1,1.4);b(color,x,y,z+1,size,size*1.3,1.4);b('#fff9dc',x-.6,y-1,z+2,.8)
  }
- const avian=['Cliffhawk','Reedwing','Gryphalon'].includes(name),insect=['Glowfly','Zapmoth'].includes(name);
- const beast=!!normalShapes[name]||['Embercub','Lilypup','Sproutling','Mosscub','Shalehog','Oredillo','Cragmaw'].includes(name);
+ const avian=['Cliffhawk','Reedwing','Gryphalon','Chirrup'].includes(name),insect=['Magnip','Glowfly','Zapmoth'].includes(name);
+ const beast=(!!familyShapes[name]&&!insect&&name!=='Orbloom')||['Embercub','Lilypup','Sproutling','Mosscub','Shalehog','Oredillo','Cragmaw'].includes(name);
  const rock=SP[name][0]==='rock',aquatic=['Puddlet','Ripplet','Cindernewt'].includes(name);
  const frog=name==='Dewfrog',mole=name==='Burrmole',cap=name==='Capling',ghost=name==='Gustling';
  const [,,top,z,w]=builds[name];
@@ -4303,9 +4438,10 @@ function model(c,angle,battle=false){
   }
  }
  const PI48=Math.PI;
- if(normalShapes[name]){
+ if(familyShapes[name]){
   const p={b,pair,lance,plume,leg,coat,deep,bone,accent,eye,r,z,top,bulk:w+r*2};
-  normalBody(p);normalShapes[name](p)
+  if(['Hushop','Brocket','Bellkit','Hartwarden','Gryphalon'].includes(name))normalBody(p);
+  familyShapes[name](p)
  }else if(name==='Saltip'){
   // Tide-pool crab with a coral crown and split stone pincers.
   b(deep,0,8,-4,16+4*r,9,14);b(coat,0,5,-5,15+4*r,10,13);
@@ -5828,14 +5964,15 @@ function devTools(i=0){
 }
 
 let steps=0;
-const newHabitats={"meadow":["Hushop"],"route":["Mossnut"],"briar":["Mossnut","Wispowl"],"ridge":["Wickbat","Brocket"],"grotto":["Wickbat","Rivetick"],"ascent":["Rivetick","Voltwig","Kiteray"],"lake":["Brinell","Quillfin","Bellkit"],"strand":["Brinell","Quillfin","Tidecoil"],"vault":["Sootram","Hartwarden"],"reach":["Sootram","Voltwig","Gryphalon","Vesperyn"],"fen":["Wispowl","Fenfawn","Dewfrog"]};
+const newHabitats={"meadow":["Mallowump","Hushop"],"route":["Chirrup","Mossnut"],"briar":["Zippit","Mossnut","Wispowl"],"ridge":["Orbloom","Wickbat","Brocket"],"grotto":["Magnip","Wickbat","Rivetick"],"ascent":["Rivetick","Voltwig","Kiteray"],"lake":["Brinell","Quillfin","Bellkit"],"strand":["Brinell","Quillfin","Tidecoil"],"vault":["Flickit","Sootram","Hartwarden"],"reach":["Sootram","Voltwig","Gryphalon","Vesperyn"],"fen":["Wispowl","Fenfawn","Dewfrog"]};
 const encounterWeights={Common:20,Uncommon:14,Rare:8,Starter:0,'Pseudo-legendary':2,Legendary:1};
 const habitatCache=new Map();
 function encounterPool(map){
  const area=MAPS[map],legend=map==='reach'&&S.done.bell&&!S.done.vesperynCaught&&!S.team.some(c=>c.s==='Vesperyn')&&!S.vault.some(c=>c.s==='Vesperyn');
- const key=legend?map+'+bell':map;
+ const key=legend?map+'+bell':map==='ridge'&&S.done.leader?'ridge+light':map;
  if(!habitatCache.has(key)){
   const pool=[...area.wild,...(newHabitats[map]||[])].flatMap(s=>{
+   if(s==='Orbloom'&&!S.done.leader)return [];
    if(s==='Vesperyn'&&!legend)return [];
    return Array(encounterWeights[rarity[s]]).fill(s)
   });
@@ -5948,13 +6085,13 @@ hpToggle.onclick=()=>{setInfinite(!infiniteHP);draw()};
 
 // Explicit choreography for every learned attack. Effects never consume combat RNG.
 const techniques={
- leap:'Pounce|Pond leap|Lily rush',
- slash:'Searing claw|Moss swipe|Slicing wing',
- jab:'Coal kick|Fin slap|Vine jab|Static jab|Wing slap|Gravel jab|Breaker kick|Thunder kick|Gale kick',
- rush:'Body rush|Tidal bulwark|Scorch charge|Root ram|Bolt crash|Plate charge|Ember dash|Forest shove|Timber crash|Stone shove|Torrent crash|Quarry crash|Root crusher|Bark bash|Basalt bash|Shale breaker|Pyre crash|Hurricane crash|Rapids slam',
+ leap:'Pounce|Pond leap|Lily rush|Bolt leap|Pillow Press',
+ slash:'Searing claw|Moss swipe|Slicing wing|Flash paw',
+ jab:'Coal kick|Fin slap|Vine jab|Static jab|Wing slap|Gravel jab|Breaker kick|Thunder kick|Gale kick|Quill tap|Nut flick',
+ rush:'Body rush|Tidal bulwark|Scorch charge|Root ram|Bolt crash|Plate charge|Ember dash|Forest shove|Timber crash|Stone shove|Torrent crash|Quarry crash|Root crusher|Bark bash|Basalt bash|Shale breaker|Pyre crash|Hurricane crash|Rapids slam|Polarity Crash|Thunderclap|Wool bump',
  dive:'Dive gust|Reed dive|Typhoon dive|Sky plunge|Summit dive|Mountain crush',
- roll:'Ore roll|Copper curl|Boulder tumble|Ore avalanche|Meteor wheel|Tsunami roll',
- jaws:'Blaze fang|Thorn bite|Flint bite|Boulder bite|Caldera jaws',
+ roll:'Ore roll|Copper curl|Boulder tumble|Ore avalanche|Meteor wheel|Tsunami roll|Tuft roll|Petal spin',
+ jaws:'Blaze fang|Thorn bite|Flint bite|Boulder bite|Caldera jaws|Pole pinch|Clamp shock',
  stomp:'Bonfire stomp|Bramble quake|Ridge quake|Tectonic slam|Granite slam|Continental rift|Faultline Collapse',
  whip:'Leaf whip|Bramble lash',
  roots:'Root snare|Wild bloom|Crown canopy|Fault garden|Ancient timber',
@@ -5965,13 +6102,13 @@ const techniques={
  bubble:'Bubble burst|Bubble cannon|Breeze bubble',
  wave:'Ripple|Rolling wave|Surging tide|Deep current',
  geyser:'Pond splash|Foam geyser|Monsoon call',
- pulse:'Wing pulse|Resonance|Ring current|Ocean choir',
+ pulse:'Wing pulse|Resonance|Ring current|Ocean choir|Peep|Grand Refrain|Core pulse|Sleepy hum|Iron field',
  vortex:'Twister|Sand spiral|Whirlpool|Inferno arc|Cyclone burst|Wind vortex|Spiral sea',
- gust:'Gale|Wing gust|Marsh gale|Dusk breeze|Delta squall|Jet stream|Mist Gust',
- bolt:'Spark|Glow zap|Sky discharge|Static storm|Thunder loom|Beacon flash|Midnight beacon',
+ gust:'Gale|Wing gust|Marsh gale|Dusk breeze|Delta squall|Jet stream|Mist Gust|Echo Gust|Resonant Gale',
+ bolt:'Spark|Glow zap|Sky discharge|Static storm|Thunder loom|Beacon flash|Midnight beacon|Tail Circuit|Fur spark|Bark flash|Cub crackle',
  stream:'Splash shot|Mist jet|Furnace breath|Air jet|Magma spit|Furnace jet|Steam Burst',
  ray:'Sky lance|Volt beam|Verdant ray|Crystal ray|Diamond flare',
- orb:'Flare|Cinder spit|Solar flare|Sunheart|Starfire|Sunseed burst'
+ orb:'Flare|Cinder spit|Solar flare|Sunheart|Starfire|Sunseed burst|Corona Bloom|Halo flare'
 };
 const attackStyles=new Map();
 for(const [kind,names] of Object.entries(techniques))names.split('|').forEach((name,i)=>attackStyles.set(name,{kind,i}));

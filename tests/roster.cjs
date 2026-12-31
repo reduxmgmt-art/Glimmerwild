@@ -59,6 +59,9 @@ assert.equal(game.effect('fire','Scorling'),.36);
 const legendary='Vesperyn';
 assert(!game.encounterPool('reach').includes(legendary));
 S.done.bell=true;
+assert.equal(species.length,44);assert.equal(forms.size,100);
+assert(!game.encounterPool('ridge').includes('Orbloom'));
+S.done.leader=true;
 for(const [id,map] of Object.entries(game.MAPS)){
  if(!map.wild?.length)continue;
  const pool=game.encounterPool(id),names=new Set(pool);
@@ -81,6 +84,7 @@ for(const [roll,count] of [[0,0],[.93999,0],[.94,1],[.99,2],[.999,3]]){
  assert(game.wildIVs('Pebblit',0x3fffffff,draw).every(v=>v===31));
 }
 assert.equal(game.perfectFloor('Vesperyn',0),3);
+S.done.leader=false;
 S.map='ridge';
 for(const seed of [[3852278294,1581165193],[3876959742,1121971068],[3921940241,1809449142],[2898745152,2880998027]]){
  S.wildSeed=seed;
@@ -124,3 +128,12 @@ function openingHits(s,target){
 assert.deepEqual(openingHits('Embercub',subject('Cragmaw',16)),[11,10]);
 assert.deepEqual(openingHits('Puddlet',subject('Pebblit',16,8)),[4,3]);
 console.log('IV scaling, level cap, Speed and opening move checks passed')
+
+for(const [s,map] of Object.entries({Zippit:'briar',Magnip:'grotto',Flickit:'vault',Orbloom:'ridge',Chirrup:'route',Mallowump:'meadow'})){
+ S.done.leader=true;
+ assert(game.encounterPool(map).includes(s),s);
+ assert.equal(game.SP[s][0],['Mallowump','Chirrup'].includes(s)?'normal':'zap');
+ const moves=game.learnset(s);
+ assert.equal(moves.filter(m=>m.type==='wind').length,s==='Chirrup'?2:0);
+ assert(moves.every(m=>m.type==='normal'||m.type===game.SP[s][0]||s==='Chirrup'&&m.type==='wind'))
+}

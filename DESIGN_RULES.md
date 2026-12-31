@@ -90,4 +90,6 @@ Keep the full 0–31 range available to Common creatures. Encounter bonuses are 
 
 ## Elemental coverage
 
+Normal families may learn zero to two elemental attacks grounded in their art or lore. Reserve a third for an exceptional fit. Keep 16 natural moves.
+
 Give each off-type move a physical explanation rooted in the creature’s biology or habitat. A Fire creature can turn moisture into steam to hit Rock while Water still resists it. Preserve a reason to field a specialist. Compare actual damage from the coverage move with a specialist’s natural attacks at the same progression point. Review both types when adding a family. Leave matchup reasoning to the player.

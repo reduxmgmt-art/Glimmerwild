@@ -1,5 +1,9 @@
 # Releases
 
+## v1.21
+
+Six families bring the roster to 100 forms. Zippit, Magnip, Flickit and Orbloom are pure Electric. Revisit Shale Ridge after Brenna to find Orbloom. Chirrup learns Echo Gust and Resonant Gale while Mallowump sticks to Normal attacks. Atlas numbers 95–104 preserve the retired gaps. This release starts a separate save and leaves v1.20 intact.
+
 ## v1.20
 
 Each gym leader unlocks a chest with extra Glimmer and a reusable Move Sigil. Face the chest and press Action, then teach compatible teammates from the Bag outside battle. Brenna awards Steam Burst, Maris awards Mist Gust and Veyra awards Seedstone. Battle buttons show move types. Check move details for physical or special classification. The developer Atlas lists compatible Sigils. This build starts a separate save and leaves v1.19 intact.

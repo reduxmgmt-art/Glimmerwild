@@ -22,7 +22,7 @@ async function readGame(){
   section('const heraldry={','const bodyMetrics='),
   'return {sigils,canLearnSigil,SP,families,typesOf,ABOUT,PROFILES,rarity,stats,ivLabels,learnset,model,MAPS,encounterPool}'
  ].join('\n')
- const S={done:{bell:true},team:[],vault:[]}
+ const S={done:{bell:true,leader:true},team:[],vault:[]}
  return {...Function('S',code)(S),build:source.match(/buildVersion=(\d+)/)[1]}
 }
 
@@ -34,7 +34,8 @@ const reserved={
  Lilypup:50,Glowfly:53,Wispowl:55,Rivetick:57,Brinell:59,Quillfin:61,
  Cragmaw:63,Sootram:65,Voltwig:67,Tidecoil:70,Vesperyn:73,Saltip:74,
  Fenfawn:76,Kiteray:78,Scorling:80,Hushop:82,Brocket:85,Bellkit:88,
- Hartwarden:92,Gryphalon:94
+ Hartwarden:92,Gryphalon:94,
+ Zippit:95,Magnip:97,Flickit:99,Orbloom:101,Chirrup:102,Mallowump:104
 }
 const order=Object.keys(reserved)
 let game,forms,active
@@ -44,10 +45,10 @@ const compatible=s=>game.sigils.filter(m=>game.canLearnSigil(s,m))
 const types=s=>game.typesOf(s).join(' / ')
 function habitats(s){
  return Object.entries(game.MAPS).filter(([id,m])=>m.wild?.length&&game.encounterPool(id).includes(s))
- .map(([,m])=>m.name+' · Lv '+m.lv+'–'+m.high)
+ .map(([,m])=>m.name+' · Lv '+m.lv+'–'+m.high+(s==='Orbloom'?' · after Brenna':''))
 }
 function roster(){
- let next=95
+ let next=105
  return [...new Set([...order,...Object.keys(game.SP)])].filter(s=>game.SP[s]).flatMap(s=>{
   let id=reserved[s]??next
   const line=[[1,s],...game.families[s][0]]

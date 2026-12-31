@@ -12,7 +12,7 @@ def check(page, url):
     page.wait_for_selector('#grid a[aria-current]')
     page.evaluate("""() => {
       const check=(ok,msg)=>{if(!ok) throw Error(msg)}
-      check(forms.length===90 && new Set(forms.map(f=>f.img)).size===90,'portraits')
+      check(forms.length===100 && new Set(forms.map(f=>f.img)).size===100,'portraits')
       check(!forms.some(f=>[87,90,91,93].includes(f.id)),'retired numbers')
       document.body.classList.add("reading")
       for(const f of forms){
@@ -32,6 +32,8 @@ def check(page, url):
       }
       document.body.classList.remove("reading")
     }""")
+    page.fill('#search', 'Stormane')
+    assert page.locator('#grid a:visible').count() == 1
     page.fill('#search', 'Vesperyn')
     page.click('#grid a:visible')
     page.wait_for_selector('#detail img[alt="Vesperyn"]')
