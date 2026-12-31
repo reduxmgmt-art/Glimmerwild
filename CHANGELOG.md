@@ -138,12 +138,12 @@ Keep only the six newest builds here. Each download points to a fixed commit. Ex
 
 | Build | Commit | Offline ZIP |
 | --- | --- | --- |
+| v1.23 | [0dbecc34](https://github.com/reduxmgmt-art/Glimmerwild/commit/0dbecc344cc347cb2659bd878a2df8d1dbbe07eb) | [Download v1.23](https://github.com/reduxmgmt-art/Glimmerwild/archive/0dbecc344cc347cb2659bd878a2df8d1dbbe07eb.zip) |
 | v1.22 | [013bb7a3](https://github.com/reduxmgmt-art/Glimmerwild/commit/013bb7a37b5c2fbb07a3d7887f639f2d601c7148) | [Download v1.22](https://github.com/reduxmgmt-art/Glimmerwild/archive/013bb7a37b5c2fbb07a3d7887f639f2d601c7148.zip) |
 | v1.21 | [068ec63e](https://github.com/reduxmgmt-art/Glimmerwild/commit/068ec63e45d28781a294789ffe37445daa09a0f9) | [Download v1.21](https://github.com/reduxmgmt-art/Glimmerwild/archive/068ec63e45d28781a294789ffe37445daa09a0f9.zip) |
 | v1.20 | [97e95e96](https://github.com/reduxmgmt-art/Glimmerwild/commit/97e95e962516abbc33349f133561440d411ec889) | [Download v1.20](https://github.com/reduxmgmt-art/Glimmerwild/archive/97e95e962516abbc33349f133561440d411ec889.zip) |
 | v1.19 | [24d8fa65](https://github.com/reduxmgmt-art/Glimmerwild/commit/24d8fa650582f56b53f3b2ea0082b946e22312db) | [Download v1.19](https://github.com/reduxmgmt-art/Glimmerwild/archive/24d8fa650582f56b53f3b2ea0082b946e22312db.zip) |
 | v1.18 | [d983ee41](https://github.com/reduxmgmt-art/Glimmerwild/commit/d983ee410ad506a8484ec3c5d431ac96c4e94848) | [Download v1.18](https://github.com/reduxmgmt-art/Glimmerwild/archive/d983ee410ad506a8484ec3c5d431ac96c4e94848.zip) |
-| v1.17 | [88d50f05](https://github.com/reduxmgmt-art/Glimmerwild/commit/88d50f059941205d49b49edd3b0dd6b2344c00e8) | [Download v1.17](https://github.com/reduxmgmt-art/Glimmerwild/archive/88d50f059941205d49b49edd3b0dd6b2344c00e8.zip) |
 
 ### Restore a build
 
