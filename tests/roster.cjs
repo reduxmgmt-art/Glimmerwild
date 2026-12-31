@@ -9,6 +9,8 @@ function section(first,next){
 const S={done:{},team:[],vault:[]};
 const game=require('node:vm').runInNewContext([
  section('const MAPS={','const cliffArt='),
+ section('const edgeSides=', 'function townDetail('),
+ section('const trailTrainers=', 'const homes='),
  section('const SP={','function newWildSeed()'),
  section('const PROFILES={','const evTotal='),
  section('const potential=', 'function initTraits('),
@@ -18,7 +20,7 @@ const game=require('node:vm').runInNewContext([
  section('const captureRates={','function shakeThreshold'),
  section('const newHabitats=', 'const markerPool='),
  section('const appraisalGrades=', 'const cardTitles='),
- '({sigils,canLearnSigil,stats,potential,baseDamage,rollDamage,appraisal,wildAt,wildIVs,perfectFloor,SP,families,rarity,finalStats,stage,display,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
+ '({edgeBlocked,trailTrainers,fieldSigils,wildMix,sigils,canLearnSigil,stats,potential,baseDamage,rollDamage,appraisal,wildAt,wildIVs,perfectFloor,SP,families,rarity,finalStats,stage,display,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
 ].join('\n'),{S});
 const species=Object.keys(game.SP),forms=new Set(),wild=new Set();
 const ranges={Common:[680,760],Uncommon:[730,810],Rare:[790,870],Starter:[830,880],"Pseudo-legendary":[900,960],Legendary:[970,1050]};
@@ -183,3 +185,51 @@ for(const s of ['Flickit','Voltwig']){
  assert(ratio>1&&ratio<1.05)
 }
 assert(electricTrial('Thunder Fang',21,'Zippit')<1);
+
+// After trainers step aside, each exit remains reachable without wild rolls.
+function safePassage(map,start){
+ const rows=game.MAPS[map].m,chest=game.fieldSigils[map];
+ const blocked=new Set(game.trailTrainers.filter(t=>t[1]===map).map(t=>t.slice(4,6).join()));
+ if(chest)blocked.add([chest.x,chest.y].join());
+ const queue=[start];
+ for(const [x,y] of queue){
+  if(x===29&&y===11)return true;
+  for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]){
+   const next=[x+dx,y+dy],tile=rows[y+dy]?.[x+dx];
+   if(!tile||'GHWXMLCD'.includes(tile)||blocked.has(next.join()))continue;
+   if(game.edgeBlocked(rows,x,y,dx,dy))continue;
+   blocked.add(next.join());queue.push(next)
+  }
+ }
+ return false
+}
+for(const [map,start] of [['briar',[5,20]],['grotto',[1,11]],['vault',[1,11]]]){
+ assert(safePassage(map,start),map);
+}
+
+// Replay the same trainer-route segments used in the v1.25 discovery review.
+function searchTrail(map,target,step,segments){
+ S.map=map;
+ const tiles=segments.flatMap(line=>line.map(([x,y],i)=>{
+  assert.equal(game.MAPS[map].m[y][x],'G',map);
+  return [x,y,i===0,step++]
+ }));
+ let seen=0;
+ for(let i=1;i<=20000;i++){
+  S.wildSeed=[game.wildMix(i),game.wildMix(i+20000)];
+  if(tiles.some(args=>game.wildAt(...args)?.s===target))seen++
+ }
+ console.log(target,seen,'of 20000 passes')
+}
+if(process.argv.includes("--discovery")){
+searchTrail('briar','Zippit',80,[[[5,15]],[[12,14],[13,14],[13,13]],[[15,13]]]);
+searchTrail('grotto','Magnip',85,[
+ [[7,11],[8,11],[9,11],[10,11],[10,12],[10,13],[11,13]],
+ [[13,13],[14,13],[15,13],[16,13],[17,13],[18,13],[19,13]]
+]);
+searchTrail('vault','Flickit',101,[
+ [[6,11],[7,11],[8,11],[9,11],[9,12]],
+ [[11,13],[12,13],[12,14],[13,14],[14,14],[15,14]],
+ [[20,13],[21,13],[21,12]]
+]);
+}

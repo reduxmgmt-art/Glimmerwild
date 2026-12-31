@@ -1,5 +1,9 @@
 # Releases
 
+## v1.25
+
+Ranger Fern, Miner Flint and Archivist Ozren point out places to look for Zippit, Magnip and Flickit. Amberbough has more grass. Two stretches of Prism Cave have wider hidden habitats. Paths around them stay open. Encounter odds per eligible step, rarity, XP and legendary encounters are unchanged. A new save slot preserves v1.24.
+
 ## v1.24
 
 Exploration chests now grant a one-time Glimmer bonus alongside the reusable Sigil. Heavy Slam grants 50, Static Pulse 75, Echo Burst 100 and Thunder Fang 125. Gym payouts are unchanged. This build uses a separate save and preserves v1.23.

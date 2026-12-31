@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v1.24
+## Current audit · v1.25
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid, Gloamspire, Iris’s new position, the Veiled Hall and conditional dock and town changes before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -27,6 +27,8 @@ Run `node tests/roster.cjs` and `python tests/atlas.py` from the repository root
 
 ## Verification history
 
+- v1.25 widens three optional habitats and adds trainer hints. The same route replayed across 20,000 seed pairs per area found Zippit 617 → 1,445 times, Magnip 343 → 1,735 and Flickit 318 → 1,624. `node tests/roster.cjs` checks encounter-free exits after trainers move and adding `--discovery` replays the new segments. Keep the updated briar, grotto and vault tiles when comparing the external editor.
+- v1.25 staged Chromium runs compared starter-first and regular three-member rotation after training two early catches. Before Veyra, starters reached 53/53/53 with starter-first play and 46/52/52 with rotation (Fire/Water/Grass). Reserves reached 12–34 with rotation. Fainting can leave weaker leads behind. Review participation and catch-up options before considering a global XP cut. Movement within wilderness areas, encounters, battles and saves used game code. Town transfers, healing stops and menus were automated. No controller or manual end-to-end run.
 - v1.24 extends the exploration test to check exact one-time bonuses, failed saves and wallet persistence. Check the impact of the extra 350 Glimmer in the campaign.
 - v1.23 adds `python tests/exploration.py http://127.0.0.1:8741` for staged chest locks, both Brenna orders, save failure, teaching, reload and Electric battles. Camera checks moved the ridge chest to (27,13) and the lake chest to (26,10) to avoid wall occlusion. Roster tests compare base damage against equal-level Ripplet with 16 IVs and zero training. Check the complete route and controller hardware separately.
 - v1.22 passed roster, Atlas and Sigil tests, staged reload and Cairn Crash in Chromium. At unlock, each new attack beat the same family’s best Normal base damage against Mosscub (Wind) or Cindernewt (Rock) while trailing Gustling or Pebblit at 16 IVs without training. Tunnel Break went from power 28 to 25 to keep that margin. No full campaign run.
