@@ -1289,7 +1289,7 @@ function lightPassages(){
 
  const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=117,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=118,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -2133,6 +2133,18 @@ function openTeam(back,from=-1){
  });
  if(armed){cancelSwap=()=>openTeam(back);markOption(buttons[nameIndex[from]],keyboardMode)}
 }
+const appraisalGrades=[
+ [74,'D · Ordinary'],[109,'C · Average'],[139,'B · Promising'],
+ [164,'A · Exceptional'],[179,'S · Extraordinary'],[185,'S+ · Near Perfect'],[186,'★ Perfect']
+];
+const ivLabels=['HP','Attack','Defense','Special Attack','Special Defense','Speed'];
+function appraisal(ivs){
+ const total=ivs.reduce((sum,v)=>sum+v,0);
+ const grade=appraisalGrades.find(([limit])=>total<=limit)[1];
+ const lines=ivs.map((v,i)=>ivLabels[i]+': '+v+'/31'+(v===31?' ★':''));
+ return [grade+' · '+total+'/186',...lines,'Perfect stats: '+ivs.filter(v=>v===31).length+' / 6'].join('\n')
+}
+const cardTitles=['About','Moves','Stats','Experience','Appraisal'];
 function teamCard(c,p,back,portalBack=null){
  const need=c.lv*7,st=stats(c),role=PROFILES[c.s][0],moves=learned(c),evo=families[c.s][0][stage(c)];
  const pages=[
@@ -2150,13 +2162,20 @@ Special Defense: ${st.specialDefense}
 Speed: ${st.speed}`,
   c.lv===100?'Level 100 • Maximum level':`Level: ${c.lv}
 Current EXP: ${c.xp}/${need}
-EXP to next level: ${need-c.xp}`];
+EXP to next level: ${need-c.xp}`,appraisal(c.ivs)];
  const go=d=>{
-  teamCard(c,(p+d+4)%4,back,portalBack);
+  teamCard(c,(p+d+pages.length)%pages.length,back,portalBack);
   markOption(menuButtons().find(b=>b.textContent===(d>0?'▶':'◀')),keyboardMode)
  };
- choose(`${display(c)}: ${['About','Moves','Stats','Experience'][p]} (${p+1} of 4)
-${pages[p]}`,[['◀',()=>go(-1),1],['▶',()=>go(1),1],...(p===1?moves:[]).map((m,i)=>[m.name,()=>moveInfo(c,m,()=>{teamCard(c,p,back,portalBack);markOption(menuButtons()[i+2],keyboardMode)})]),portalBack?['Back',portalBack]:['Back to team',()=>{openTeam(back);markOption(menuButtons().filter(b=>b.classList.contains('party-name'))[S.team.indexOf(c)],keyboardMode)}]]);
+ const options=[['◀',()=>go(-1),1],['▶',()=>go(1),1]];
+ if(p===0)options.push(['Appraisal',()=>go(-1)]);
+ if(p===1)moves.forEach((m,i)=>options.push([m.name,()=>moveInfo(c,m,()=>{
+  teamCard(c,p,back,portalBack);markOption(menuButtons()[i+2],keyboardMode)
+ })]));
+ options.push(portalBack?['Back',portalBack]:['Back to team',()=>{
+  openTeam(back);markOption(menuButtons().filter(b=>b.classList.contains('party-name'))[S.team.indexOf(c)],keyboardMode)
+ }]);
+ choose(`${display(c)}: ${cardTitles[p]} (${p+1} of ${pages.length})\n${pages[p]}`,options);
  const card=panel.firstChild;if(p===0)turntable(c,card);let sx=null;card.style.touchAction='pan-y';
  card.onpointerdown=e=>{sx=e.pointerType==='touch'?e.clientX:null};
  card.onpointercancel=()=>{sx=null};
@@ -5785,6 +5804,21 @@ function wildMix(n){
  n=Math.imul(n^(n>>>15),0x846ca68b);
  return (n^(n>>>16))>>>0
 }
+// Hidden minimums. Natural 31s never consume or limit a guaranteed slot.
+function perfectFloor(s,roll){
+ if(rarity[s]==='Legendary')return 3;
+ return Number(roll>=.94)+Number(roll>=.99)+Number(roll>=.999)
+}
+function wildIVs(s,bits,roll){
+ const ivs=traits.map((_,i)=>(bits>>>(5*i))&31);
+ const count=perfectFloor(s,roll(4));
+ const slots=traits.map((_,i)=>i);
+ for(let i=0;i<count;i++){
+  const [slot]=slots.splice(Math.floor(roll(5+i)*slots.length),1);
+  ivs[slot]=31
+ }
+ return ivs
+}
 function wildAt(x,y,entering,step){
  const area=MAPS[S.map],[a,b]=S.wildSeed;
  let key=wildMix(a^step);
@@ -5797,8 +5831,10 @@ function wildAt(x,y,entering,step){
  if(roll(1)>=1/(cave?18:9))return null;
  const pool=encounterPool(S.map);
  if(!pool.length)return null;
- return {s:pool[Math.floor(roll(2)*pool.length)],lv:area.lv+Math.floor(roll(3)*(area.high-area.lv+1)),
-  ivs:traits.map((_,i)=>Math.floor(roll(4+i)*32))}
+ const s=pool[Math.floor(roll(2)*pool.length)];
+ // The first seed word can vary independently of the encounter key.
+ const bits=wildMix(key+Math.imul(8,0x9e3779b9))^a;
+ return {s,lv:area.lv+Math.floor(roll(3)*(area.high-area.lv+1)),ivs:wildIVs(s,bits,roll)}
 }
 const markerPool=[];
 let markerSource,markerList;

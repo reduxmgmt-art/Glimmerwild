@@ -16,6 +16,8 @@ Face the right cabinet in a clinic and select an item. Use left and right, tap t
 
 ## Mage Portal
 
+Select **Team → a creature → Appraisal** or **Mage Portal → View details → Appraisal**. Stars mark perfect IVs. The total measures inherited potential, independent of level and training. Every family can reach 186, even on an ordinary encounter.
+
 Keep six creatures on your team. Additional catches go to the same collection at all five clinics. Stand to the right of the violet portal in the left corner, face left and press Space, Cross or A. Choose a stored creature to inspect it, withdraw it or swap it into a full team. Deposits and swaps must leave one healthy teammate. Transfers save immediately and preserve HP and training.
 
 ## Amberbough and Prism Cave

@@ -87,7 +87,7 @@ Keep Skater Iris at (15, 16) in Mirror Lake before and after her battle. Give ca
 
 Roll only on completed encounter tiles. Use 1/9 outdoors including Shale Ridge and Sunset Ascent, and 1/18 in Prism Cave. Skip the check 40% of the time on entry from safe terrain. If free water travel is added, use 1/45 there. Keep docks and boat transfers safe.
 
-Generate a fresh campaign seed before partner selection. Save it with the eligible step count. With matching version, progress and route, copied saves reproduce encounter timing, species, levels and IVs. Keep partner, Keeper, lead, battle rolls, menus, canceled steps and time out of this sequence. Preserve pending wild opponents when resuming a battle.
+Generate a fresh campaign seed before partner selection. Save it with the eligible step count. With matching version, progress and route, copied saves reproduce encounter timing, species, levels and IVs. Keep partner, Keeper, lead, battle rolls, menus, canceled steps and time out of this sequence. Preserve pending wild opponents when resuming a battle. Apply [hidden wild IV guarantees](DESIGN_RULES.md#hidden-wild-encounters) once at generation. Never signal quality before capture.
 
 Hide encounters in all three Prism Cave chambers and on Shale Ridge. Render the same stone texture, shadows and flecks on ordinary and encounter ground. Keep worn paths subtle. Preserve visible grass in grassland and forest zones. Reserve tall crystals for impassable stone.
 
@@ -191,7 +191,7 @@ Favor strong, accurate moves based on type and defenses. Reduce the weight of th
 
 Keep other lists vertical. Show the area in the header and only the objective and Menu button below the map during normal exploration. Preserve Team and Bag as battle commands. Team lists names in six numbered slots. Outside battle, allow dragging a creature or selecting ⇅ and a destination to exchange any two slots. Keep empty positions and fill the first vacancy on capture. No separate lead label, menu or confirmation.
 
-Lock the order in battle. Sending a replacement during combat never rearranges the team. Open a name to see four swipe or arrow pages in order — About, Moves, Stats and Experience. Put types and role in About. Show only currently equipped moves in battle order on the Moves page. Keep new moves and replacement prompts at level-up. Open a move for description, category, type, power, accuracy and matchups.
+Lock the order in battle. Sending a replacement during combat never rearranges the team. Open a name to see five swipe or arrow pages in order — About, Moves, Stats, Experience and Appraisal. Offer a direct Appraisal button on About. Put types and role in About. Show only currently equipped moves in battle order on the Moves page. Keep new moves and replacement prompts at level-up. Open a move for description, category, type, power, accuracy and matchups.
 
 Back returns to Moves.
 

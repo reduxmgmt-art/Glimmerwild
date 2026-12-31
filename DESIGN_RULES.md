@@ -64,9 +64,15 @@ Keep base forms recognizable. Make growth visible in the outline, proportions an
 - Award a single pool of five times the defeated opponent’s level. Only eligible participants against that opponent share it. An eligible solo fighter gets all of it. The finisher gets the first remainder point. Skip level 100 and anyone who fainted in the battle, including revived members. No EXP for fleeing or capturing.
 - New builds normally start fresh. As a one-time exception, v1.9 copies an existing v1.8 campaign on the same browser and origin into an empty v1.9 slot and assigns its encounter seed. Resume it on later visits. Never erase earlier build keys to simulate a new game. Keep test and campaign progress separate. Browser saves belong to the browser and origin.
 
+## Hidden wild encounters
+
+Roll independently of species rarity. Standard (94%), Gifted (5%), Elite (0.9%) and Exceptional (0.1%) guarantee zero, one, two and three perfect stats respectively. Legendary wild opponents always receive three guaranteed slots. Choose distinct slots without inspecting their values. Each other slot can still roll 0–31, so Common creatures can reach six perfect stats. Leave starters, trainers and existing individuals alone.
+
+Never signal the roll with visuals, sound, text, capture feedback or preview markers. The player discovers actual IVs by inspecting a team member or stored creature. The appraisal grade measures the total, independent of the hidden guarantee.
+
 ## IV appraisal
 
-Approved design for [#9](https://github.com/reduxmgmt-art/Glimmerwild/issues/9). In Team and Mage Portal creature details, show the sum of the six original IVs out of 186, the grade and the number and names of stats at 31. Keep individual rolls, EVs and training calculations hidden elsewhere. Use readable text alongside any icons.
+Approved design for [#9](https://github.com/reduxmgmt-art/Glimmerwild/issues/9). In Team and Mage Portal creature details, show the sum of the six original IVs out of 186, the grade and the number and names of stats at 31. Show all six IVs out of 31 only on the Appraisal page. Keep EVs and training calculations hidden. Use readable text alongside any icons.
 
 | IV sum | Grade | Appraisal |
 | --- | --- | --- |
@@ -80,4 +86,4 @@ Approved design for [#9](https://github.com/reduxmgmt-art/Glimmerwild/issues/9).
 
 Calculate from saved IVs on demand. Level, evolution, training, species rarity and family stat totals never change the appraisal. Keep the perfect count separate from the grade. A Common Pebblit with 31, 31, 31, 10, 24 and 25 reads “A · Exceptional · 152/186” and “3 perfect · HP, Attack, Defense”. A creature with six 30s scores S+ with zero perfect stats.
 
-Keep the full 0–31 range available to Common creatures. Encounter bonuses remain a proposal. Appraisal alone never changes wild rolls, combat stats, capture rates or saves.
+Keep the full 0–31 range available to Common creatures. Encounter bonuses are applied when wild opponents are generated. Appraisal alone never changes wild rolls, combat stats, capture rates or saves.

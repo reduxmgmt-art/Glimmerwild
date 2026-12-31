@@ -14,8 +14,9 @@ const game=require('node:vm').runInNewContext([
  section('function healthAt','function stats('),
  section('const TYPE2={','const available='),
  section('const captureRates={','function shakeThreshold'),
- section('const newHabitats=', 'function wildMix('),
- '({SP,families,rarity,finalStats,stage,display,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
+ section('const newHabitats=', 'const markerPool='),
+ section('const appraisalGrades=', 'const cardTitles='),
+ '({appraisal,wildAt,wildIVs,perfectFloor,SP,families,rarity,finalStats,stage,display,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
 ].join('\n'),{S});
 const species=Object.keys(game.SP),forms=new Set(),wild=new Set();
 const ranges={Common:[680,760],Uncommon:[730,810],Rare:[790,870],Starter:[830,880],"Pseudo-legendary":[900,960],Legendary:[970,1050]};
@@ -71,3 +72,28 @@ for(const s of species)assert.equal(wild.has(s),game.rarity[s]!=='Starter',s);
 S.done.vesperynCaught=true;
 assert(!game.encounterPool('reach').includes(legendary));
 console.log(species.length+' families, '+forms.size+' forms, '+wild.size+' wild families verified')
+
+// Every hidden floor permits all six stats to reach 31.
+for(const [roll,count] of [[0,0],[.93999,0],[.94,1],[.99,2],[.999,3]]){
+ const draw=i=>i===4?roll:0;
+ assert.equal(game.wildIVs('Pebblit',0,draw).filter(v=>v===31).length,count);
+ assert(game.wildIVs('Pebblit',0x3fffffff,draw).every(v=>v===31));
+}
+assert.equal(game.perfectFloor('Vesperyn',0),3);
+S.map='ridge';
+for(const seed of [[3852278294,1581165193],[3876959742,1121971068],[3921940241,1809449142],[2898745152,2880998027]]){
+ S.wildSeed=seed;
+ const found=game.wildAt(9,2,false,0);
+ assert.equal(game.rarity[found.s],'Common');
+ assert.deepEqual([...found.ivs],[31,31,31,31,31,31]);
+ assert.deepEqual(game.wildAt(9,2,false,0),found)
+}
+for(const [min,max,grade] of [[0,74,'D'],[75,109,'C'],[110,139,'B'],[140,164,'A'],[165,179,'S'],[180,185,'S+'],[186,186,'★']]){
+ for(let total=min;total<=max;total++){
+  const ivs=Array.from({length:6},(_,i)=>Math.max(0,Math.min(31,total-i*31)));
+  assert.equal(game.appraisal(ivs).split(' ')[0],grade)
+ }
+}
+assert.match(game.appraisal([31,31,31,10,24,25]),/152\/186[\s\S]+Perfect stats: 3 /);
+assert.match(game.appraisal(Array(6).fill(30)),/Perfect stats: 0 /);
+console.log('Hidden floors, six-perfect Commons, replay and all 187 appraisal totals verified');
