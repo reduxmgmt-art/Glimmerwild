@@ -1,5 +1,9 @@
 # Releases
 
+## v1.24
+
+Exploration chests now grant a one-time Glimmer bonus alongside the reusable Sigil. Heavy Slam grants 50, Static Pulse 75, Echo Burst 100 and Thunder Fang 125. Gym payouts are unchanged. This build uses a separate save and preserves v1.23.
+
 ## v1.23
 
 Four optional chests teach reusable moves. Look east of Pella after Brenna, south of Warden Ash after his battle, on Mirror Lake’s east bank after Diver Reeve and north of the Sunvault exit path after the Shade. Each chest has its own collection flag. All 44 families can learn at least one Sigil. This build starts a separate save and preserves v1.22.

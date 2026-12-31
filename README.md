@@ -14,14 +14,14 @@ Connect a PlayStation or Xbox controller and press a button in the focused game.
 
 After defeating a gym leader, face the chest to the leader’s right and press Space, Cross or A. Each chest awards extra Glimmer and a reusable Move Sigil once. Open **Bag** outside battle, select the Sigil and choose a compatible teammate. At four moves, review the replacement carefully. You can teach a Sigil again, but forgetting a natural move is permanent.
 
-Four outdoor and cave chests give reusable Sigils without bonus Glimmer. You can collect Heavy Slam and Steam Burst in either order.
+Four outdoor and cave chests give reusable Sigils with a one-time Glimmer bonus. You can collect Heavy Slam and Steam Burst in either order.
 
-| Move | Defeat | Location | Class | Power |
-| --- | --- | --- | --- | --- |
-| Heavy Slam | Brenna | Shale Ridge east of Pella | Normal physical | 25 |
-| Static Pulse | Warden Ash | Amberbough south of the exit | Electric special | 23 |
-| Echo Burst | Diver Reeve | Mirror Lake east bank | Normal special | 30 |
-| Thunder Fang | Sunvault Shade | Sunvault north of the east path | Electric physical | 32 |
+| Move | Defeat | Location | Class | Power | Glimmer |
+| --- | --- | --- | --- | --- | --- |
+| Heavy Slam | Brenna | Shale Ridge east of Pella | Normal physical | 25 | 50 |
+| Static Pulse | Warden Ash | Amberbough south of the exit | Electric special | 23 | 75 |
+| Echo Burst | Diver Reeve | Mirror Lake east bank | Normal special | 30 | 100 |
+| Thunder Fang | Sunvault Shade | Sunvault north of the east path | Electric physical | 32 | 125 |
 
 Search a move in the Atlas to see its compatible families.
 

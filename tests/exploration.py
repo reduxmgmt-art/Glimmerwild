@@ -16,10 +16,11 @@ with sync_playwright() as p:
           newGame(true,'boy');delete S.introPage;close();
           S.team=['Zippit','Flickit','Brocket','Bellkit'].map(s=>mon(s,5));
           const check=(v,k)=>{if(!v)throw Error(k+' '+panel.innerText)};
-          const gold=S.glimmer;
+          const gold=S.glimmer,amount={ridge:50,briar:75,lake:100,vault:125,gym:100};
           const order=gymFirst?['gym','ridge']:['ridge','gym'];
           for(const map of [...order,'briar','lake','vault']){
             const m=fieldSigils[map]||gymSigils[map],{x,y}=m.guard?m:chestTile;
+            const before=S.glimmer;
             Object.assign(S,{map,x:x-1,y,face:'e'});
             if(map==='vault')S.done.jasper=1;
             check(!ownsSigil(m)&&sigilChestAt(x,y),map+' missing');
@@ -28,15 +29,16 @@ with sync_playwright() as p:
               fieldAction();check(panel.innerText.includes(m.guard||'Locked'),map+' lock');close()
             }
             S.done[m.leader]=1;
-            if(map==='ridge'){
+            if(fieldSigils[map]){
               const original=save;
-              try{save=()=>false;fieldAction();check(!ownsSigil(m),'rollback');close()}
+              try{save=()=>false;fieldAction();check(!ownsSigil(m)&&S.glimmer===before,'rollback');close()}
               finally{save=original}
             }
             fieldAction();check(ownsSigil(m)&&panel.innerText.includes(m.name),map+' claim');
-            close();claimSigil();check(!sigilChestAt(x,y),map+' repeat')
+            check(panel.innerText.includes(amount[map]+' Glimmer'),map+' receipt');
+            close();claimSigil();check(!sigilChestAt(x,y)&&S.glimmer===before+amount[map],map+' repeat')
           }
-          check(S.glimmer===gold+100,'bonus');
+          check(S.glimmer===gold+450,'bonus');
           for(const map of ['tide','chancel']){
             S.map=map;S.done[gymSigils[map].leader]=1;claimSigil();close()
           }
@@ -52,7 +54,9 @@ with sync_playwright() as p:
             click(target)
             click('Next')
             click('Back')
+        wallet_before = run('S.glimmer')
         page.reload()
+        assert run('S.glimmer') == wallet_before
         assert run("""sigils.every(ownsSigil)&&S.team.every(c=>learned(c).some(m=>m.key))""")
         run("enterCampaign(false)")
         page.wait_for_function('!onTitle&&!starting')

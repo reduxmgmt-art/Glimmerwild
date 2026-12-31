@@ -1345,7 +1345,7 @@ function lightPassages(){
 
  const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=123,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=124,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1878,15 +1878,15 @@ const gymSigils={
  chancel:{key:'seed',leader:'veyra',bonus:300,name:'Seedstone',type:'rock',category:'Physical',accept:['leaf','rock'],description:'Slings a stone from a coil of springy roots.'}
 };
 const fieldSigils={
- ridge:{key:'slam',leader:'leader',x:27,y:13,guard:'Brenna',place:'Shale Ridge, east of Pella',
+ ridge:{bonus:50,key:'slam',leader:'leader',x:27,y:13,guard:'Brenna',place:'Shale Ridge, east of Pella',
   name:'Heavy Slam',type:'normal',category:'Physical',power:25,description:'Drops onto the foe with full body weight.',
   families:['Hushop','Brocket','Hartwarden','Gryphalon','Mallowump','Shalehog','Oredillo','Cragmaw','Sootram','Magnip']},
- briar:{key:'static',leader:'ash',x:27,y:13,guard:'Warden Ash',place:'Amberbough, south of the cave exit',
+ briar:{bonus:75,key:'static',leader:'ash',x:27,y:13,guard:'Warden Ash',place:'Amberbough, south of the cave exit',
   name:'Static Pulse',type:'zap',category:'Special',power:23,description:'Releases a short pulse of stored charge.',accept:['zap']},
- lake:{key:'echo',leader:'reeve',x:26,y:10,guard:'Diver Reeve',place:'Mirror Lake, on the east bank',
+ lake:{bonus:100,key:'echo',leader:'reeve',x:26,y:10,guard:'Diver Reeve',place:'Mirror Lake, on the east bank',
   name:'Echo Burst',type:'normal',category:'Special',power:30,description:'Layers echoes into a single pressure wave.',
   families:['Bellkit','Chirrup','Orbloom','Hushop','Gustling','Wispowl','Wickbat','Reedwing','Brinell']},
- vault:{key:'fang',leader:'shade',x:26,y:9,guard:'the Sunvault Shade',place:'Sunvault, north of the east path',
+ vault:{bonus:125,key:'fang',leader:'shade',x:26,y:9,guard:'the Sunvault Shade',place:'Sunvault, north of the east path',
   name:'Thunder Fang',type:'zap',category:'Physical',power:32,description:'Sends a jolt through a snapping bite.',
   families:['Flickit','Zippit','Voltwig']}
 };

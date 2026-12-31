@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v1.23
+## Current audit · v1.24
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid, Gloamspire, Iris’s new position, the Veiled Hall and conditional dock and town changes before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -27,6 +27,7 @@ Run `node tests/roster.cjs` and `python tests/atlas.py` from the repository root
 
 ## Verification history
 
+- v1.24 extends the exploration test to check exact one-time bonuses, failed saves and wallet persistence. Check the impact of the extra 350 Glimmer in the campaign.
 - v1.23 adds `python tests/exploration.py http://127.0.0.1:8741` for staged chest locks, both Brenna orders, save failure, teaching, reload and Electric battles. Camera checks moved the ridge chest to (27,13) and the lake chest to (26,10) to avoid wall occlusion. Roster tests compare base damage against equal-level Ripplet with 16 IVs and zero training. Check the complete route and controller hardware separately.
 - v1.22 passed roster, Atlas and Sigil tests, staged reload and Cairn Crash in Chromium. At unlock, each new attack beat the same family’s best Normal base damage against Mosscub (Wind) or Cindernewt (Rock) while trailing Gustling or Pebblit at 16 IVs without training. Tunnel Break went from power 28 to 25 to keep that margin. No full campaign run.
 - v1.21 tested roster, Chromium Atlas and Sigils at 375 and 1280 px. Run `python tests/expansion.py http://127.0.0.1:8741` for staged reload, new models, effects and Tail Circuit. At level 24 with 16 IVs and no training, best natural elemental base damage against Mosscub was 30.8 for Cantowl and 39.3 for Gustling. Against Ripplet, Voltail reached 46.5 versus Zapmoth’s 35.5. Full campaign and controller checks remain open.
