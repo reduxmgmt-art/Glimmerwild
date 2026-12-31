@@ -1,5 +1,9 @@
 # Releases
 
+## v1.26
+
+Saltip and Breakclaw trade speed, offensive power and special durability for physical Defense. Their level-100 total stays at 785. Evolution remains at level 28. The v1.26 save slot leaves v1.25 data intact.
+
 ## v1.25
 
 Ranger Fern, Miner Flint and Archivist Ozren point out places to look for Zippit, Magnip and Flickit. Amberbough has more grass. Two stretches of Prism Cave have wider hidden habitats. Paths around them stay open. Encounter odds per eligible step, rarity, XP and legendary encounters are unchanged. A new save slot preserves v1.24.

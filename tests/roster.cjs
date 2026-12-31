@@ -51,6 +51,20 @@ function checkFamily(s){
  }
 }
 for(const s of species)checkFamily(s);
+// Saltip specializes on evolution while Tidecoil keeps its offensive advantage.
+assert.deepEqual(Array.from(game.finalStats.Saltip),[201,119,199,85,99,82]);
+for(const lv of [28,35,50,100]){
+ const creature=s=>({s,lv,ivs:Array(6).fill(16)});
+ const shell=creature('Saltip'),tide=creature('Tidecoil');
+ const attacker=creature('Hushop');
+ function endurance(c,category){
+  const move={type:'normal',category,power:40};
+  return game.stats(c).hp/game.baseDamage(attacker,c,move);
+ }
+ assert(endurance(shell,'Physical')>endurance(tide,'Physical'),lv);
+ assert(endurance(shell,'Special')<endurance(tide,'Special'),lv);
+ assert(game.stats(shell).attack<game.stats(tide).attack,lv);
+}
 const normalLines={Hushop:'12,Velhare,29,Jackalune',Brocket:'28,Brockler',Bellkit:'32,Carachime',Hartwarden:'',Gryphalon:''};
 for(const [s,line] of Object.entries(normalLines)){
  assert.equal(game.SP[s][0],'normal');

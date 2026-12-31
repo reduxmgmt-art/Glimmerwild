@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v1.25
+## Current audit · v1.26
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid, Gloamspire, Iris’s new position, the Veiled Hall and conditional dock and town changes before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -27,14 +27,14 @@ Step 2A shipped in v1.20. Chests grant a reusable power 16, accuracy 100 move an
 
 ### Step 2C proposals
 
-1. **Saltip vs Tidecoil** · Test an extreme physical defender after the level 28 evolution. Leave Tidecoil as the stronger attacker. Check that Saltip can finish fights and that Shalehog retains a distinct defensive role.
+1. **Saltip vs Tidecoil** · v1.26 introduces an extreme physical defender after the level 28 evolution. Leave Tidecoil as the stronger attacker. Check that Saltip can finish fights and that Shalehog retains a distinct defensive role.
 2. **Quillfin vs Reedwing and Kiteray** · Test moderate physical durability. Look for a physical hit Quillfin can survive to counterattack while its rivals retain mixed offense or speed.
 3. **Glowfly vs Zapmoth and Voltwig** · Test an earlier payoff for the common caster between levels 13 and 32. Look for an extra first strike or a knockout one turn earlier. Preserve the later specialists’ advantages.
 4. Recheck Pebblit and Oredillo against the other Rock defenders, then Embercub, Cindernewt, Dewfrog and Mosscub against starter alternatives, then Brocket against Hartwarden. Require a concrete battle benefit before recommending changes.
 
-**Saltip candidate only.** In HP, Attack, Defense, Special Attack, Special Defense and Speed order, compare 201/138/147/92/112/95 with 201/119/199/85/99/82. Both total 785. The proposed five growth inputs are 14/29/6/9/5. Keep moves unchanged.
+**Saltip v1.26.** In HP, Attack, Defense, Special Attack, Special Defense and Speed order, compare 201/138/147/92/112/95 with 201/119/199/85/99/82. Both total 785. The five growth inputs are 14/29/6/9/5. Keep moves unchanged.
 
-An isolated calculation passed growth checks from levels 1–100. At level 35, HP divided by base damage from a physical power-40 Normal attack rises from 6.96 to 9.03, against Tidecoil’s 8.16. The special equivalent falls from 6.55 to 5.84. Both probes use equal-level Hushop as attacker, 16 IVs throughout and zero training. These ratios exclude rolls and rounding. Verify actual battles at catch, evolution and late game before adoption.
+An isolated calculation passed growth checks from levels 1–100. At level 35, HP divided by base damage from a physical power-40 Normal attack rises from 6.96 to 9.03, against Tidecoil’s 8.16. The special equivalent falls from 6.55 to 5.84. Both probes use equal-level Hushop as attacker, 16 IVs throughout and zero training. These ratios exclude rolls and rounding. In staged Chromium battles at levels 25, 28, 35, 50 and 100, each side repeated its highest base damage natural attack with fixed midpoint rolls, 16 IVs and no training. At level 35 Breakclaw lasted three turns against Sproutling instead of two, still losing. It beat Shalehog in five turns on both builds, but lost to Mallowump after previously winning. Monitor slower wins and vulnerability to special attacks. These tests skip animation and do not predict campaign win rates.
 
 ### Separate decisions
 
