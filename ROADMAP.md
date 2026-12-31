@@ -50,7 +50,10 @@ Run `node tests/roster.cjs --discovery` and `python tests/atlas.py` from the roo
 python tests/sigils.py http://127.0.0.1:8741
 python tests/expansion.py http://127.0.0.1:8741
 python tests/exploration.py http://127.0.0.1:8741
+python tests/mobile_selection.py http://127.0.0.1:8741
 ```
+
+The v1.26 mobile selection check covers title and dialogue text, menu taps, held movement, scrolling and desktop selection in Chromium. Physical iOS and Android checks remain open.
 
 These use staged scenarios. Manual navigation from victories to chests, hardware controllers and a collection-heavy spending run remain unverified.
 

@@ -4,7 +4,7 @@ Read [AGENTS.md](AGENTS.md) first. Check [live issues and assignments](https://g
 
 ## Where to resume
 
-**v1.26 (126)** is the playable baseline. [Previous v1.25 game commit 9746f58](https://github.com/reduxmgmt-art/Glimmerwild/commit/9746f589ec8fc3a6276896ae825fe5b49e1c80ee) and checkpoint manifest `870b3e7` precede the session documentation. The save key is `glimmer-v126`. [Play](https://reduxmgmt-art.github.io/Glimmerwild/?v=126) · [Atlas](https://reduxmgmt-art.github.io/Glimmerwild/atlas.html?v=126) · [Recovery checkpoints](CHANGELOG.md#release-checkpoints)
+**v1.26 (126)** is the playable baseline. Touch-first layouts suppress accidental selection (#16). Verify on physical phones when available. The save key is `glimmer-v126`. [Play](https://reduxmgmt-art.github.io/Glimmerwild/?v=126) · [Atlas](https://reduxmgmt-art.github.io/Glimmerwild/atlas.html?v=126) · [Recovery checkpoints](CHANGELOG.md#release-checkpoints)
 
 **Next decision** · [Step 2C #14](https://github.com/reduxmgmt-art/Glimmerwild/issues/14) has an approved [identity principle and mix](DESIGN_RULES.md#creature-identity). The initial family audit is complete. Saltip’s approved [physical defense specialization](ROADMAP.md#step-2c-proposals) shipped in v1.26. Compare Quillfin with Reedwing and Kiteray next, then Glowfly. Get approval for specific changes. Keep maps and habitats deferred, XP separate and chart experiments in Step 5. Pause before Step 3.
 

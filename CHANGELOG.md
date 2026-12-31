@@ -2,6 +2,8 @@
 
 ## v1.26
 
+On touch-first devices, holding or dragging across the title and game text no longer selects it in the normal mobile layout.
+
 Saltip and Breakclaw trade speed, offensive power and special durability for physical Defense. Their level-100 total stays at 785. Evolution remains at level 28. The v1.26 save slot leaves v1.25 data intact.
 
 ## v1.25
