@@ -87,3 +87,7 @@ Approved design for [#9](https://github.com/reduxmgmt-art/Glimmerwild/issues/9).
 Calculate from saved IVs on demand. Level, evolution, training, species rarity and family stat totals never change the appraisal. Keep the perfect count separate from the grade. A Common Pebblit with 31, 31, 31, 10, 24 and 25 reads “A · Exceptional · 152/186” and “3 perfect · HP, Attack, Defense”. A creature with six 30s scores S+ with zero perfect stats.
 
 Keep the full 0–31 range available to Common creatures. Encounter bonuses are applied when wild opponents are generated. Appraisal alone never changes wild rolls, combat stats, capture rates or saves.
+
+## Elemental coverage
+
+Give each off-type move a physical explanation rooted in the creature’s biology or habitat. A Fire creature can turn moisture into steam to hit Rock while Water still resists it. Preserve a reason to field a specialist. Compare actual damage from the coverage move with a specialist’s natural attacks at the same progression point. Review both types when adding a family. Leave matchup reasoning to the player.

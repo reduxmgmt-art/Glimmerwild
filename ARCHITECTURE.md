@@ -69,3 +69,7 @@ The offline map editor is a separate project artifact. The repository's entry po
 Serve the repository over HTTP (for example, `python3 -m http.server`) and open `atlas.html`. On each load, `atlas.js` reads the same-origin game file and evaluates selected roster and renderer definitions with isolated campaign flags. Keep section boundaries aligned with index.html and tests/roster.cjs. Never use external input for the code source. No game startup, player save or project token is needed.
 
 Keep regional family starts in `reserved` stable, including the retired gaps. New families appear after the assigned lines automatically. Register their permanent numbers when shipping. Family lore comes from ABOUT, battle roles from PROFILES and species stats exclude individual and training bonuses. Habitat ranges describe wild family encounters with restoration complete. Vesperyn is shown as eligible before capture.
+
+## Gym rewards
+
+`gymSigils` maps interiors to leader flags, bonus Glimmer, move data and permitted types. `sigils` supplies common power and accuracy. The Atlas shares `canLearnSigil`. A single `S.done` flag per Sigil tracks both collection and ownership. `learned` resolves equipped names separately from the 16 level moves. Keep names unique and register attack styles in `techniques`. Gym chests use a shared interior tile and reuse the ascent chest art.

@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v1.19
+## Current audit · v1.20
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid, Gloamspire, Iris’s new position, the Veiled Hall and conditional dock and town changes before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -11,7 +11,13 @@ All five clinics support bulk purchases and share the Mage Portal and the same p
 | Damage variance | `rollDamage` ranges from 0.95 to just under 1.05. | Confirm whether the requested 10% variation means total spread or ±10% before changing the roll. |
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
 
+## Combat roadmap · Epic #7
+
+Next up for approval is 2B. Prioritize dedicated Electric creatures and a small Normal expansion. Review habitat fit, Sigil access and natural move strength. Then revisit individual roles in 2C. Check the gym chest tile in the separate editor before exporting gyms.
+
 ## Verification history
+
+- v1.20 tested roster and Atlas plus staged Chromium gym flags, collection, compatibility, move replacement, reload and Steam Burst in battle at 375 and 1280 px. Run `python tests/sigils.py http://localhost:8741/index.html` against a locally served build. Full campaign and long-term economy remain untested.
 
 - v1.19 verified moderate IV scaling over 204,800 level, IV and training combinations. Checked first-gym damage examples, Speed order, team and stored HP conversion, isolated save and reload, and Atlas controls at 375 and 1280 pixels. Full campaign balance and physical controller play remain untested.
 

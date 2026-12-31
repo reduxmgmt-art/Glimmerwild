@@ -16,10 +16,11 @@ async function readGame(){
   section('function healthAt','const spd='),
   section('const appraisalGrades=', 'function appraisal('),
   section('const TYPE2={','const available='),
+  section('const gymSigils=', 'const ownsSigil='),
   section('const newHabitats=', 'function wildMix('),
   section('const portraits=new Map()', 'const wardrobe='),
   section('const heraldry={','const bodyMetrics='),
-  'return {SP,families,typesOf,ABOUT,PROFILES,rarity,stats,ivLabels,learnset,model,MAPS,encounterPool}'
+  'return {sigils,canLearnSigil,SP,families,typesOf,ABOUT,PROFILES,rarity,stats,ivLabels,learnset,model,MAPS,encounterPool}'
  ].join('\n')
  const S={done:{bell:true},team:[],vault:[]}
  return {...Function('S',code)(S),build:source.match(/buildVersion=(\d+)/)[1]}
@@ -39,6 +40,7 @@ const order=Object.keys(reserved)
 let game,forms,active
 const $=id=>document.getElementById(id)
 const number=n=>'#'+String(n).padStart(3,'0')
+const compatible=s=>game.sigils.filter(m=>game.canLearnSigil(s,m))
 const types=s=>game.typesOf(s).join(' / ')
 function habitats(s){
  return Object.entries(game.MAPS).filter(([id,m])=>m.wild?.length&&game.encounterPool(id).includes(s))
@@ -64,7 +66,7 @@ function renderList(){
  const q=$('search').value.trim().toLowerCase()
  let shown=0
  for(const f of forms){
-  const match=[number(f.id),f.name,f.s,game.rarity[f.s],...f.places,...game.learnset(f.s).map(m=>m.name)].join(' ').toLowerCase().includes(q)
+  const match=[number(f.id),f.name,f.s,game.rarity[f.s],...f.places,...game.learnset(f.s).concat(compatible(f.s)).map(m=>m.name)].join(' ').toLowerCase().includes(q)
   f.card.hidden=!match||!!$('type').value&&!game.typesOf(f.s).includes($('type').value)
   if(!f.card.hidden)shown++
  }
@@ -119,6 +121,8 @@ function show(f){
  <div class="presets"><button value="0">Reset to 0</button><button value="16">All 16</button><button value="31">All 31</button></div>
  ${names.map((n,i)=>`<label>${n}<input type="range" min="0" max="31" aria-label="${game.ivLabels[i]} IV"><output></output></label>`).join('')}
  <small>IVs carry across forms until reset or refresh. Saves stay untouched.</small></div>
+ <h3>Compatible Move Sigils</h3>
+ <p>${compatible(s).map(m=>`${m.name} · ${m.type} · ${m.category} · Power ${m.power}`).join('<br>')||'None'}</p>
  <h3>Family moves · by level</h3>
  <table><thead><tr><th>Lv</th><th>Move</th><th>Type</th><th>Class</th><th>Power</th></tr></thead>
  <tbody>${game.learnset(s).map(m=>`<tr><td>${m.level}</td><td>${m.name}</td><td>${m.type}</td><td>${m.category}</td><td>${m.power}</td></tr>`).join('')}</tbody></table>`

@@ -1,5 +1,9 @@
 # Releases
 
+## v1.20
+
+Each gym leader unlocks a chest with extra Glimmer and a reusable Move Sigil. Face the chest and press Action, then teach compatible teammates from the Bag outside battle. Brenna awards Steam Burst, Maris awards Mist Gust and Veyra awards Seedstone. Battle buttons show move types. Check move details for physical or special classification. The developer Atlas lists compatible Sigils. This build starts a separate save and leaves v1.19 intact.
+
 ## v1.19
 
 IVs have a stronger effect early on for both sides. A perfect IV adds five points at level 5, six at level 9 and the same 31 as before at level 100, before training. The [Creature Atlas](atlas.html) now lets you simulate all six IVs. The game uses its own v1.19 save slot.
