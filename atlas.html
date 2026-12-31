@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Creature Atlas · Glimmerwild</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ed;color:#213e38;font:15px/1.5 system-ui}
+main{display:grid;grid-template-columns:1.5fr minmax(420px,1fr);height:100dvh;max-width:1600px;margin:auto}
+section,aside{overflow:auto;padding:clamp(18px,3vw,46px)}
+header{color:#947044;letter-spacing:.16em;font:bold 12px monospace}
+h1,h2{font: bold clamp(30px,4vw,58px)/1.1 Georgia;margin:12px 0 20px;letter-spacing:-.04em}
+nav,.line,.hero{display:flex;gap:10px;align-items:center}
+input,select,button{font:inherit;border:1px solid #cacabe;border-radius:10px;padding:11px;background:#fff;color:#26493c;min-width:0}
+input{flex:1;accent-color:#eba94e}#count{margin:14px 0;font-size:13px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+a{color:inherit;text-align:center;text-decoration:none;border-radius:14px}
+#grid a{background:#fffcf6;border:1px solid #dfdacb;padding:9px;box-shadow:0 3px #eae5d9}
+#grid a:hover,#grid [aria-current]{background:#e4efdb;border-color:#367663}
+small{font-size:12px;opacity:.82}#grid small{display:block}#grid small:first-child{text-align:left;font:12px monospace}
+img{display:block;object-fit:contain;image-rendering:pixelated;width:100%;height:92px;margin:6px auto}
+aside{background:#163f38;color:#f9f4de;scrollbar-color:#65877d #163f38}
+.hero{background:radial-gradient(ellipse closest-side at 22% 50%,#48735e,transparent 125%);gap:6%}
+.hero img{width:37%;height:148px;margin:0}h2{font-size:clamp(24px,2.6vw,40px);margin:6px 0}
+h3{border-top:1px solid #ffffff30;padding-top:16px;margin:20px 0 6px;font-size:14px;color:#f8c875}
+.line{gap:4px;font-size:13px;flex-wrap:wrap}.line a{flex:auto;padding:6px;background:#ffffff12}.line .selected{background:#ffdb91;color:#183c33}
+#level,table{width:100%}#value{float:right}#bars div{display:grid;grid-template-columns:70px 1fr 35px;gap:8px;align-items:center;font-size:13px}
+meter{width:100%}meter::-webkit-meter-optimum-value{background:#77cda1}
+table{font-size:13px;text-align:left;border-collapse:collapse}td,th{padding:7px 2px;border-bottom:1px solid #ffffff20}#back{display:none}
+@media(max-width:820px){main{display:block}section,aside{height:100%}aside,.reading section{display:none}.reading aside,#back{display:block}table{font-size:12px}#grid{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}}
+</style>
+<main><section><header>GLIMMERWILD &nbsp; / &nbsp; <span id="build"></span></header><h1>Creature Atlas</h1>
+<nav><input type="search" id="search" placeholder="Name, number, habitat, rarity or move" aria-label="Search atlas"><select id="type" aria-label="Filter by type"><option value="">All types</option></select></nav>
+<div id="count" role="status">Drawing portraits…</div><p id="empty" hidden>Try a different search or choose All types.</p><div id="grid"></div></section>
+<aside id="detail" aria-label="Creature details"></aside></main>
+<script src="atlas.js"></script></html>

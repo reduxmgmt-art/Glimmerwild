@@ -63,3 +63,9 @@ The map key `ascent` owns Route 8. `cliffGrid` derives walkable rows and grass f
 `snapshot` serializes progress. `save` compares the last stored value to detect conflicting tabs and preserves the pre-battle checkpoint during unresolved fights. Inspect `restoreGym`, `recoverParty` and `recoveryDestination` for migration and wipeout behavior. Use an isolated browser profile for destructive save tests.
 
 The offline map editor is a separate project artifact. The repository's entry point is the playable campaign. Compare the editor's embedded game against this file before importing changes.
+
+## Developer atlas
+
+Serve the repository over HTTP (for example, `python3 -m http.server`) and open `atlas.html`. On each load, `atlas.js` reads the same-origin game file and evaluates selected roster and renderer definitions with isolated campaign flags. Keep section boundaries aligned with index.html and tests/roster.cjs. Never use external input for the code source. No game startup, player save or project token is needed.
+
+Keep regional family starts in `reserved` stable, including the retired gaps. New families appear after the assigned lines automatically. Register their permanent numbers when shipping. Family lore comes from ABOUT, battle roles from PROFILES and species stats exclude individual and training bonuses. Habitat ranges describe wild family encounters with restoration complete. Vesperyn is shown as eligible before capture.

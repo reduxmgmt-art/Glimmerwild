@@ -1,0 +1,52 @@
+"""Run with Python Playwright and Chromium. Pass an optional hosted atlas URL."""
+import functools
+import http.server
+import pathlib
+import shutil
+import sys
+import threading
+from playwright.sync_api import sync_playwright
+
+def check(page, url):
+    page.goto(url)
+    page.wait_for_selector('#grid a[aria-current]')
+    page.evaluate("""() => {
+      const check=(ok,msg)=>{if(!ok) throw Error(msg)}
+      check(forms.length===90 && new Set(forms.map(f=>f.img)).size===90,'portraits')
+      check(!forms.some(f=>[87,90,91,93].includes(f.id)),'retired numbers')
+      document.body.classList.add("reading")
+      for(const f of forms){
+        show(f)
+        check(!$('detail').innerText.match(/undefined|NaN/),f.name)
+        check(f.places.length || game.rarity[f.s]==='Starter',f.name)
+        check(document.querySelectorAll('tbody tr').length===16,f.name)
+        for(const a of document.querySelectorAll('.line a')){
+          check(forms.some(o=>o.s===f.s && '#'+o.id===a.hash),a.hash)
+        }
+        $('level').value=f.max
+        stats()
+        const values=Array.from(document.querySelectorAll('meter'),m=>m.value)
+        check(values.length===6 && values.every(v=>v>0),f.name)
+        check($('detail').scrollWidth<=$('detail').clientWidth,f.name)
+      }
+      document.body.classList.remove("reading")
+    }""")
+    page.fill('#search', 'Vesperyn')
+    page.click('#grid a:visible')
+    page.wait_for_selector('#detail img[alt="Vesperyn"]')
+    assert 'Blackglass Reach' in page.inner_text('#detail')
+    assert page.evaluate('localStorage.length') == 0
+
+with sync_playwright() as p:
+    root = pathlib.Path(__file__).resolve().parents[1]
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root))
+    with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = sys.argv[1] if sys.argv[1:] else f'http://127.0.0.1:{server.server_port}/atlas.html'
+        browser = p.chromium.launch(executable_path=shutil.which('chromium'))
+        for width in (1280, 375):
+            page = browser.new_page(viewport=dict(width=width, height=760))
+            check(page, url)
+            print(width, 'passed')
+        browser.close()
+        server.shutdown()

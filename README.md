@@ -63,3 +63,7 @@ Start with [AGENTS.md](AGENTS.md) for the development and release process. The l
 | Which decisions should a change preserve? | [Design rules](DESIGN_RULES.md) |
 | Where does a feature live in the code? | [Architecture](ARCHITECTURE.md) |
 | What is missing or needs verification? | [Roadmap](ROADMAP.md) |
+
+## Developer reference
+
+[Browse the Creature Atlas](https://reduxmgmt-art.github.io/Glimmerwild/atlas.html) · **Full roster spoilers**. Search by family, form, number, move, habitat or rarity. Filter by type, follow evolution links and slide through levels to compare stats. Copy a form URL to share it. The player’s discovery-based Field Guide is tracked separately in [#1](https://github.com/reduxmgmt-art/Glimmerwild/issues/1).

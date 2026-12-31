@@ -32,6 +32,8 @@ Apply the five [code cleanliness rules](MASTER_PROMPT.md#code-cleanliness) to ev
 
 ## Roster changes
 
+Check [the developer atlas](atlas.html) over HTTP after roster or renderer edits. Preserve regional IDs in atlas.js and run the browser checks in tests/atlas.py.
+
 Only when adding creatures, review the entire roster against the existing tier budgets, rarity weights, level curves and 5–8 species per wilderness area. Adjust stats and nonlegendary habitats as needed during development. Preserve Vesperyn in Blackglass Reach with its Dawnstone restoration requirement and one-capture limit. Keep the resulting tables fixed during play and unrelated updates. Run `node tests/roster.cjs` before release.
 
 ## Release numbering
