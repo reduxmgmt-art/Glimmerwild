@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose a gameplay or development improvement
+labels:
+- enhancement
+- 'Status: Backlog'
+- 'Priority: P2'
+body:
+- type: textarea
+  id: field-0
+  attributes:
+    label: Player or developer need
+    description: What problem would this solve?
+  validations:
+    required: true
+- type: textarea
+  id: field-1
+  attributes:
+    label: Proposed behavior
+    description: Describe the change and its limits.
+  validations:
+    required: true
+- type: textarea
+  id: field-2
+  attributes:
+    label: Acceptance checks
+    description: What steps would verify that it works?
+  validations:
+    required: true

@@ -1,0 +1,35 @@
+name: Bug report
+description: Report unexpected game behavior
+labels:
+- Bugs
+- 'Status: Backlog'
+- 'Priority: P2'
+body:
+- type: textarea
+  id: field-0
+  attributes:
+    label: Build and platform
+    description: Include version, browser, device and controls.
+  validations:
+    required: true
+- type: textarea
+  id: field-1
+  attributes:
+    label: Steps to reproduce
+    description: Give the starting location and numbered steps.
+  validations:
+    required: true
+- type: textarea
+  id: field-2
+  attributes:
+    label: Expected behavior
+    description: What should happen?
+  validations:
+    required: true
+- type: textarea
+  id: field-3
+  attributes:
+    label: Actual behavior and impact
+    description: Include frequency and any effect on saved progress.
+  validations:
+    required: true

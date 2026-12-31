@@ -2,6 +2,16 @@
 
 Start with the latest numbered entry in [CHANGELOG.md](CHANGELOG.md). Compare it with `buildVersion` in [index.html](index.html) and the current GitHub main branch. Read [ROADMAP.md](ROADMAP.md) and the relevant sections of [MASTER_PROMPT.md](MASTER_PROMPT.md), [DESIGN_RULES.md](DESIGN_RULES.md) and [ARCHITECTURE.md](ARCHITECTURE.md) before editing.
 
+## Coordinate work across sessions
+
+Read [HANDOFF.md](HANDOFF.md) and check [live issues](https://github.com/reduxmgmt-art/Glimmerwild/issues) for owners, recent comments and pending tests. Live issues take precedence over an older snapshot. If access is unavailable, report what you could not verify.
+
+1. Follow the owner's request. When choosing from approved work, take unassigned Ready issues in priority order. Use one priority label per issue. P0 covers release blockers or save loss, P1 high impact or blocked dependencies, P2 normal work and P3 optional polish. New reports start at P2 pending review.
+2. Before editing, check for overlapping work. Assign the responsible GitHub account and leave a claim comment naming the agent, a short session nickname, scope and files. Recheck for competing claims, especially when agents share a login. Coordinate with an existing owner before taking over. Never post credentials, private links or chat history.
+3. Keep exactly one Status label. Replace Backlog with Ready when approved, In progress when claimed and Testing when awaiting verification. Preserve category and priority labels. Reference the issue in commits. Record build, platform, results and remaining gaps. After verification and delivery, set Done and close the issue. On reopening, replace Done with the appropriate open stage.
+4. The [sync workflow](.github/workflows/project-sync.yml) copies issue state and labels to the board. Closing sets Done. Open issues without an active stage fall back to Backlog. Board edits can be overwritten. Check Actions after changes.
+5. At a pause or transfer, comment with the latest commit or branch, unfinished changes, blockers and next check. Release the assignment for pickup or arrange an explicit transfer. Return available implementation work to Ready and keep pending tests in Testing. Refresh HANDOFF.md with recoverable work and the next action. Preserve other sessions' notes. Flag any local-only work that another account cannot retrieve.
+
 ## Coding instructions
 
 Apply the five [code cleanliness rules](MASTER_PROMPT.md#code-cleanliness) to every coding response and change. Use data tables and palette grids with `drawSprite()`. Keep functions focused and under 40 lines. Separate logic, drawing and sound. Remove dead code and show only the changed sections with placement instructions when sharing code.
