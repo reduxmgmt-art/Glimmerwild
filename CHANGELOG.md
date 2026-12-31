@@ -1,5 +1,9 @@
 # Releases
 
+## v1.17
+
+Each of the 38 families now has its own fixed level-100 stat allocation within a rarity range. The first ten levels and HP throughout the game stay unchanged. The Embercub line gains 12 Special Attack and 6 Speed by level 100. The [Atlas](atlas.html) now shows the six-stat total at the selected level. Open [the family comparison](https://github.com/reduxmgmt-art/Glimmerwild/issues/8) for all changes. This build uses a separate save slot.
+
 ## v1.16
 
 Brocket evolves once at level 28 into Brockler. Bellkit evolves once at level 32 into Carachime. Hartwarden and Gryphalon appear directly in Sunvault and Blackglass Reach respectively and never evolve. Their encounter weights and level ranges stay the same. The roster now has 38 families and 90 forms.

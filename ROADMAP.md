@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v1.16
+## Current audit · v1.17
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid, Gloamspire, Iris’s new position, the Veiled Hall and conditional dock and town changes before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -12,6 +12,8 @@ All five clinics support bulk purchases and share the Mage Portal and the same p
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
 
 ## Verification history
+
+- v1.17 compared 3,800 family and level combinations with v1.16. Levels 1–10 and all HP values match. Checked 52 evolution boundaries and all level-100 stat targets. Combat playtesting and the separate editor remain outstanding.
 
 - v1.16 checked the four revised Normal families at their evolution boundaries, stat growth to level 100, all 90 portraits and starter-independent seeded encounters. The separate editor still needs the current pools.
 - v1.15 verified tier totals, growth through level 100, move schedules, habitats and matching-type resistance with `node tests/roster.cjs`. Rendered all 94 portrait crops. Simulated Team reordering, empty slots, battle controls, saves and controller startup. Physical devices and browser layout remain unverified. The separate editor still needs the five changed encounter pools.

@@ -71,8 +71,8 @@ function renderList(){
 }
 function stats(){
  const lv=Number($('level').value)
- $('value').textContent='Lv '+lv
  const vals=Object.values(game.speciesStats({s:active.s,lv}))
+ $('value').textContent='Lv '+lv+' · Total '+vals.reduce((a,b)=>a+b,0)
  $('bars').innerHTML=vals.map((v,i)=>`<div>${['HP','Attack','Defense','Sp. Atk','Sp. Def','Speed'][i]}<meter min="0" max="${Math.max(200,...vals)}" value="${v}"></meter><b>${v}</b></div>`).join('')
 }
 function show(f){

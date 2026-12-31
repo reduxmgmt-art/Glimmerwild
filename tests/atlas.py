@@ -26,6 +26,7 @@ def check(page, url):
         $('level').value=f.max
         stats()
         const values=Array.from(document.querySelectorAll('meter'),m=>m.value)
+        check($('value').textContent.endsWith("Total "+values.reduce((a,b)=>a+b,0)),f.name)
         check(values.length===6 && values.every(v=>v>0),f.name)
         check($('detail').scrollWidth<=$('detail').clientWidth,f.name)
       }

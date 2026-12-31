@@ -15,9 +15,10 @@ const game=require('node:vm').runInNewContext([
  section('const TYPE2={','const available='),
  section('const captureRates={','function shakeThreshold'),
  section('const newHabitats=', 'function wildMix('),
- '({SP,families,rarity,bstByTier,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
+ '({SP,families,rarity,finalStats,stage,display,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
 ].join('\n'),{S});
 const species=Object.keys(game.SP),forms=new Set(),wild=new Set();
+const ranges={Common:[680,760],Uncommon:[730,810],Rare:[790,870],Starter:[830,880],"Pseudo-legendary":[900,960],Legendary:[970,1050]};
 function checkFamily(s){
  const moves=game.learnset(s),stages=game.families[s][0];
  assert.equal(new Set(moves.map(m=>m.name)).size,16,s);
@@ -36,7 +37,13 @@ function checkFamily(s){
   }
   prev=stats
  }
- assert.equal(prev.reduce((a,b)=>a+b),game.bstByTier[game.rarity[s]],s)
+ assert.deepEqual(prev,Array.from(game.finalStats[s]),s);
+ const total=prev.reduce((a,b)=>a+b),[low,high]=ranges[game.rarity[s]];
+ assert(total>=low&&total<=high,s+" "+total);
+ for(const [i,[lv,name]] of stages.entries()){
+  assert.equal(game.stage({s,lv:lv-1}),i,s);
+  assert.equal(game.display({s,lv}),name,s)
+ }
 }
 for(const s of species)checkFamily(s);
 const normalLines={Hushop:'12,Velhare,29,Jackalune',Brocket:'28,Brockler',Bellkit:'32,Carachime',Hartwarden:'',Gryphalon:''};
