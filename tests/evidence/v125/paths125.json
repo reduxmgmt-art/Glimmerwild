@@ -1,0 +1,5 @@
+{
+  "Magnip": {"steps":[[7,11,true,85],[8,11,false,86],[9,11,false,87],[10,11,false,88],[10,12,false,89],[10,13,false,90],[11,13,false,91],[13,13,true,92],[14,13,false,93],[15,13,false,94],[16,13,false,95],[17,13,false,96],[18,13,false,97],[19,13,false,98]],"found":1735,"any":10644,"total":20000},
+  "Flickit": {"steps":[[6,11,true,101],[7,11,false,102],[8,11,false,103],[9,11,false,104],[9,12,false,105],[11,13,true,106],[12,13,false,107],[12,14,false,108],[13,14,false,109],[14,14,false,110],[15,14,false,111],[20,13,true,112],[21,13,false,113],[21,12,false,114]],"found":1624,"any":10347,"total":20000},
+  "Zippit": {"steps":[[5,15,true,80],[12,14,true,81],[13,14,false,82],[13,13,false,83],[15,13,true,84]],"found":1445,"any":7241,"total":20000}
+}

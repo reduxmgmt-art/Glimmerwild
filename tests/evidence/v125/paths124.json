@@ -1,0 +1,5 @@
+{
+  "Magnip": {"steps":[[7,11,true,82],[8,11,false,83],[9,11,false,84]],"found":343,"any":2723,"total":20000},
+  "Flickit": {"steps":[[7,11,true,87],[8,11,false,88],[9,11,false,89]],"found":318,"any":2712,"total":20000},
+  "Zippit": {"steps":[[12,14,true,80],[13,14,false,81]],"found":617,"any":3277,"total":20000}
+}

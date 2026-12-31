@@ -21,9 +21,21 @@ Step 2A shipped in v1.20. Chests grant a reusable power 16, accuracy 100 move an
 | Maris | Mist Gust | Wind, special | Water or Wind | 200 |
 | Veyra | Seedstone | Rock, physical | Grass or Rock | 300 |
 
-Step 2B.1 (#13) adds six families. Step 2B.2 adds five coverage moves to four Normal lines. Step 2B.3 adds Heavy Slam, Static Pulse, Echo Burst and Thunder Fang. Check exploration chest placement in the separate editor before exporting. Test the trip from Brenna through Maris, especially Voltail. Verify the separate editor preserves new habitats and gym chest tiles before exporting. Leave 2C and chart experiments separate.
+[Step 2B #13](https://github.com/reduxmgmt-art/Glimmerwild/issues/13) shipped across v1.21–v1.25. Six new families bring the roster to 44 families and 100 forms. Four older Normal families gained five elemental attacks. Four exploration chests add 350 Glimmer and bring reusable Sigil coverage to every family. See [chest locations](README.md#gym-and-exploration-sigils) and [campaign evidence](tests/evidence/v125/README.md).
 
-Run `node tests/roster.cjs` and `python tests/atlas.py` from the repository root. For the Sigil test, serve the root with `python -m http.server 8741 --bind 127.0.0.1` and use the URL below in a second terminal. The browser tests use Python Playwright and Chromium. The Sigil test stages leader flags. A campaign playtest should confirm the walk from each victory to its chest and assess the extra purchasing power.
+[Step 2C #14](https://github.com/reduxmgmt-art/Glimmerwild/issues/14) awaits owner approval. Review individual roles first. Track teammate progression separately in [#15](https://github.com/reduxmgmt-art/Glimmerwild/issues/15). Preserve existing XP and type rules pending separate decisions. Verify the editor against current habitats and chests in [#4](https://github.com/reduxmgmt-art/Glimmerwild/issues/4).
+
+### Recheck the current build
+
+Run `node tests/roster.cjs --discovery` and `python tests/atlas.py` from the root. For browser checks install Python Playwright and Chromium. Serve the root with `python -m http.server 8741 --bind 127.0.0.1`, then run these in a second terminal.
+
+```sh
+python tests/sigils.py http://127.0.0.1:8741
+python tests/expansion.py http://127.0.0.1:8741
+python tests/exploration.py http://127.0.0.1:8741
+```
+
+These use staged scenarios. Manual navigation from victories to chests, hardware controllers and a collection-heavy spending run remain unverified.
 
 ## Verification history
 

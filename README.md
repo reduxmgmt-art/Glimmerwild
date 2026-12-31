@@ -74,10 +74,11 @@ Progress is stored in the browser separately for each build. New builds normally
 
 [Play the current game](https://reduxmgmt-art.github.io/Glimmerwild/) · [Recover a previous build](CHANGELOG.md#release-checkpoints)
 
-Start with [AGENTS.md](AGENTS.md) for the development and release process. The latest numbered entry in [CHANGELOG.md](CHANGELOG.md) identifies the playable build. Documentation commits leave that number unchanged.
+Read [AGENTS.md](AGENTS.md) and [HANDOFF.md](HANDOFF.md), then check [live issues](https://github.com/reduxmgmt-art/Glimmerwild/issues) for assignments and approvals. The latest numbered entry in [CHANGELOG.md](CHANGELOG.md) identifies the playable build. Documentation commits leave that number unchanged.
 
 | Question | Reference |
 | --- | --- |
+| How did team rotation and encounter changes perform? | [Step 2B evidence](tests/evidence/v125/README.md) |
 | What game are we building? | [Master prompt](MASTER_PROMPT.md) |
 | Which decisions should a change preserve? | [Design rules](DESIGN_RULES.md) |
 | Where does a feature live in the code? | [Architecture](ARCHITECTURE.md) |
