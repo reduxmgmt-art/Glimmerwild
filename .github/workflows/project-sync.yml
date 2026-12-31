@@ -1,0 +1,88 @@
+name: Sync Glimmerwild project
+on:
+  workflow_dispatch:
+  issues:
+    types: [opened, reopened, closed, labeled, unlabeled]
+permissions:
+  issues: read
+concurrency:
+  group: glimmerwild-project-1
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'reduxmgmt-art/Glimmerwild' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+    steps:
+      - name: Reconcile issue labels with personal project 1
+        shell: python
+        run: |
+          import json, os, subprocess
+
+          def query(document, **variables):
+              payload = json.dumps(dict(query=document, variables=variables))
+              result = subprocess.run(['gh','api','graphql','--input','-'],
+                                      input=payload, text=True, capture_output=True)
+              if result.returncode:
+                  raise SystemExit('GitHub rejected ' + document.split()[1].split('(')[0]
+                                   + '. Check PROJECT_TOKEN, project access and field settings.')
+              return json.loads(result.stdout)['data']
+
+          def stage(issue):
+              if issue['state'] == 'closed':
+                  return 'Done'
+              labels = {x['name'] for x in issue['labels']}
+              return next((s for s in ['Testing','In progress','Ready']
+                           if 'Status: ' + s in labels), 'Backlog')
+
+          if not os.getenv('GH_TOKEN'):
+              raise SystemExit('Set the Actions repository secret PROJECT_TOKEN and run manually.')
+
+          project = query('''query Board {
+            user(login:"reduxmgmt-art"){projectV2(number:1){id viewerCanUpdate
+              field(name:"Status"){... on ProjectV2SingleSelectField {
+                id options{id name color description}
+              }}
+            }}
+          }''')['user']['projectV2']
+          if not project or not project['viewerCanUpdate']:
+              raise SystemExit('PROJECT_TOKEN needs project write access.')
+          field = project['field']
+          options = field['options']
+          stages = ['Backlog','Ready','In progress','Testing','Done']
+          existing = {o['name'].lower() for o in options}
+          for name, color in zip(stages, ['GRAY','BLUE','YELLOW','PURPLE','GREEN']):
+              if name.lower() not in existing:
+                  options.append(dict(name=name, color=color, description=name))
+          if any('id' not in o for o in options):
+              field = query('''mutation AddStages($id:ID!,$opts:[ProjectV2SingleSelectFieldOptionInput!]!) {
+                updateProjectV2Field(input:{fieldId:$id,singleSelectOptions:$opts}){
+                  projectV2Field{... on ProjectV2SingleSelectField{id options{id name}}}
+                }
+              }''', id=field['id'], opts=options)['updateProjectV2Field']['projectV2Field']
+          ids = {o['name'].lower():o['id'] for o in field['options']}
+
+          # Reconcile all issues so coalesced events cannot lose a status change.
+          pages = subprocess.check_output(['gh','api','--paginate','--slurp',
+              'repos/reduxmgmt-art/Glimmerwild/issues?state=all&per_page=100'])
+          for page in json.loads(pages):
+              for issue in page:
+                  if 'pull_request' in issue:
+                      continue
+                  status = stage(issue)
+                  item = query('''mutation AddIssue($p:ID!,$i:ID!){
+                    addProjectV2ItemById(input:{projectId:$p,contentId:$i}){
+                      item{id fieldValueByName(name:"Status"){
+                        ... on ProjectV2ItemFieldSingleSelectValue{optionId}
+                      }}
+                    }
+                  }''', p=project['id'], i=issue['node_id'])['addProjectV2ItemById']['item']
+                  target = ids[status.lower()]
+                  if (item['fieldValueByName'] or {}).get('optionId') != target:
+                      query('''mutation SetStatus($p:ID!,$i:ID!,$f:ID!,$s:String!){
+                        updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,
+                          fieldId:$f,value:{singleSelectOptionId:$s}}){projectV2Item{id}}
+                      }''', p=project['id'], i=item['id'], f=field['id'], s=target)
+                  print('Issue', issue['number'], status)
