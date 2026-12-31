@@ -9,7 +9,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(sys.argv[1])
     run = page.evaluate
-    run("localStorage.setItem('glimmer-v120','prior');enterCampaign(false)")
+    run("localStorage.setItem('glimmer-v121','prior');enterCampaign(false)")
     page.wait_for_function('!onTitle&&!starting')
     run("""()=>{
       newGame(true,'boy');delete S.introPage;close();
@@ -19,13 +19,21 @@ with sync_playwright() as p:
     }""")
     page.reload()
     assert run("S.team.map(display).join()") == 'Voltail,Polarhorn,Stormane,Orbloom,Cantowl,Mallowump'
-    assert run("localStorage.getItem('glimmer-v120')==='prior'")
+    assert run("localStorage.getItem('glimmer-v121')==='prior'")
     run('enterCampaign(false)')
     page.wait_for_function('!onTitle&&!starting')
     run("battle([mon('Mallowump',40)])")
     page.locator('#panel button').filter(has_text='Next').first.click()
     page.wait_for_function("panel.innerText.includes('Tail Circuit')")
     run("""()=>{
+      for(const s of ["Hushop","Brocket","Hartwarden","Gryphalon"]){
+        const user=mon(s,60);
+        for(const m of learnset(s).filter(m=>m.type!=="normal")){
+          const fx=prepareAttack(user,fight.foe,m);
+          if(fx.kind!==(m.type==="wind"?"gust":"stone"))throw Error(m.name);
+          for(const t of [.6,1.1]){fx.ms=fx.travel*t;paintAttack(fx)}
+        }
+      }
       for(const c of S.team){
         for(const lv of [1,60])for(const a of [0,4]){
           if(!model({...c,lv},a,true).inkBox.w)throw Error(c.s)

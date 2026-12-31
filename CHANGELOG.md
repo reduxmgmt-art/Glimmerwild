@@ -1,5 +1,9 @@
 # Releases
 
+## v1.22
+
+Hushop learns Slipstream Kick at 13. Brocket learns Slate Flick at 14 and Cairn Crash at 37. Hartwarden learns Tunnel Break at 24 and Gryphalon learns Quill Squall at 36. These attacks replace existing slots. Bellkit and Mallowump keep all-Normal moves. All families retain 16 moves. This build starts a fresh save and preserves v1.21.
+
 ## v1.21
 
 Six families bring the roster to 100 forms. Zippit, Magnip, Flickit and Orbloom are pure Electric. Revisit Shale Ridge after Brenna to find Orbloom. Chirrup learns Echo Gust and Resonant Gale while Mallowump sticks to Normal attacks. Atlas numbers 95–104 preserve the retired gaps. This release starts a separate save and leaves v1.20 intact.

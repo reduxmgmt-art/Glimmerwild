@@ -920,6 +920,7 @@ const families={
 // Each family uses one record for progression, battle data and the rotating model.
 const familyData={
  Hushop:{
+  coverage:{13:['Slipstream Kick','wind','Physical',23,'Springs up and kicks a gust toward the foe.']},
   tier:'Common',role:'Quick striker',ev:5,stats:[177,119,94,94,102,141],base:[14,9,8,10,17],hp:75,
   forms:[[12,'Velhare'],[29,'Jackalune']],rates:[255,120,45],finish:[54,'Moonbound kick'],
   levels:[1,1,6,10,13,16,20,23,27,31,35,39,44,49,52],
@@ -928,6 +929,8 @@ const familyData={
   colors:'edc39a 633d50 ed7768 73ffdb',coats:['d89570','ebe1c0'],shape:[[73,103,139],0,-4,9,13]
  },
  Brocket:{
+  coverage:{14:['Slate Flick','rock','Physical',23,'Flicks a flat stone with a digging claw.'],
+   37:['Cairn Crash','rock','Physical',36,'Topples a stack of den stones onto the foe.']},
   tier:'Uncommon',role:'Burrow defender',ev:2,stats:[205,136,151,86,113,91],base:[16,18,8,11,9],hp:84,
   forms:[[28,'Brockler']],rates:[190,90],finish:[56,'Rampart rush'],
   levels:[1,1,7,11,14,18,21,25,29,33,37,41,46,50,53],
@@ -944,6 +947,7 @@ const familyData={
   colors:'a799ce 31294a ffc75d 91ffde',coats:['8660ad'],shape:[[82,111],0,-6,11,13]
  },
  Hartwarden:{
+  coverage:{24:['Tunnel Break','rock','Physical',25,'Pries loose a slab with its forked antlers.']},
   tier:'Pseudo-legendary',role:'Antler guardian',ev:4,stats:[228,146,148,121,160,107],base:[14,15,12,18,10],hp:94,
   forms:[],rates:[12],finish:[59,'Sovereign charge'],
   levels:[1,1,8,12,16,20,24,28,32,36,40,44,48,52,56],
@@ -952,6 +956,7 @@ const familyData={
   colors:'426168 432f46 ffd072 78fff1',coats:[],shape:[[185],0,-10,12,13]
  },
  Gryphalon:{
+  coverage:{36:['Quill Squall','wind','Special',34,'Beats its wings to whirl loose quills into a gale.']},
   tier:'Pseudo-legendary',role:'Crested striker',ev:1,stats:[212,172,119,152,122,153],base:[17,11,15,11,14],hp:87,
   forms:[],rates:[12],finish:[60,'Regal descent'],
   levels:[1,1,7,12,16,20,24,28,32,36,40,44,48,53,57],
@@ -992,6 +997,7 @@ const familyData={
   colors:'76edff 43328c ffea67 9afff6',coats:[],shape:[[111],0,0,0,13]
  },
  Chirrup:{
+  coverage:{39:['Resonant Gale','wind','Special',42,'Fans a high note into a swirling gale.']},
   tier:'Common',role:'Song caster',ev:3,stats:[173,86,94,148,118,125],base:[8,9,16,12,13],hp:72,
   forms:[[16,'Cantowl']],rates:[255,120],finish:[54,'Grand Refrain'],
   levels:[1,1,6,10,13,16,20,23,27,31,35,39,44,48,51],
@@ -1339,7 +1345,7 @@ function lightPassages(){
 
  const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=121,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=122,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1846,7 +1852,11 @@ const learnset=s=>{
   {level:1,name:'Pounce',type:'normal',category:'Physical',power:15,description:'A plain leaping tackle that every creature knows.'},
   ...[[6,l6],[9,l9]].map(([level,[name,type,category,power,description]])=>({level,name,type,category,power,description})),
   ...[12,15,18,21,24,27,30,34,38,43,49].map((level,i)=>{
-   if(s==='Chirrup'&&i===7)return {level,name:'Resonant Gale',type:'wind',category:'Special',power:42,description:'Fans a high note into a swirling gale.'};
+   const move=familyData[s]?.coverage?.[schedules[s][i+4]];
+   if(move){
+    const [name,type,category,power,description]=move;
+    return {level,name,type,category,power,description}
+   }
    const type=i===2||i===5?'normal':i%3===1&&TYPE2[s]?TYPE2[s]:SP[s][0];
    const name=pools[type].split('|')[i],category=i%2?'Special':'Physical';
    const description=['Strikes quickly at close range.','Unleashes a concentrated burst from a distance.','Builds momentum and charges the foe.','Projects a focused stream of energy.','Bites down with elemental force.','Sends out a resonating pulse.','Drives a heavy blow into the target.','Whips up a swirling wave of energy.','Crashes into the foe at full speed.','Releases a surge of stored power.','Throws its full weight behind a finishing blow.'][i];
@@ -6096,7 +6106,7 @@ const techniques={
  whip:'Leaf whip|Bramble lash',
  roots:'Root snare|Wild bloom|Crown canopy|Fault garden|Ancient timber',
  burrow:'Stone burrow',
- stone:'Rock toss|Ledge strike|Shale spikes|Seedstone',
+ stone:'Rock toss|Ledge strike|Shale spikes|Seedstone|Slate Flick|Cairn Crash|Tunnel Break',
  petals:'Petal toss|Seed spray|Petal gale|Lotus tide',
  spores:'Spore puff|Mushroom cloud|Fungal bloom|Spore eclipse|Dust blast|Ash plume',
  bubble:'Bubble burst|Bubble cannon|Breeze bubble',
@@ -6104,7 +6114,7 @@ const techniques={
  geyser:'Pond splash|Foam geyser|Monsoon call',
  pulse:'Wing pulse|Resonance|Ring current|Ocean choir|Peep|Grand Refrain|Core pulse|Sleepy hum|Iron field',
  vortex:'Twister|Sand spiral|Whirlpool|Inferno arc|Cyclone burst|Wind vortex|Spiral sea',
- gust:'Gale|Wing gust|Marsh gale|Dusk breeze|Delta squall|Jet stream|Mist Gust|Echo Gust|Resonant Gale',
+ gust:'Gale|Wing gust|Marsh gale|Dusk breeze|Delta squall|Jet stream|Mist Gust|Echo Gust|Resonant Gale|Slipstream Kick|Quill Squall',
  bolt:'Spark|Glow zap|Sky discharge|Static storm|Thunder loom|Beacon flash|Midnight beacon|Tail Circuit|Fur spark|Bark flash|Cub crackle',
  stream:'Splash shot|Mist jet|Furnace breath|Air jet|Magma spit|Furnace jet|Steam Burst',
  ray:'Sky lance|Volt beam|Verdant ray|Crystal ray|Diamond flare',

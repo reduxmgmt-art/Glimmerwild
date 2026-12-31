@@ -137,3 +137,23 @@ for(const [s,map] of Object.entries({Zippit:'briar',Magnip:'grotto',Flickit:'vau
  assert.equal(moves.filter(m=>m.type==='wind').length,s==='Chirrup'?2:0);
  assert(moves.every(m=>m.type==='normal'||m.type===game.SP[s][0]||s==='Chirrup'&&m.type==='wind'))
 }
+
+// Compare untrained, equal-level attacks when each coverage move unlocks.
+const coverage={
+ Hushop:['13 Slipstream Kick'],Brocket:['14 Slate Flick','37 Cairn Crash'],
+ Bellkit:[],Hartwarden:['24 Tunnel Break'],Gryphalon:['36 Quill Squall'],
+ Chirrup:['10 Echo Gust','39 Resonant Gale'],Mallowump:[]
+};
+for(const [s,expected] of Object.entries(coverage)){
+ const moves=game.learnset(s).filter(m=>m.type!=='normal');
+ assert.deepEqual(Array.from(moves,m=>m.level+' '+m.name),expected,s);
+ if(s==='Chirrup')continue;
+ for(const m of moves){
+  const wind=m.type==='wind',target=subject(wind?'Mosscub':'Cindernewt',16,m.level);
+  const damage=(who,move)=>game.baseDamage(subject(who,16,m.level),target,move);
+  const best=(who,type)=>Math.max(...game.learnset(who)
+   .filter(x=>x.level<=m.level&&x.type===type).map(x=>damage(who,x)));
+  assert(damage(s,m)>best(s,'normal'),m.name);
+  assert(damage(s,m)<best(wind?'Gustling':'Pebblit',m.type),m.name)
+ }
+}

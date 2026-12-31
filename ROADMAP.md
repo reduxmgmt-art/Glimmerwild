@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v1.21
+## Current audit · v1.22
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid, Gloamspire, Iris’s new position, the Veiled Hall and conditional dock and town changes before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -21,12 +21,13 @@ Step 2A shipped in v1.20. Chests grant a reusable power 16, accuracy 100 move an
 | Maris | Mist Gust | Wind, special | Water or Wind | 200 |
 | Veyra | Seedstone | Rock, physical | Grass or Rock | 300 |
 
-Step 2B.1 (#13) adds six families. Next review the five older Normal learnsets, then plan trainer and area-clear Sigil chests. Test the trip from Brenna through Maris, especially Voltail. Verify the separate editor preserves new habitats and gym chest tiles before exporting. Leave 2C and chart experiments separate.
+Step 2B.1 (#13) adds six families. Step 2B.2 adds five coverage moves to four Normal lines. Next plan trainer and area-clear Sigil chests. Test the trip from Brenna through Maris, especially Voltail. Verify the separate editor preserves new habitats and gym chest tiles before exporting. Leave 2C and chart experiments separate.
 
 Run `node tests/roster.cjs` and `python tests/atlas.py` from the repository root. For the Sigil test, serve the root with `python -m http.server 8741 --bind 127.0.0.1` and use the URL below in a second terminal. The browser tests use Python Playwright and Chromium. The Sigil test stages leader flags. A campaign playtest should confirm the walk from each victory to its chest and assess the extra purchasing power.
 
 ## Verification history
 
+- v1.22 passed roster, Atlas and Sigil tests, staged reload and Cairn Crash in Chromium. At unlock, each new attack beat the same family’s best Normal base damage against Mosscub (Wind) or Cindernewt (Rock) while trailing Gustling or Pebblit at 16 IVs without training. Tunnel Break went from power 28 to 25 to keep that margin. No full campaign run.
 - v1.21 tested roster, Chromium Atlas and Sigils at 375 and 1280 px. Run `python tests/expansion.py http://127.0.0.1:8741` for staged reload, new models, effects and Tail Circuit. At level 24 with 16 IVs and no training, best natural elemental base damage against Mosscub was 30.8 for Cantowl and 39.3 for Gustling. Against Ripplet, Voltail reached 46.5 versus Zapmoth’s 35.5. Full campaign and controller checks remain open.
 - v1.20 tested roster and Atlas plus staged Chromium gym flags, collection, compatibility, move replacement, reload and Steam Burst in battle at 375 and 1280 px. Run `python tests/sigils.py http://localhost:8741/index.html` against a locally served build. Full campaign and long-term economy remain untested.
 

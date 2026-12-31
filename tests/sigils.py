@@ -10,7 +10,7 @@ with sync_playwright() as p:
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(sys.argv[1])
         run = page.evaluate
-        run("localStorage.setItem('glimmer-v120','prior');enterCampaign(false)")
+        run("localStorage.setItem('glimmer-v121','prior');enterCampaign(false)")
         page.wait_for_function('!onTitle&&!starting')
         run("""()=>{
           newGame(true,'boy');delete S.introPage;close();
@@ -52,7 +52,7 @@ with sync_playwright() as p:
         click('Forget Steam Burst')
         click('Next')
         page.reload()
-        assert run("""localStorage.getItem('glimmer-v120')==='prior'&&sigils.every((m,i)=>
+        assert run("""localStorage.getItem('glimmer-v121')==='prior'&&sigils.every((m,i)=>
             ownsSigil(m)&&learned(S.team[i]).some(a=>a.name===m.name))""")
         assert run("effect('water','Pebblit')>1&&effect('water','Puddlet')<1")
         run('enterCampaign(false)')
