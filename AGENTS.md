@@ -2,6 +2,12 @@
 
 Start with the latest numbered entry in [CHANGELOG.md](CHANGELOG.md). Compare it with `buildVersion` in [index.html](index.html) and the current GitHub main branch. Read [ROADMAP.md](ROADMAP.md) and the relevant sections of [MASTER_PROMPT.md](MASTER_PROMPT.md), [DESIGN_RULES.md](DESIGN_RULES.md) and [ARCHITECTURE.md](ARCHITECTURE.md) before editing.
 
+## Kanban and playtest feedback
+
+Use the board columns Backlog → Ready → In progress → Testing → Done. Pull one approved, independently testable change at a time per agent. Count work awaiting your own tests toward that limit. If blocked, record the dependency and next check on the issue before switching tasks. Prioritize clearing Testing when it starts to fill up.
+
+After each playable change, compare playtest feedback with the acceptance checks. Return failed work to In progress, record new ideas separately in Backlog, and review priorities with the owner before choosing the next change. This is a working agreement. GitHub does not enforce the limit.
+
 ## Coordinate work across sessions
 
 Read [HANDOFF.md](HANDOFF.md) and check [live issues](https://github.com/reduxmgmt-art/Glimmerwild/issues) for owners, recent comments and pending tests. Live issues take precedence over an older snapshot. If access is unavailable, report what you could not verify.

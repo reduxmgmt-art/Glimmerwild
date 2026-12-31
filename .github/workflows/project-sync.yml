@@ -86,3 +86,30 @@ jobs:
                           fieldId:$f,value:{singleSelectOptionId:$s}}){projectV2Item{id}}
                       }''', p=project['id'], i=item['id'], f=field['id'], s=target)
                   print('Issue', issue['number'], status)
+
+          # Only manual runs set up the view. Preserve the owner's other layouts.
+          if os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch':
+              selection = """layout filter verticalGroupByFields(first:10){
+                nodes{... on ProjectV2SingleSelectField{id}}
+              }"""
+              def status_board(view):
+                  return (view['layout'] == 'BOARD_LAYOUT' and not view['filter']
+                          and any(g.get('id') == field['id']
+                                  for g in view['verticalGroupByFields']['nodes']))
+              views = query("""query Views {
+                user(login:"reduxmgmt-art"){projectV2(number:1){
+                  views(first:100){nodes{""" + selection + """}}
+                }}
+              }""")['user']['projectV2']['views']['nodes']
+              if not any(status_board(v) for v in views):
+                  if any(v['layout'] == 'BOARD_LAYOUT' and not v['filter']
+                         and not v['verticalGroupByFields']['nodes'] for v in views):
+                      raise SystemExit('Existing board has unspecified columns. Check grouping before creating another.')
+                  created = query("""mutation Kanban($p:ID!){
+                    createProjectV2View(input:{projectId:$p,name:"Kanban",layout:BOARD_LAYOUT}){
+                      projectV2View{""" + selection + """}
+                    }
+                  }""", p=project['id'])['createProjectV2View']['projectV2View']
+                  if not status_board(created):
+                      raise SystemExit('Board created. Check column grouping in GitHub.')
+              print('Verified Kanban board grouped by Status')
