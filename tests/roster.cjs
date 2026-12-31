@@ -65,6 +65,19 @@ for(const lv of [28,35,50,100]){
  assert(endurance(shell,'Special')<endurance(tide,'Special'),lv);
  assert(game.stats(shell).attack<game.stats(tide).attack,lv);
 }
+// Quillfin keeps special coverage alongside its physical Water attacks.
+assert.deepEqual(Array.from(game.finalStats.Quillfin),[195,155,130,90,85,115]);
+const quillMoves=game.learnset('Quillfin');
+for(const [lv,name,type,category,power,accuracy] of [
+ [27,'Surge ram','water','Physical',40,100],
+ [44,'Twister','wind','Special',52,100],
+ [49,'Torrent crash','water','Physical',55,95],
+ [51,'Deep current','water','Special',58,90],
+ [67,'Razor tide','water','Physical',70,75]
+]){
+ const m=quillMoves.find(move=>move.level===lv);
+ assert.deepEqual([m.name,m.type,m.category,m.power,m.accuracy],[name,type,category,power,accuracy]);
+}
 const normalLines={Hushop:'12,Velhare,29,Jackalune',Brocket:'28,Brockler',Bellkit:'32,Carachime',Hartwarden:'',Gryphalon:''};
 for(const [s,line] of Object.entries(normalLines)){
  assert.equal(game.SP[s][0],'normal');

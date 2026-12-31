@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v1.26
+## Current audit · v1.27
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid, Gloamspire, Iris’s new position, the Veiled Hall and conditional dock and town changes before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -28,9 +28,11 @@ Step 2A shipped in v1.20. Chests grant a reusable power 16, accuracy 100 move an
 ### Step 2C proposals
 
 1. **Saltip vs Tidecoil** · v1.26 introduces an extreme physical defender after the level 28 evolution. Leave Tidecoil as the stronger attacker. Check that Saltip can finish fights and that Shalehog retains a distinct defensive role.
-2. **Quillfin vs Reedwing and Kiteray** · Test moderate physical durability. Look for a physical hit Quillfin can survive to counterattack while its rivals retain mixed offense or speed.
+2. **Quillfin vs Reedwing and Kiteray** · v1.27 gives Quillfin and Saberay a physical specialty. Reedwing and Kiteray retain their mixed offense and speed roles. Monitor the Shalehog matchup before Deep Current becomes available.
 3. **Glowfly vs Zapmoth and Voltwig** · Test an earlier payoff for the common caster between levels 13 and 32. Look for an extra first strike or a knockout one turn earlier. Preserve the later specialists’ advantages.
 4. Recheck Pebblit and Oredillo against the other Rock defenders, then Embercub, Cindernewt, Dewfrog and Mosscub against starter alternatives, then Brocket against Hartwarden. Require a concrete battle benefit before recommending changes.
+
+**Quillfin v1.27.** Level-100 stats are 195/155/130/90/85/115 in HP, Attack, Defense, Special Attack, Special Defense and Speed order. In equal-level trials with 16 IVs and no training, replacing Bubble Cannon with Surge Ram helped against Hushop at 29 but cost wins against Shalehog at 32. Razor Tide can secure earlier knockouts at 75% accuracy. Torrent Crash offers 95% accuracy. The release passed 75 staged Chromium battles using fixed moves and midpoint rolls, plus save and reload with v1.26 data preserved. Full campaign effects remain unverified.
 
 **Saltip v1.26.** In HP, Attack, Defense, Special Attack, Special Defense and Speed order, compare 201/138/147/92/112/95 with 201/119/199/85/99/82. Both total 785. The five growth inputs are 14/29/6/9/5. Keep moves unchanged.
 

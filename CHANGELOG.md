@@ -1,5 +1,9 @@
 # Releases
 
+## v1.27
+
+Quillfin and Saberay gain HP, Attack and Defense at the cost of Speed and both special stats. Their level-100 total stays at 770. Surge Ram replaces Bubble Cannon at level 27. Razor Tide becomes a physical Water attack at level 67. Keep Twister or Deep Current for opponents with high Defense. The new save slot preserves v1.26 data.
+
 ## v1.26
 
 On touch-first devices, holding or dragging across the title and game text no longer selects it in the normal mobile layout.
