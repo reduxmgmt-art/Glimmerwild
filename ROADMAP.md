@@ -23,7 +23,24 @@ Step 2A shipped in v1.20. Chests grant a reusable power 16, accuracy 100 move an
 
 [Step 2B #13](https://github.com/reduxmgmt-art/Glimmerwild/issues/13) shipped across v1.21–v1.25. Six new families bring the roster to 44 families and 100 forms. Four older Normal families gained five elemental attacks. Four exploration chests add 350 Glimmer and bring reusable Sigil coverage to every family. See [chest locations](README.md#gym-and-exploration-sigils) and [campaign evidence](tests/evidence/v125/README.md).
 
-[Step 2C #14](https://github.com/reduxmgmt-art/Glimmerwild/issues/14) awaits owner approval. Review individual roles first. Track teammate progression separately in [#15](https://github.com/reduxmgmt-art/Glimmerwild/issues/15). Preserve existing XP and type rules pending separate decisions. Verify the editor against current habitats and chests in [#4](https://github.com/reduxmgmt-art/Glimmerwild/issues/4).
+[Step 2C #14](https://github.com/reduxmgmt-art/Glimmerwild/issues/14) has approval for the [identity mix](DESIGN_RULES.md#creature-identity) and role planning. The v1.25 review of 44 families and 100 forms found 34 to retain, seven to monitor and three priorities. Obtain approval for specific stat or move changes before implementation. Preserve IDs and Sigil access. Compare approved changes with v1.25 through roster, Atlas and combat checks, then pause before Step 3.
+
+### Step 2C proposals
+
+1. **Saltip vs Tidecoil** · Test an extreme physical defender after the level 28 evolution. Leave Tidecoil as the stronger attacker. Check that Saltip can finish fights and that Shalehog retains a distinct defensive role.
+2. **Quillfin vs Reedwing and Kiteray** · Test moderate physical durability. Look for a physical hit Quillfin can survive to counterattack while its rivals retain mixed offense or speed.
+3. **Glowfly vs Zapmoth and Voltwig** · Test an earlier payoff for the common caster between levels 13 and 32. Look for an extra first strike or a knockout one turn earlier. Preserve the later specialists’ advantages.
+4. Recheck Pebblit and Oredillo against the other Rock defenders, then Embercub, Cindernewt, Dewfrog and Mosscub against starter alternatives, then Brocket against Hartwarden. Require a concrete battle benefit before recommending changes.
+
+**Saltip candidate only.** In HP, Attack, Defense, Special Attack, Special Defense and Speed order, compare 201/138/147/92/112/95 with 201/119/199/85/99/82. Both total 785. The proposed five growth inputs are 14/29/6/9/5. Keep moves unchanged.
+
+An isolated calculation passed growth checks from levels 1–100. At level 35, HP divided by base damage from a physical power-40 Normal attack rises from 6.96 to 9.03, against Tidecoil’s 8.16. The special equivalent falls from 6.55 to 5.84. Both probes use equal-level Hushop as attacker, 16 IVs throughout and zero training. These ratios exclude rolls and rounding. Verify actual battles at catch, evolution and late game before adoption.
+
+### Separate decisions
+
+Keep 150–180 forms including evolutions as a long-term planning range. Map expansion, layered routes, loops and habitat redistribution remain deferred. Revisit them only if a future audit identifies an availability problem they could solve.
+
+Track teammate progression separately in [#15](https://github.com/reduxmgmt-art/Glimmerwild/issues/15). Preserve existing XP and type rules pending separate decisions. Verify the editor against current habitats and chests in [#4](https://github.com/reduxmgmt-art/Glimmerwild/issues/4).
 
 ### Recheck the current build
 

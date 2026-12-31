@@ -6,7 +6,7 @@ Read [AGENTS.md](AGENTS.md) first. Check [live issues and assignments](https://g
 
 **v1.25 (125)** is the playable baseline. [Game commit 9746f58](https://github.com/reduxmgmt-art/Glimmerwild/commit/9746f589ec8fc3a6276896ae825fe5b49e1c80ee) and checkpoint manifest `870b3e7` precede the session documentation. The save key is `glimmer-v125`. [Play](https://reduxmgmt-art.github.io/Glimmerwild/?v=125) · [Atlas](https://reduxmgmt-art.github.io/Glimmerwild/atlas.html?v=125) · [Recovery checkpoints](CHANGELOG.md#release-checkpoints)
 
-**Next decision** is owner approval for [Step 2C #14](https://github.com/reduxmgmt-art/Glimmerwild/issues/14) under [Epic #7](https://github.com/reduxmgmt-art/Glimmerwild/issues/7). Once approved, compare overlapping family roles at acquisition, evolution and late game. Preserve useful common options and starter asymmetry. No specialization changes have started. Pause before Step 3. Type-chart experiments belong to Step 5.
+**Next decision** · [Step 2C #14](https://github.com/reduxmgmt-art/Glimmerwild/issues/14) has an approved [identity principle and mix](DESIGN_RULES.md#creature-identity). The initial family audit is complete. Review the [Saltip candidate](ROADMAP.md#step-2c-proposals) before touching gameplay, then consider Quillfin and Glowfly. Only the Saltip growth and damage calculations have been tried for the proposed change. No playable changes or battle tests yet. Keep maps and habitats deferred, XP separate and chart experiments in Step 5. Pause before Step 3.
 
 ## Delivered in Step 2B
 

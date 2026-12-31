@@ -51,6 +51,23 @@ Offer Boy and Girl only on New Game. Keep the Girl’s swept silver ponytail, cr
 
 Keep touch and mouse controls usable. A tap moves one tile. Holding continues along the grid at 170 ms per step. Allow immediate reversal and clean turns. Stop repeated movement on blur or disconnect. Preserve reduced motion, muted startup, legible menus and keyboard focus.
 
+## Creature identity
+
+**Rarity determines how unusual a creature is to encounter, while identity determines why a player wants to keep it.**
+
+Give each family a reason to stay on the team when a rarer alternative appears. Compare choices at acquisition, evolution and late game. Preserve useful common options, starter asymmetry and existing tier budgets.
+
+Use this approximate mix across evolution families. Count each line once by its main role. Treat the percentages as long-term guidance and leave room for future additions.
+
+| Identity | Share | Reason to keep it |
+|---|---:|---|
+| Versatile | 25% | Can fill several roles as the team changes. |
+| Moderate specialist | 55% | Has a clear strength and a manageable weakness. |
+| Extreme specialist | 15% | Excels at one job and needs teammates to cover a pronounced weakness. |
+| Unique | 5% | Enables an unusual tactic that changes how the player builds a team. |
+
+Prefer moderate specialization. Use extremes selectively when a distinct tactical choice justifies the tradeoff. Never force a change solely to hit a percentage.
+
 ## Creature evolution
 
 Keep base forms recognizable. Make growth visible in the outline, proportions and colors. Check the back view and small battle sizes. Examples include Bogbaron’s flowering lily pad, Windheron’s spread wings and Pyroskink’s flame sail. Reward each evolution with a side-by-side reveal. Keep progression and stat balance independent of art changes.
