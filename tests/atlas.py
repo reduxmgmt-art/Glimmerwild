@@ -36,6 +36,18 @@ def check(page, url):
     page.click('#grid a:visible')
     page.wait_for_selector('#detail img[alt="Vesperyn"]')
     assert 'Blackglass Reach' in page.inner_text('#detail')
+    page.get_by_text('All 31', exact=True).click()
+    page.locator('#level').press('End')
+    assert 'Total 1206' in page.inner_text('#value')
+    assert page.inner_text('#ivSum') == '186 / 186'
+    page.get_by_text('All 16', exact=True).click()
+    assert 'Total 1116' in page.inner_text('#value')
+    page.get_by_text('Reset to 0', exact=True).click()
+    assert 'Total 1020' in page.inner_text('#value')
+    for i in range(6):
+        slider = page.locator('#sim input').nth(i)
+        slider.press('End')
+        assert 'Total '+str(1020+31*(i+1)) in page.inner_text('#value')
     assert page.evaluate('localStorage.length') == 0
 
 with sync_playwright() as p:

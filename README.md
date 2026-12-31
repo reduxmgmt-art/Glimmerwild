@@ -68,4 +68,4 @@ Start with [AGENTS.md](AGENTS.md) for the development and release process. The l
 
 ## Developer reference
 
-[Browse the Creature Atlas](https://reduxmgmt-art.github.io/Glimmerwild/atlas.html) · **Full roster spoilers**. Search by family, form, number, move, habitat or rarity. Filter by type, follow evolution links and slide through levels to compare stats. Copy a form URL to share it. The player’s discovery-based Field Guide is tracked separately in [#1](https://github.com/reduxmgmt-art/Glimmerwild/issues/1).
+[Browse the Creature Atlas](https://reduxmgmt-art.github.io/Glimmerwild/atlas.html) · **Full roster spoilers**. Search by family, form, number, move, habitat or rarity. Filter by type, follow evolution links and slide through levels to compare stats. Adjust each IV from 0 to 31 or use the presets. Reset to 0 shows base stats. The simulator ignores training and never reads a save. Copy a form URL to share it. The player’s discovery-based Field Guide is tracked separately in [#1](https://github.com/reduxmgmt-art/Glimmerwild/issues/1).

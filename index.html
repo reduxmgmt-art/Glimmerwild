@@ -1289,7 +1289,7 @@ function lightPassages(){
 
  const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=118,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=119,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1345,7 +1345,12 @@ for(const [s,f] of Object.entries(normals)){
  trainingPools[f.ev].push(s)
 }
 const evTotal=c=>c.evs.reduce((a,b)=>a+b,0);
-const potential=(c,i)=>Math.floor(((c.ivs?.[i]??0)+Math.floor((c.evs?.[i]??0)/4))*Math.min(c.lv,100)/100);
+// Scale IVs from a four-point head start to their original level-100 value.
+// Keep EV scaling linear and round once, after combining both contributions.
+const potential=(c,i,headStart=4)=>{
+ const lv=Math.min(c.lv,100),iv=c.ivs?.[i]??0,training=Math.floor((c.evs?.[i]??0)/4);
+ return Math.floor(((iv+training)*lv*31+iv*headStart*(100-lv))/3100)
+};
 function initTraits(c,slot){
  // Stable first assignment for old parties even if the tab closes before a save.
  let seed=slot+1;
@@ -1495,10 +1500,10 @@ BrokenLight.sync();
 function snapshot(state){
  if(clipOrigin&&state===S)state={...state,...clipOrigin};
  else if(state===S&&walking)state={...state,x:walking.from[0],y:walking.from[1]};
- return JSON.stringify({...state,gridVersion:2,islandVersion:1,gymVersion:1,statVersion:4,moveVersion:2},(key,value)=>key==='shown'?undefined:value);
+ return JSON.stringify({...state,gridVersion:2,islandVersion:1,gymVersion:1,statVersion:5,moveVersion:2},(key,value)=>key==='shown'?undefined:value);
 }
 function devStart(){
- S={...fresh(),map:'willow',x:9,y:10,glimmer:9999,orbs:99,duskOrbs:99,prismOrbs:99,duskPack:true,prismPack:true,potions:99,dewPotions:99,tidePotions:99,duskPotions:99,moonPotions:99,potionTier:5,phoenixStones:99,team:[mon('Embercub',10),mon('Puddlet',10),mon('Sproutling',10)],statVersion:4,moveVersion:2}
+ S={...fresh(),map:'willow',x:9,y:10,glimmer:9999,orbs:99,duskOrbs:99,prismOrbs:99,duskPack:true,prismPack:true,potions:99,dewPotions:99,tidePotions:99,duskPotions:99,moonPotions:99,potionTier:5,phoenixStones:99,team:[mon('Embercub',10),mon('Puddlet',10),mon('Sproutling',10)],statVersion:5,moveVersion:2}
 }
 const developerKey=worldKey+'-developer';
 const sessions=new Map();
@@ -1929,12 +1934,13 @@ function restorePartyStats(){
  const progress=Math.max(0,c.lv-9)/91*.8+.2*evolutionProgress(c);
  const early=SP[c.s][1]+4*Math.min(9,c.lv),target=hpWeights[c.s];
  const oldMax=S.statVersion===2?Math.min(target-(c.lv<100?1:0),Math.round(early+(target-early)*progress)):SP[c.s][1]+c.lv*4+stage(c)*10;
- if(S.statVersion!==4&&c.hp>0){
-  const prior=S.statVersion===3?previousHealth(c)+(legacy?0:potential(c,0)):oldMax;
+ if(S.statVersion!==5&&c.hp>0){
+  const bonus=legacy?0:potential(c,0,0);
+  const prior=S.statVersion===4?healthAt(c)+bonus:S.statVersion===3?previousHealth(c)+bonus:oldMax;
   c.hp=Math.max(1,Math.round(c.hp*maxHp(c)/prior))
  }
  c.lv=Math.min(100,c.lv);if(c.lv===100)c.xp=0;c.hp=Math.min(c.hp,maxHp(c));learned(c)});
- S.statVersion=4;
+ S.statVersion=5;
 }
 restorePartyStats();
 const cap=t=>t[0].toUpperCase()+t.slice(1);

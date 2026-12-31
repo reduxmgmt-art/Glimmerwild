@@ -155,7 +155,7 @@ Keep the v1.17 distribution across six stats and preserve family specialties. In
 
 Saltip evolves at level 28, Fenfawn at 31, Kiteray at 34 and Scorling at 37. Each can be caught on its home island route before evolution.
 
-Preserve the new Mossnut, Wickbat, Rivetick, Brinell, Quillfin, Sootram, Wispowl, Voltwig, Tidecoil and Vesperyn families. Weight wild encounters by tier. Vesperyn appears in Blackglass Reach after the Dawnstone restores Willowmere’s lantern and can be kept once per save. Assign six fixed IVs from 0–31 and six zero EVs. Add floor((IV + floor(EV / 4)) × level / 100) to each stat. Show only the six final stats in Team → Stats, with current/max HP.
+Preserve the new Mossnut, Wickbat, Rivetick, Brinell, Quillfin, Sootram, Wispowl, Voltwig, Tidecoil and Vesperyn families. Weight wild encounters by tier. Vesperyn appears in Blackglass Reach after the Dawnstone restores Willowmere’s lantern and can be kept once per save. Assign six fixed IVs from 0–31 and six zero EVs. At level L capped at 100, add floor(((IV + floor(EV / 4)) × L × 31 + 4 × IV × (100 − L)) / 3100) to each stat. Round once after combining IV and training contributions. Show only the six final stats in Team → Stats, with current/max HP.
 
 Use the [IV appraisal scale](DESIGN_RULES.md#iv-appraisal) in owned creature details. Outside that summary, keep IVs, EVs, bonus breakdowns and training details hidden. Retain training through evolution, switching and saves. Give old parties stable IVs and zero EVs while preserving their health fraction and fainted states. Show the current form’s face, name and level in every occupied Team row without slot numbers. Keep empty rows free of portraits and levels. Retain reordering, battle HP, Active, Fainted and Send out.
 

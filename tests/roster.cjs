@@ -11,12 +11,13 @@ const game=require('node:vm').runInNewContext([
  section('const MAPS={','const cliffArt='),
  section('const SP={','function newWildSeed()'),
  section('const PROFILES={','const evTotal='),
- section('function healthAt','function stats('),
+ section('const potential=', 'function initTraits('),
+ section('function healthAt','const spd='),
  section('const TYPE2={','const available='),
  section('const captureRates={','function shakeThreshold'),
  section('const newHabitats=', 'const markerPool='),
  section('const appraisalGrades=', 'const cardTitles='),
- '({appraisal,wildAt,wildIVs,perfectFloor,SP,families,rarity,finalStats,stage,display,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
+ '({stats,potential,baseDamage,rollDamage,appraisal,wildAt,wildIVs,perfectFloor,SP,families,rarity,finalStats,stage,display,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
 ].join('\n'),{S});
 const species=Object.keys(game.SP),forms=new Set(),wild=new Set();
 const ranges={Common:[680,760],Uncommon:[730,810],Rare:[790,870],Starter:[830,880],"Pseudo-legendary":[900,960],Legendary:[970,1050]};
@@ -97,3 +98,29 @@ for(const [min,max,grade] of [[0,74,'D'],[75,109,'C'],[110,139,'B'],[140,164,'A'
 assert.match(game.appraisal([31,31,31,10,24,25]),/152\/186[\s\S]+Perfect stats: 3 /);
 assert.match(game.appraisal(Array(6).fill(30)),/Perfect stats: 0 /);
 console.log('Hidden floors, six-perfect Commons, replay and all 187 appraisal totals verified');
+
+for(let iv=0;iv<=31;iv++){
+ for(let ev=0;ev<=252;ev+=4){
+  let last=0;
+  for(let lv=1;lv<=100;lv++){
+   const c={lv,ivs:[iv],evs:[ev]},bonus=game.potential(c,0);
+   const old=Math.floor((iv+ev/4)*lv/100);
+   assert(bonus>=last&&bonus>=old&&bonus<=old+4);
+   if(!iv||lv===100)assert.equal(bonus,old);
+   last=bonus
+  }
+ }
+}
+const subject=(s,iv,lv=9)=>({s,lv,ivs:Array(6).fill(iv)});
+assert.deepEqual([0,10,20,31].map(iv=>game.stats(subject('Embercub',iv)).specialAttack),[37,39,41,43]);
+assert.deepEqual([subject('Puddlet',31),subject('Zapmoth',16)].map(c=>game.stats(c).speed),[33,32]);
+function openingHits(s,target){
+ const move=game.learnset(s)[0];
+ return [16,31].map(iv=>{
+  const damage=game.rollDamage(game.baseDamage(subject(s,iv),target,move),.5);
+  return Math.ceil(game.stats(target).hp/damage)
+ })
+}
+assert.deepEqual(openingHits('Embercub',subject('Cragmaw',16)),[11,10]);
+assert.deepEqual(openingHits('Puddlet',subject('Pebblit',16,8)),[4,3]);
+console.log('IV scaling, level cap, Speed and opening move checks passed')

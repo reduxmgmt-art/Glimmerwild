@@ -12,12 +12,14 @@ async function readGame(){
   section('const MAPS={','const cliffArt='),
   section('const SP={','function newWildSeed()'),
   section('const PROFILES={','const evTotal='),
-  section('function healthAt','function stats('),
+  section('const potential=', 'function initTraits('),
+  section('function healthAt','const spd='),
+  section('const appraisalGrades=', 'function appraisal('),
   section('const TYPE2={','const available='),
   section('const newHabitats=', 'function wildMix('),
   section('const portraits=new Map()', 'const wardrobe='),
   section('const heraldry={','const bodyMetrics='),
-  'return {SP,families,typesOf,ABOUT,PROFILES,rarity,speciesStats,learnset,model,MAPS,encounterPool}'
+  'return {SP,families,typesOf,ABOUT,PROFILES,rarity,stats,ivLabels,learnset,model,MAPS,encounterPool}'
  ].join('\n')
  const S={done:{bell:true},team:[],vault:[]}
  return {...Function('S',code)(S),build:source.match(/buildVersion=(\d+)/)[1]}
@@ -69,11 +71,31 @@ function renderList(){
  $('count').textContent=shown+' of '+forms.length+' forms'
  $('empty').hidden=!!shown
 }
+const ivs=Array(6).fill(0)
+const names=['HP','Attack','Defense','Sp. Atk','Sp. Def','Speed']
 function stats(){
  const lv=Number($('level').value)
- const vals=Object.values(game.speciesStats({s:active.s,lv}))
- $('value').textContent='Lv '+lv+' · Total '+vals.reduce((a,b)=>a+b,0)
- $('bars').innerHTML=vals.map((v,i)=>`<div>${['HP','Attack','Defense','Sp. Atk','Sp. Def','Speed'][i]}<meter min="0" max="${Math.max(200,...vals)}" value="${v}"></meter><b>${v}</b></div>`).join('')
+ const vals=Object.values(game.stats({s:active.s,lv,ivs}))
+ const sum=list=>list.reduce((a,b)=>a+b,0)
+ $('value').textContent='Lv '+lv+' · Total '+sum(vals)
+ $('ivSum').textContent=sum(ivs)+' / 186'
+ const max=Math.max(200,...vals)
+ $('bars').innerHTML=vals.map((v,i)=>`<div>${names[i]}<meter min="0" max="${max}" value="${v}"></meter><b>${v}</b></div>`).join('')
+}
+function setupIVs(){
+ const sliders=Array.from($('sim').querySelectorAll('input'))
+ function update(i,v){
+  ivs[i]=v
+  sliders[i].value=v
+  sliders[i].nextElementSibling.textContent=v
+ }
+ sliders.forEach((el,i)=>{
+  update(i,ivs[i])
+  el.oninput=()=>{update(i,el.valueAsNumber);stats()}
+ })
+ for(const button of $('sim').querySelectorAll('button')){
+  button.onclick=()=>{ivs.forEach((_,i)=>update(i,Number(button.value)));stats()}
+ }
 }
 function show(f){
  active?.card.removeAttribute('aria-current')
@@ -90,12 +112,17 @@ function show(f){
  <h3>Evolution</h3><div class="line">${line.map((a,i)=>`<a href="#${a.id}" class="${a===f?'selected':''}">${a.name}<br><small>${i?'Lv '+a.lv:'Base form'}</small></a>`).join(' → ')}</div>
  <h3>Family habitats · ${game.rarity[s]}</h3>${f.places.join('<br>')||'Starter choice at Professor Wren’s lab'}
  ${s==='Vesperyn'?'<p>After Dawnstone restoration · one capture per save.</p>':''}
- <h3>Base stats <span id="value"></span></h3>
+ <h3>Stats <span id="value"></span></h3>
  <input aria-label="Level" id="level" type="range" min="${lv}" max="${max}" value="${lv}">
- <div id="bars"></div><small>Lv ${lv}–${max} · Before individual and training bonuses</small>
+ <div id="bars"></div><small>Lv ${lv}–${max} · No training bonuses</small>
+ <div id="sim"><h3>IV simulator <span id="ivSum"></span></h3>
+ <div class="presets"><button value="0">Reset to 0</button><button value="16">All 16</button><button value="31">All 31</button></div>
+ ${names.map((n,i)=>`<label>${n}<input type="range" min="0" max="31" aria-label="${game.ivLabels[i]} IV"><output></output></label>`).join('')}
+ <small>IVs carry across forms until reset or refresh. Saves stay untouched.</small></div>
  <h3>Family moves · by level</h3>
  <table><thead><tr><th>Lv</th><th>Move</th><th>Type</th><th>Class</th><th>Power</th></tr></thead>
  <tbody>${game.learnset(s).map(m=>`<tr><td>${m.level}</td><td>${m.name}</td><td>${m.type}</td><td>${m.category}</td><td>${m.power}</td></tr>`).join('')}</tbody></table>`
+ setupIVs()
  $('level').oninput=stats
  stats()
  $('back').onclick=()=>{document.body.classList.remove('reading');f.card.focus()}

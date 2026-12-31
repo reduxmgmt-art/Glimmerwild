@@ -1,5 +1,9 @@
 # Releases
 
+## v1.19
+
+IVs have a stronger effect early on for both sides. A perfect IV adds five points at level 5, six at level 9 and the same 31 as before at level 100, before training. The [Creature Atlas](atlas.html) now lets you simulate all six IVs. The game uses its own v1.19 save slot.
+
 ## v1.18
 
 Wild encounters now have hidden chances of guaranteed perfect IVs. Every species can roll six 31s. Select Appraisal from a creature’s About page in Team or Mage Portal to see its grade, individual values and perfect stats. No encounter cues reveal the roll. This build has its own save slot.

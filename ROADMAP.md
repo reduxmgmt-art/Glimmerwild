@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v1.18
+## Current audit · v1.19
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid, Gloamspire, Iris’s new position, the Veiled Hall and conditional dock and town changes before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -12,6 +12,8 @@ All five clinics support bulk purchases and share the Mage Portal and the same p
 | Editor parity | The standalone editor is separate from this repository. Its embedded build has not been verified here. | Compare the current template, rendering, collision, game exports and save keys. Round-trip a small map edit without touching campaign progress. |
 
 ## Verification history
+
+- v1.19 verified moderate IV scaling over 204,800 level, IV and training combinations. Checked first-gym damage examples, Speed order, team and stored HP conversion, isolated save and reload, and Atlas controls at 375 and 1280 pixels. Full campaign balance and physical controller play remain untested.
 
 - v1.18 checked all 187 IV totals, hidden guarantee boundaries, replay and six-perfect Common fixtures. Chromium simulations exercised Team and Mage Portal, reload and prior-slot preservation at 375 and 1280 px. No full campaign or physical controller test.
 
