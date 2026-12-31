@@ -17,10 +17,11 @@ const game=require('node:vm').runInNewContext([
  section('function healthAt','const spd='),
  section('const TYPE2={','const available='),
  section('const gymSigils=', 'const ownsSigil='),
+ section('function enemyChoice(', 'function foePick('),
  section('const captureRates={','function shakeThreshold'),
  section('const newHabitats=', 'const markerPool='),
  section('const appraisalGrades=', 'const cardTitles='),
- '({edgeBlocked,trailTrainers,fieldSigils,wildMix,sigils,canLearnSigil,stats,potential,baseDamage,rollDamage,appraisal,wildAt,wildIVs,perfectFloor,SP,families,rarity,finalStats,stage,display,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
+ '({enemyChoice,edgeBlocked,trailTrainers,fieldSigils,wildMix,sigils,canLearnSigil,stats,potential,baseDamage,rollDamage,appraisal,wildAt,wildIVs,perfectFloor,SP,families,rarity,finalStats,stage,display,speciesStats,learnset,captureRates,EFF,effect,MAPS,encounterPool,encounterWeights})'
 ].join('\n'),{S});
 const species=Object.keys(game.SP),forms=new Set(),wild=new Set();
 const ranges={Common:[680,760],Uncommon:[730,810],Rare:[790,870],Starter:[830,880],"Pseudo-legendary":[900,960],Legendary:[970,1050]};
@@ -65,6 +66,29 @@ for(const lv of [28,35,50,100]){
  assert(endurance(shell,'Special')<endurance(tide,'Special'),lv);
  assert(game.stats(shell).attack<game.stats(tide).attack,lv);
 }
+// Gleamwing gets its payoff on evolution, retaining the original Common total.
+assert.equal(game.display({s:'Glowfly',lv:13}),'Gleamwing');
+assert.equal(game.learnset('Glowfly').find(m=>m.name==='Beacon flash').level,13);
+for(const [lv,attack,speed] of [[12,37,31],[13,43,39],[100,132,129]]){
+ const stats=game.speciesStats({s:'Glowfly',lv});
+ assert.deepEqual([stats.specialAttack,stats.speed],[attack,speed]);
+}
+for(const [,map,,,,,,,,,team] of game.trailTrainers){
+ const area=game.MAPS[map];
+ if(area.wild?.length)for(const [s,lv] of team)
+  assert(lv>=area.lv&&lv<=area.high,map+' '+s);
+}
+const options=[10,40].map(d=>({m:{name:String(d),accuracy:100},d}));
+function effectiveChoices(id){
+ let strong=0;
+ for(let i=0;i<1000;i++)
+  if(game.enemyChoice(options,id,null,(i+.5)/1000).name==='40')strong++;
+ return strong;
+}
+const choices=[null,'luma','maris'].map(effectiveChoices);
+assert(choices[0]<choices[1]&&choices[1]<choices[2]&&choices[2]<1000);
+console.log('Strong moves per 1000 decisions (wild, trainer, boss)',choices);
+
 // Quillfin keeps special coverage alongside its physical Water attacks.
 assert.deepEqual(Array.from(game.finalStats.Quillfin),[195,155,130,90,85,115]);
 const quillMoves=game.learnset('Quillfin');

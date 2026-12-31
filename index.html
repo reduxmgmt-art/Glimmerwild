@@ -1349,7 +1349,7 @@ function lightPassages(){
 
  const fresh=()=>({wildSeed:newWildSeed(),wildStep:0,keeper:'boy',map:'home',x:7,y:7,face:'n',team:[],vault:[],glimmer:100,orbs:5,duskOrbs:0,prismOrbs:0,potions:3,dewPotions:0,tidePotions:0,duskPotions:0,moonPotions:0,potionTier:1,phoenixStones:1,done:{}});
 let clipOrigin=null;
-const trialMap=null,buildVersion=127,worldKey='glimmer-v'+buildVersion;
+const trialMap=null,buildVersion=128,worldKey='glimmer-v'+buildVersion;
 const releaseLabel='v'+Math.floor(buildVersion/100)+'.'+(buildVersion%100);
 document.title='Glimmerwild '+releaseLabel;
 document.getElementById('releaseLabel').textContent=releaseLabel;
@@ -1459,7 +1459,10 @@ function speciesStats(c){
    offset+=Math.max(0,-extra);return plan
   })
  }
- const scaled=(l-10)/90,progress=families[s][0].length?scaled*.85+.15*evolutionProgress(c):scaled;
+ const scaled=(l-10)/90;
+ // Gleamwing receives more of its remaining growth on evolution, with the same final stats.
+ const weight=s==='Glowfly'&&stage(c)>0 ? .65 : .15;
+ const progress=families[s][0].length?scaled*(1-weight)+weight*evolutionProgress(c):scaled;
  const values=growthPlans[s].map(({start,extra,gaps,boost},i)=>{
   if(l<=10)return start-Math.round((10-l)*((i===4?1.4:1.6)+boost/10));
   if(extra>=0)return start+l-10+Math.round(extra*progress);
@@ -1841,7 +1844,7 @@ const previousSchedule={
  "Mossnut":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Wickbat":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Rivetick":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Brinell":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Quillfin":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Sootram":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Wispowl":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Voltwig":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Tidecoil":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Vesperyn":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Embercub": [1, 1, 6, 9, 12, 13, 17, 20, 22, 26, 30, 31, 38, 40, 49], "Puddlet": [1, 1, 6, 8, 10, 15, 16, 21, 23, 27, 30, 33, 35, 43, 45], "Sproutling": [1, 1, 6, 7, 11, 14, 17, 19, 23, 25, 30, 31, 35, 42, 45], "Zapmoth": [1, 1, 5, 7, 12, 14, 17, 21, 24, 25, 28, 31, 35, 43, 45], "Dewfrog": [1, 1, 6, 9, 12, 13, 17, 19, 23, 27, 28, 33, 38, 41, 45], "Burrmole": [1, 1, 5, 7, 10, 15, 18, 19, 24, 25, 28, 33, 37, 43, 49], "Ripplet": [1, 1, 5, 9, 10, 15, 18, 21, 23, 26, 30, 32, 37, 40, 46], "Reedwing": [1, 1, 6, 9, 12, 14, 16, 20, 24, 26, 28, 33, 36, 39, 49], "Lilypup": [1, 1, 5, 9, 11, 14, 17, 19, 24, 25, 29, 32, 35, 42, 48], "Glowfly": [1, 1, 5, 8, 11, 14, 16, 19, 23, 27, 29, 31, 35, 42, 44], "Mosscub": [1, 1, 6, 7, 12, 15, 17, 19, 23, 26, 28, 33, 35, 39, 44], "Capling": [1, 1, 5, 8, 10, 15, 17, 21, 22, 25, 29, 34, 36, 42, 49], "Shalehog": [1, 1, 6, 7, 11, 13, 18, 20, 24, 25, 28, 34, 37, 42, 48], "Cindernewt": [1, 1, 6, 9, 12, 15, 17, 19, 23, 27, 30, 31, 35, 41, 46], "Oredillo": [1, 1, 5, 7, 11, 14, 16, 19, 22, 25, 30, 31, 38, 40, 49], "Cliffhawk": [1, 1, 5, 7, 11, 13, 18, 21, 22, 25, 28, 31, 38, 39, 44], "Gustling": [1, 1, 5, 8, 11, 14, 16, 20, 23, 25, 29, 32, 36, 43, 45], "Pebblit": [1, 1, 5, 9, 12, 15, 17, 19, 23, 27, 29, 34, 35, 42, 47], "Cragmaw": [1, 1, 6, 9, 12, 13, 16, 21, 24, 26, 28, 34, 35, 40, 49]};
 const schedules={
  "Saltip":[1,1,7,11,15,19,22,26,30,33,37,42,46,51,56],"Fenfawn":[1,1,6,10,14,17,21,25,29,32,36,41,45,50,55],"Kiteray":[1,1,8,12,16,20,23,27,30,33,38,42,47,52,57],"Scorling":[1,1,7,11,15,18,22,26,31,35,39,43,48,53,58],
- "Mossnut":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Wickbat":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Rivetick":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Brinell":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Quillfin":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Sootram":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Wispowl":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Voltwig":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Tidecoil":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Vesperyn":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Embercub": [1, 1, 7, 12, 18, 21, 24, 28, 33, 38, 41, 47, 51, 54, 59], "Puddlet": [1, 1, 8, 13, 17, 23, 27, 30, 33, 37, 41, 45, 49, 54, 59], "Sproutling": [1, 1, 9, 14, 20, 24, 27, 30, 34, 38, 42, 45, 50, 53, 58], "Zapmoth": [1, 1, 7, 12, 20, 23, 28, 32, 36, 39, 43, 46, 49, 52, 55], "Dewfrog": [1, 1, 9, 13, 17, 22, 26, 29, 32, 36, 40, 43, 48, 51, 54], "Burrmole": [1, 1, 7, 13, 18, 21, 25, 29, 34, 38, 42, 46, 49, 55, 60], "Ripplet": [1, 1, 8, 14, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50], "Reedwing": [1, 1, 7, 12, 17, 22, 25, 29, 32, 36, 39, 44, 48, 51, 55], "Lilypup": [1, 1, 9, 13, 20, 25, 29, 34, 37, 40, 43, 47, 50, 54, 57], "Glowfly": [1, 1, 7, 14, 20, 23, 26, 29, 32, 35, 38, 42, 45, 48, 51], "Mosscub": [1, 1, 9, 13, 20, 24, 28, 33, 38, 41, 44, 48, 53, 56, 60], "Capling": [1, 1, 8, 14, 19, 23, 26, 31, 35, 38, 41, 44, 48, 52, 55], "Shalehog": [1, 1, 8, 12, 18, 24, 27, 32, 37, 43, 47, 52, 56, 59, 63], "Cindernewt": [1, 1, 7, 13, 18, 24, 28, 32, 37, 40, 44, 48, 51, 56, 60], "Oredillo": [1, 1, 7, 13, 18, 22, 25, 28, 32, 36, 39, 45, 48, 51, 54], "Cliffhawk": [1, 1, 7, 12, 20, 23, 27, 30, 36, 40, 43, 46, 50, 56, 59], "Gustling": [1, 1, 7, 13, 20, 23, 26, 29, 32, 35, 38, 41, 44, 48, 53], "Pebblit": [1, 1, 8, 12, 17, 21, 24, 27, 30, 33, 36, 39, 41, 44, 47], "Cragmaw": [1, 1, 9, 13, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 49]};
+ "Mossnut":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Wickbat":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Rivetick":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Brinell":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Quillfin":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Sootram":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Wispowl":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Voltwig":[1,1,8,13,15,20,25,27,32,37,39,44,49,51,56],"Tidecoil":[1,1,9,11,16,21,23,28,33,35,40,45,47,52,57],"Vesperyn":[1,1,7,12,17,19,24,29,31,36,41,43,48,53,55],"Embercub": [1, 1, 7, 12, 18, 21, 24, 28, 33, 38, 41, 47, 51, 54, 59], "Puddlet": [1, 1, 8, 13, 17, 23, 27, 30, 33, 37, 41, 45, 49, 54, 59], "Sproutling": [1, 1, 9, 14, 20, 24, 27, 30, 34, 38, 42, 45, 50, 53, 58], "Zapmoth": [1, 1, 7, 12, 20, 23, 28, 32, 36, 39, 43, 46, 49, 52, 55], "Dewfrog": [1, 1, 9, 13, 17, 22, 26, 29, 32, 36, 40, 43, 48, 51, 54], "Burrmole": [1, 1, 7, 13, 18, 21, 25, 29, 34, 38, 42, 46, 49, 55, 60], "Ripplet": [1, 1, 8, 14, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50], "Reedwing": [1, 1, 7, 12, 17, 22, 25, 29, 32, 36, 39, 44, 48, 51, 55], "Lilypup": [1, 1, 9, 13, 20, 25, 29, 34, 37, 40, 43, 47, 50, 54, 57], "Glowfly": [1, 1, 7, 13, 20, 23, 26, 29, 32, 35, 38, 42, 45, 48, 51], "Mosscub": [1, 1, 9, 13, 20, 24, 28, 33, 38, 41, 44, 48, 53, 56, 60], "Capling": [1, 1, 8, 14, 19, 23, 26, 31, 35, 38, 41, 44, 48, 52, 55], "Shalehog": [1, 1, 8, 12, 18, 24, 27, 32, 37, 43, 47, 52, 56, 59, 63], "Cindernewt": [1, 1, 7, 13, 18, 24, 28, 32, 37, 40, 44, 48, 51, 56, 60], "Oredillo": [1, 1, 7, 13, 18, 22, 25, 28, 32, 36, 39, 45, 48, 51, 54], "Cliffhawk": [1, 1, 7, 12, 20, 23, 27, 30, 36, 40, 43, 46, 50, 56, 59], "Gustling": [1, 1, 7, 13, 20, 23, 26, 29, 32, 35, 38, 41, 44, 48, 53], "Pebblit": [1, 1, 8, 12, 17, 21, 24, 27, 30, 33, 36, 39, 41, 44, 47], "Cragmaw": [1, 1, 9, 13, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 49]};
 for(const [s,f] of Object.entries(familyData)){
  ABOUT[s]=f.lore;
  MOVES[s]=f.moves[0][3];
@@ -3214,7 +3217,7 @@ function drawThrow(fx){
 function enemyChoice(rated,id,last,roll=Math.random()){
  if(rated.length===1)return rated[0].m;
  const boss=['leader','shade','maris','veyra'].includes(id);
- const focus=!id ? .535 : boss ? .565 : .55;
+ const focus=!id ? .535 : boss ? .70 : .65;
  const values=rated.map(({m,d})=>m.accuracy*d);
  const top=Math.max(...values);
  if(!top)return rated[Math.floor(roll*rated.length)].m;
@@ -3250,7 +3253,7 @@ function battle(team,id,pendingWild){
   const active=eligible(me),count=others.length+Number(active);
   if(!count)return finishWin();
   // Split one pool. Give leftover points to the victor first, then in entry order.
-  const pool=f.lv*5,base=Math.floor(pool/count),extra=pool%count;
+  const pool=f.lv*(id?6:5),base=Math.floor(pool/count),extra=pool%count;
   const share=i=>base+Number(i<extra);
   const awards=others.map((c,i)=>[c,share(i+Number(active))]).filter(([,xp])=>xp>0);
   function grant(j){

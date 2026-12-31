@@ -9,7 +9,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(sys.argv[1])
     run = page.evaluate
-    run("localStorage.setItem('glimmer-v126','prior');enterCampaign(false)")
+    run("localStorage.setItem('glimmer-v127','prior');enterCampaign(false)")
     page.wait_for_function('!onTitle&&!starting')
     run("""()=>{
       newGame(true,'boy');delete S.introPage;close();
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     }""")
     page.reload()
     assert run("S.team.map(display).join()") == 'Voltail,Polarhorn,Stormane,Orbloom,Cantowl,Mallowump'
-    assert run("localStorage.getItem('glimmer-v126')==='prior'")
+    assert run("localStorage.getItem('glimmer-v127')==='prior'")
     run('enterCampaign(false)')
     page.wait_for_function('!onTitle&&!starting')
     run("battle([mon('Mallowump',40)])")

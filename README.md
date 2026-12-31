@@ -10,6 +10,10 @@ Move with WASD or the arrow keys. Space interacts, Enter opens the menu and F to
 
 Connect a PlayStation or Xbox controller and press a button in the focused game. Use the left stick or D-pad to move, Cross or A to interact, Circle or B to go back, and Options or Menu to pause. Requires a browser that reports a standard gamepad mapping.
 
+## Trainer battles
+
+Route trainers use creatures around the same levels as nearby wild encounters. They choose effective attacks more often. At level 20, defeating one of their creatures earns 120 EXP compared with 100 in the wild. Eligible teammates who faced that opponent share the reward.
+
 ## Gym and exploration Sigils
 
 After defeating a gym leader, face the chest to the leader’s right and press Space, Cross or A. Each chest awards extra Glimmer and a reusable Move Sigil once. Open **Bag** outside battle, select the Sigil and choose a compatible teammate. At four moves, review the replacement carefully. You can teach a Sigil again, but forgetting a natural move is permanent.

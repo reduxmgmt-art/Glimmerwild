@@ -1,5 +1,11 @@
 # Releases
 
+## v1.28
+
+Glowfly learns Beacon Flash as it evolves into Gleamwing at level 13. It gains Speed and Special Attack earlier and keeps its original level-100 stats. Trainers benefit from the same growth and favor effective, accurate moves more often. Route levels stay the same.
+
+Knocking out a trainer’s creature now awards 20% more EXP than defeating a wild creature at the same level. This includes gym and boss fights. The bonus applies before sharing. The new save slot preserves v1.27 data.
+
 ## v1.27
 
 Quillfin and Saberay gain HP, Attack and Defense at the cost of Speed and both special stats. Their level-100 total stays at 770. Surge Ram replaces Bubble Cannon at level 27. Razor Tide becomes a physical Water attack at level 67. Keep Twister or Deep Current for opponents with high Defense. The new save slot preserves v1.26 data.

@@ -1,6 +1,6 @@
 # Roadmap and verification
 
-## Current audit · v1.27
+## Current audit · v1.28
 
 All five clinics support bulk purchases and share the Mage Portal and the same projected furniture system as houses. Route 8 climbs from Lantern Fen to Gloamspire. The separate map editor still needs support for the cliff grid, Gloamspire, Iris’s new position, the Veiled Hall and conditional dock and town changes before exporting this region. New Game still offers a one-time Keeper choice. It retains redesigned evolutions, the side-by-side reveal, the lowered camera, dimensional interiors, walkable ground flowers, rear building paths, controller input, separate per-build saves and rear tree paths. The following items are gaps found by comparing the source with [the design brief](MASTER_PROMPT.md). They are open work with no assigned release number.
 
@@ -29,7 +29,7 @@ Step 2A shipped in v1.20. Chests grant a reusable power 16, accuracy 100 move an
 
 1. **Saltip vs Tidecoil** · v1.26 introduces an extreme physical defender after the level 28 evolution. Leave Tidecoil as the stronger attacker. Check that Saltip can finish fights and that Shalehog retains a distinct defensive role.
 2. **Quillfin vs Reedwing and Kiteray** · v1.27 gives Quillfin and Saberay a physical specialty. Reedwing and Kiteray retain their mixed offense and speed roles. Monitor the Shalehog matchup before Deep Current becomes available.
-3. **Glowfly vs Zapmoth and Voltwig** · Test an earlier payoff for the common caster between levels 13 and 32. Look for an extra first strike or a knockout one turn earlier. Preserve the later specialists’ advantages.
+3. **Glowfly vs Zapmoth and Voltwig** · v1.28 brings Beacon Flash forward to level 13. At evolution Gleamwing now has 43 base Special Attack and 39 Speed, up from 39 and 34. Its level-100 total remains 706. Zapmoth and Voltwig keep their existing curves.
 4. Recheck Pebblit and Oredillo against the other Rock defenders, then Embercub, Cindernewt, Dewfrog and Mosscub against starter alternatives, then Brocket against Hartwarden. Require a concrete battle benefit before recommending changes.
 
 **Quillfin v1.27.** Level-100 stats are 195/155/130/90/85/115 in HP, Attack, Defense, Special Attack, Special Defense and Speed order. In equal-level trials with 16 IVs and no training, replacing Bubble Cannon with Surge Ram helped against Hushop at 29 but cost wins against Shalehog at 32. Razor Tide can secure earlier knockouts at 75% accuracy. Torrent Crash offers 95% accuracy. The release passed 75 staged Chromium battles using fixed moves and midpoint rolls, plus save and reload with v1.26 data preserved. Full campaign effects remain unverified.
@@ -42,7 +42,7 @@ An isolated calculation passed growth checks from levels 1–100. At level 35, H
 
 Keep 150–180 forms including evolutions as a long-term planning range. Map expansion, layered routes, loops and habitat redistribution remain deferred. Revisit them only if a future audit identifies an availability problem they could solve.
 
-Track teammate progression separately in [#15](https://github.com/reduxmgmt-art/Glimmerwild/issues/15). Preserve existing XP and type rules pending separate decisions. Verify the editor against current habitats and chests in [#4](https://github.com/reduxmgmt-art/Glimmerwild/issues/4).
+Track teammate progression separately in [#15](https://github.com/reduxmgmt-art/Glimmerwild/issues/15). Use the v1.28 trainer bonus in future tests and keep the existing type rules. Verify the editor against current habitats and chests in [#4](https://github.com/reduxmgmt-art/Glimmerwild/issues/4).
 
 ### Recheck the current build
 
@@ -50,6 +50,7 @@ Run `node tests/roster.cjs --discovery` and `python tests/atlas.py` from the roo
 
 ```sh
 python tests/sigils.py http://127.0.0.1:8741
+python tests/trainer_rewards.py http://127.0.0.1:8741
 python tests/expansion.py http://127.0.0.1:8741
 python tests/exploration.py http://127.0.0.1:8741
 python tests/mobile_selection.py http://127.0.0.1:8741
@@ -60,6 +61,8 @@ The v1.26 mobile selection check covers title and dialogue text, menu taps, held
 These use staged scenarios. Manual navigation from victories to chests, hardware controllers and a collection-heavy spending run remain unverified.
 
 ## Verification history
+
+- v1.28 keeps route levels fixed and increases trainer move focus and EXP per knockout. Replaying the six staged Chromium runs from tests/evidence/v125 with each of v1.27 and v1.28 reached Veyra and reloaded after victory in all 12 runs. Starter-first levels before Veyra rose from 53/53/53 to 57/58/58. Rotation changed from 47/52/50 to 56/56/53. Rotated reserves reached 12–21 in v1.28. Watch late-game difficulty and the reserve gap. These runs use the same starting seeds, but battle outcomes change later random draws. They do not isolate the effect of the EXP bonus.
 
 - v1.25 widens three optional habitats and adds trainer hints. The same route replayed across 20,000 seed pairs per area found Zippit 617 → 1,445 times, Magnip 343 → 1,735 and Flickit 318 → 1,624. `node tests/roster.cjs` checks encounter-free exits after trainers move and adding `--discovery` replays the new segments. Keep the updated briar, grotto and vault tiles when comparing the external editor.
 - v1.25 staged Chromium runs compared starter-first and regular three-member rotation after training two early catches. Before Veyra, starters reached 53/53/53 with starter-first play and 46/52/52 with rotation (Fire/Water/Grass). Reserves reached 12–34 with rotation. Fainting can leave weaker leads behind. Review participation and catch-up options before considering a global XP cut. Movement within wilderness areas, encounters, battles and saves used game code. Town transfers, healing stops and menus were automated. No controller or manual end-to-end run.
